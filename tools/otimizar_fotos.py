@@ -20,8 +20,9 @@ FOTOS = {
     'hero':          ('loira-mel-dona.jpg',                     (0.0, 0.0, 1.0, 0.5625), 1024),   # 16:9 (poster do vídeo e og)
     'profissional':  ('nipo-cabeleireira.jpg',                  (0.20, 0.0, 1.0, 1.0), 1024),     # 4:5
     'recepcao':      ('negra-gestora.jpg',                      (0.0, 0.0, 0.80, 1.0), 1024),     # 4:5
-    # salão: a MESMA ruiva regerada em 21:9 nativo (prompt do ELENCO.md + seed 2394723430, pente na mão; juiz 8)
-    'salao':         ('/tmp/claude-1000/s/085427065284/scratchpad/beleza/fotos/elenco-ruiva-21x9_s2394723430.jpg', None, 1536),
+    # salão (05/12, pedido do Rodrigo): uma mulher ~30 "padrão Miss Universo", 21:9 nativo, seed 9120577 (juiz cego 8,5)
+    # prompt em scratchpad/beleza/miss/gen.py, variante "b"
+    'salao':         ('/tmp/claude-1000/s/085427065284/scratchpad/beleza/miss/miss-b_s9120577.jpg', None, 1536),
 }
 
 def salvar(img, nome):

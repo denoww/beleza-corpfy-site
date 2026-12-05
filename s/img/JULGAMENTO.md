@@ -1,5 +1,19 @@
 # Julgamento das fotos — beleza.corpfy.com
 
+## Rodada MISS (05/12/2026) — faixa `salao` (21:9, acima da seção 03)
+
+Pedido do Rodrigo (print do celular): trocar a ruiva + cliente por **uma mulher de ~30, beleza padrão
+Miss Universo**. Gerador: Bedrock Stability `stable-image-ultra-v1:1` (us-west-2), `aspect_ratio` 21:9
+nativo (1536×640), script `scratchpad/beleza/miss/gen.py`. ⚠️ O prompt é cortado em ~77 tokens:
+descrição da PESSOA primeiro, cenário depois (na 1ª tentativa, com o cenário na frente, as três
+variantes saíram iguais). 12 gerações (3 etnias × 4 seeds), 3 finalistas para o juiz cego:
+
+| Candidata | Pessoa | Nota | Observação do juiz |
+|---|---|---|---|
+| **cand-2 (`miss-b`, seed 9120577)** — no site | negra, cachos longos, cetim bronze, perfil | **8,5** | a mais editorial e "quiet luxury"; sem defeito de IA; frascos sem rótulo; recorte 4:3 ok |
+| cand-1 (`miss-a`, seed 4410983) | morena, cetim creme, olhando por cima do ombro | 8 | reserva sem defeito; sorriso com cara de banco de imagem |
+| cand-3 (`miss-c`, seed 4410983) | ruiva, tricô branco | 5 | parede cinza e janelão industrial: café/loft, não salão |
+
 ## Rodada ELENCO ~30 ANOS (04/12/2026, 23h50) — a que está no site
 
 Pedido do dono: todas as mulheres com ~30 anos, as mesmas pessoas do vídeo (ELENCO.md com seed).
