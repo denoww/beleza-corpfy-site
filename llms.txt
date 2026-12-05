@@ -37,8 +37,8 @@ Avaliados e montados a partir do diagnóstico: recepcionista de WhatsApp que res
 - Não existe plano grátis para sempre.
 
 ## Links
-- Site: https://beleza.corpfy.com/
-- Demonstração da Fada (exemplo ilustrativo): https://beleza.corpfy.com/#demo
-- Perguntas frequentes: https://beleza.corpfy.com/#perguntas
-- Privacidade: https://beleza.corpfy.com/privacidade/
+- Site: https://fada.corpfy.com/
+- Demonstração da Fada (exemplo ilustrativo): https://fada.corpfy.com/#demo
+- Perguntas frequentes: https://fada.corpfy.com/#perguntas
+- Privacidade: https://fada.corpfy.com/privacidade/
 - WhatsApp comercial: +55 62 98567-3142

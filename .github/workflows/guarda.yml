@@ -6,7 +6,7 @@
 # DA VERDADE (dotfile: o Pages não publica), e este job garante que o HTML literal não diverge.
 #
 # DIFERENÇAS PARA AS IRMÃS
-# - Sem CNAME: o host é beleza.corpfy.com e o Pages fica atrás do CloudFront (CLAUDE.md).
+# - Sem CNAME: o host é fada.corpfy.com e o Pages fica atrás do CloudFront (CLAUDE.md).
 # - O login é RELATIVO (`/logar`), servido pelo ERP no MESMO host. Não há ponte /entrar.
 # - A lista de copy proibida ("NÃO prometer" do brief) vive em `.github/scripts/seo.py`
 #   (PROIBIDAS) e roda aqui também, em todo push, para quem mexer só em CSS/JS ver o vermelho.
@@ -76,7 +76,7 @@ jobs:
 
       # ── LOGIN ───────────────────────────────────────────────────────────────
       # `.login` é a fonte da verdade. Aqui ele é o caminho RELATIVO `/logar`, porque o ERP
-      # serve o login no mesmo host (beleza.corpfy.com/logar). O botão "Entrar" não pode sumir
+      # serve o login no mesmo host (fada.corpfy.com/logar). O botão "Entrar" não pode sumir
       # do header num refactor — nada quebraria, a página continuaria bonita.
       - name: O destino do login é o canônico e o botão Entrar existe
         run: |
@@ -95,7 +95,7 @@ jobs:
       - name: Sem arquivo CNAME (o host é do CloudFront, não do Pages)
         run: |
           if [ -f CNAME ]; then
-            echo "::error::CNAME no repo: o domínio beleza.corpfy.com é servido pelo CloudFront com o Pages atrás (CLAUDE.md). Não crie CNAME."
+            echo "::error::CNAME no repo: o domínio fada.corpfy.com é servido pelo CloudFront com o Pages atrás (CLAUDE.md). Não crie CNAME."
             exit 1
           fi
           echo "sem CNAME, como combinado"
