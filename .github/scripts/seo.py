@@ -277,11 +277,11 @@ def confere_estaticos() -> None:
 
 def confere_marca() -> None:
     """A marca é isolada em /s/marca/. Os hex da marca vivem SÓ no `tokens.css`; fora dele, só o
-    theme-color (HTML/manifest não aceitam var()), que tem de bater com o `--escuro` (faixa
-    escura da marca). Hex de token solto em CSS/HTML/JS = trocar a paleta deixa sobra."""
+    theme-color (HTML/manifest não aceitam var()), que tem de bater com o `--fundo` (creme: desde
+    04/12/2026 a barra do navegador continua o cabeçalho, que é creme). Hex de token solto em CSS/HTML/JS = trocar a paleta deixa sobra."""
     tok = (RAIZ / 's' / 'marca' / 'tokens.css').read_text(encoding='utf-8')
     hexes = dict(re.findall(r'--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})\b', tok))
-    alvo = hexes.get('escuro', '').lower()
+    alvo = hexes.get('fundo', '').lower()
     marca = {v.lower() for v in hexes.values() if v.lower() != '#ffffff'}
     # sobra da paleta antiga (rosa, 04/12) — não pode voltar
     marca |= {'#be185d', '#831843', '#f472b6', '#fce7f3', '#fff7fb'}
@@ -297,7 +297,7 @@ def confere_marca() -> None:
                         (RAIZ / 'manifest.json', r'"theme_color":\s*"(#[0-9A-Fa-f]{6})')):
         m = re.search(padrao, arq.read_text(encoding='utf-8'))
         if m and m.group(1).lower() != alvo:
-            falha(f'{arq.name}: theme-color {m.group(1)} ≠ --escuro {alvo} do tokens.css')
+            falha(f'{arq.name}: theme-color {m.group(1)} ≠ --fundo {alvo} do tokens.css')
 
 
 def confere_llms() -> None:

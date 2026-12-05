@@ -13,14 +13,15 @@ from PIL import Image
 ORIG = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 OUT = Path(__file__).resolve().parents[1] / 's' / 'img'
 LIMITE = 250 * 1024
-# rodada ELENCO (04/12/2026): as MESMAS pessoas do vídeo — originais 1024x1024 em scratchpad/beleza/elenco/
-# (ELENCO.md). Sem upscale: 1024 px é o maior original que existe.
+# rodada ELENCO ~30 ANOS (04/12/2026, 23h48): as MESMAS pessoas do vídeo, todas com ~30 — originais
+# 1024x1024 com seed em scratchpad/beleza/elenco/ (ELENCO.md). Sem upscale: 1024 px é o maior original.
 FOTOS = {
-    'hero-4x5':      ('loira-dona-cafe.jpg',                       (0.10, 0.0, 0.90, 1.0), 1024),   # 4:5
-    'hero':          ('loira-dona-cafe.jpg',                       (0.0, 0.06, 1.0, 0.6225), 1024), # 16:9 (poster do vídeo e og)
-    'profissional':  ('nipo-cabeleireira-celular.jpg',             (0.13, 0.0, 0.93, 1.0), 1024),   # 4:5
-    'recepcao':      ('negra-gestora-preocupada.jpg',              (0.20, 0.0, 1.00, 1.0), 1024),   # 4:5
-    'salao':         ('ruiva-cabeleireira-e-senhora-grisalha.jpg', (0.0, 0.22, 1.0, 0.6486), 1024), # 21:9
+    'hero-4x5':      ('loira-mel-dona.jpg',                     (0.0, 0.0, 0.80, 1.0), 1024),     # 4:5
+    'hero':          ('loira-mel-dona.jpg',                     (0.0, 0.0, 1.0, 0.5625), 1024),   # 16:9 (poster do vídeo e og)
+    'profissional':  ('nipo-cabeleireira.jpg',                  (0.20, 0.0, 1.0, 1.0), 1024),     # 4:5
+    'recepcao':      ('negra-gestora.jpg',                      (0.0, 0.0, 0.80, 1.0), 1024),     # 4:5
+    # salão: a MESMA ruiva regerada em 21:9 nativo (prompt do ELENCO.md + seed 2394723430, pente na mão; juiz 8)
+    'salao':         ('/tmp/claude-1000/s/085427065284/scratchpad/beleza/fotos/elenco-ruiva-21x9_s2394723430.jpg', None, 1536),
 }
 
 def salvar(img, nome):

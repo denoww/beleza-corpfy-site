@@ -1,6 +1,20 @@
 # Julgamento das fotos — beleza.corpfy.com
 
-## Rodada ELENCO (04/12/2026, noite) — a que está no site
+## Rodada ELENCO ~30 ANOS (04/12/2026, 23h50) — a que está no site
+
+Pedido do dono: todas as mulheres com ~30 anos, as mesmas pessoas do vídeo (ELENCO.md com seed).
+Juiz por foto, pergunta "parecem ter ~30 e cara de rica?":
+
+| Foto | Pessoa | Nota | Observação |
+|---|---|---|---|
+| hero-4x5 / hero / og | loira mel, dona | 8,5 / 8,5 / 8,0 | camisa de linho, mármore; pedaço de lustre no canto |
+| salao (21:9) | ruiva + cliente | 8 | 1ª versão levou 5 (escova flutuando): regerada em 21:9 nativo, mesmo prompt + seed 2394723430, pente na mão |
+| profissional | nipo-brasileira | 7 | avental de couro lembra barista; rótulos quase legíveis |
+| recepcao | gestora negra | 8,5 | sem recorte |
+
+Conjunto: **sim** — loira abre, ruiva tem a faixa, elenco variado e todas na casa dos 30.
+
+## Rodada ELENCO (04/12/2026, noite) — substituída (elenco parecia mais velho)
 
 Decisão do dono: o site usa **as mesmas pessoas do vídeo** (elenco variado de propósito, com destaque
 para loira e ruiva, "quiet luxury"). Originais 1024×1024 e prompts em `scratchpad/beleza/ELENCO.md`

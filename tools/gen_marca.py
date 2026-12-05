@@ -112,6 +112,14 @@ def main():
     png(OUT / 'logo-negativo.svg', OUT / 'logo-relatorio-negativo.png', 1200)
     from PIL import Image
     Image.open(OUT / 'icone-512.png').save(OUT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+    # ícone "maskable" do manifest: fundo bronze sangrando até a borda e o símbolo dentro da zona
+    # segura de 80% (o Android recorta em círculo/squircle sem cortar a gota)
+    m = Image.new('RGBA', (512, 512), BRONZE)
+    png(OUT / 'simbolo-icone.svg', OUT / '_icone_mask.png', 340)
+    ic = Image.open(OUT / '_icone_mask.png').convert('RGBA')
+    m.alpha_composite(ic, ((512 - ic.width) // 2, (512 - ic.height) // 2))
+    m.convert('RGB').save(OUT / 'icone-maskable-512.png', optimize=True)
+    (OUT / '_icone_mask.png').unlink()
     for n in ('favicon.ico', 'favicon-32.png', 'apple-touch-icon.png'):
         shutil.copy(OUT / n, RAIZ / n)          # cópias exigidas na RAIZ do host
     for n in ('logo-relatorio.png', 'logo-relatorio-negativo.png'):

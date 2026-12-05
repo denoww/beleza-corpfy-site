@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/s/marca/favicon-32.png" />
 <link rel="apple-touch-icon" href="/s/marca/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.json" />
-<meta name="theme-color" content="#2E1C16" />
+<meta name="theme-color" content="#FDFAF6" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="beleza" />
@@ -25,7 +25,7 @@
 <meta property="og:image" content="https://beleza.corpfy.com/s/img/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Dona de salão loira sorrindo com uma xícara de café no balcão de mármore do salão" />
+<meta property="og:image:alt" content="Dona de salão loira, de camisa de linho branca, sorrindo encostada no balcão de mármore do salão" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="beleza — faltou alguém? A Fada procura quem cubra" />
 <meta name="twitter:description" content="Robôs de WhatsApp sob medida para o seu salão, ligados no sistema que você já usa." />
@@ -35,6 +35,8 @@
      Fontes (Inter e Fraunces) servidas daqui mesmo: sem Google Fonts, sem IP do visitante indo a terceiro. -->
 <link rel="preload" href="/s/fontes/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/s/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+<!-- foto do topo: prioridade alta só onde ela está na primeira dobra (computador) -->
+<link rel="preload" as="image" type="image/webp" href="/s/img/hero-4x5.webp" media="(min-width:901px)" fetchpriority="high" />
 <link rel="stylesheet" href="/s/marca/tokens.css" />
 <link rel="stylesheet" href="/s/css/site.css" />
 <link rel="stylesheet" href="/s/demo/fada-demo.css" />
@@ -140,6 +142,7 @@
 </head>
 <body>
 
+<a class="pular" href="#fadaDemo">Pular para a demonstração</a>
 <header class="nav">
   <div class="nav-in">
     <a class="marca" href="/" aria-label="beleza, início">
@@ -153,7 +156,10 @@
     </nav>
     <div class="nav-acoes">
       <a class="nav-entrar" href="/logar">Entrar</a>
-      <a class="nav-cta" href="https://wa.me/5562985673142?text=Vim%20pelo%20site%20da%20beleza%20e%20quero%20um%20rob%C3%B4%20para%20o%20meu%20sal%C3%A3o">Fale<span class="longo">&nbsp;com a gente</span></a>
+      <a class="nav-cta" aria-label="Fale com a gente no WhatsApp" href="https://wa.me/5562985673142?text=Vim%20pelo%20site%20da%20beleza%20e%20quero%20um%20rob%C3%B4%20para%20o%20meu%20sal%C3%A3o"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg><span class="curto">WhatsApp</span><span class="longo">Fale com a gente</span></a>
+      <details class="nav-menu"><summary aria-label="Abrir menu"><span></span></summary>
+        <nav aria-label="Seções (menu)"><a href="#demo">A Fada</a><a href="#ofertas">O que fazemos</a><a href="#como">Como trabalhamos</a><a href="#perguntas">Perguntas</a><a href="/logar">Entrar</a></nav>
+      </details>
     </div>
   </div>
 </header>
@@ -163,27 +169,27 @@
 <!-- ═══ HERO ═══════════════════════════════════════════════════════════════
      Texto + foto grande em recorte editorial. O slot da mídia é o do VÍDEO narrado: enquanto
      as URLs de /s/js/site.js (TODO-VIDEO) estiverem vazias, mostra a foto do hero. -->
-<section class="hero">
+<section class="hero" data-cta="hero">
   <div class="hero-grade">
     <div class="rv in">
       <p class="sobre">Robôs de WhatsApp para salões</p>
-      <h1>Robôs de WhatsApp sob medida para o seu salão — ligados no sistema que você já usa.</h1>
+      <h1>Robôs de WhatsApp sob medida para o seu salão.</h1>
       <p class="chamada">Faltou alguém? A Fada procura quem cubra.</p>
-      <p class="lead">Para o que a agenda sozinha não resolve: profissional que falta, horário que vaga, cliente que não confirma.</p>
+      <p class="lead">Ligados no sistema que você já usa, para o que a agenda sozinha não resolve: profissional que falta, horário que vaga, cliente que não confirma.</p>
       <p class="selo-trinks">Funciona com a API da Trinks — só leitura: não mexe na sua agenda.</p>
       <div class="botoes">
         <a class="bt bt-cor" href="https://wa.me/5562985673142?text=Quero%20ver%20a%20Fada%20cobrindo%20uma%20falta"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg>Quero ver a Fada no meu salão</a>
-        <a class="link-seta" href="#demo">Ver a demonstração</a>
+        <a class="link-seta" href="#fadaDemo">Testar a Fada agora</a>
       </div>
       <p class="nota"><strong>Depois do clique:</strong> você conversa com uma pessoa da equipe, conta como é a sua escala e, se fizer sentido, marcamos um diagnóstico. Sem compromisso.</p>
     </div>
     <div class="midia-hero">
       <!-- TODO-VIDEO: o <video> só aparece quando /s/js/site.js tiver as URLs da CDN. -->
-      <video id="videoHero" controls playsinline preload="none" poster="/s/img/hero.jpg" hidden></video>
+      <video id="videoHero" controls playsinline preload="none" hidden></video>
       <picture id="fotoHero">
         <source type="image/webp" srcset="/s/img/hero-4x5.webp" />
-        <img src="/s/img/hero-4x5.jpg" width="820" height="1024" fetchpriority="high"
-             alt="Dona de salão loira sorrindo com uma xícara de café no balcão de mármore do salão" />
+        <img src="/s/img/hero-4x5.jpg" width="819" height="1024"
+             alt="Dona de salão loira, de camisa de linho branca, sorrindo encostada no balcão de mármore do salão" />
       </picture>
       <p class="legenda-midia" id="ctaVideo" hidden>Viu o vídeo? <a href="https://wa.me/5562985673142?text=Vim%20pelo%20v%C3%ADdeo%20da%20beleza">Fale com a gente no WhatsApp</a>.</p>
     </div>
@@ -204,6 +210,7 @@
     <div class="fada-demo" id="fadaDemo">
       <noscript><p class="centro">A demonstração precisa de JavaScript. Em resumo (exemplo ilustrativo, nomes fictícios): você avisa a falta pelo WhatsApp, a Fada oferece o turno a quatro profissionais ao mesmo tempo, a primeira que aceita fica com ele, quem chega depois fica sabendo que já foi coberto, e você recebe "Coberto por Ana — 13h às 20h".</p></noscript>
     </div>
+    <div class="ornamento" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
@@ -218,17 +225,17 @@
     </div>
     <div class="dores rv">
       <div class="dor">
-        <div class="num">44%</div>
+        <div class="num">44<small>%</small></div>
         <p>dos salões ouvidos ainda não tinham recomposto a equipe de antes da pandemia. O motivo principal: falta de profissional qualificado.</p>
         <cite>ABSB e Sebrae, pesquisa com mais de 60 salões, maio de 2022 — <a href="https://www.cnnbrasil.com.br/nacional/falta-de-profissionais-qualificados-afeta-44-dos-saloes-do-pais-aponta-pesquisa/" rel="noopener">via CNN Brasil</a></cite>
       </div>
       <div class="dor">
-        <div class="num">73%</div>
+        <div class="num">73<small>%</small></div>
         <p>dos consumidores preferem mandar mensagem a usar outro canal para falar com uma empresa.</p>
         <cite>73,3% — <a href="https://abcdacomunicacao.com.br/73-dos-consumidores-preferem-mensagens-e-64-ja-compram-pelo-whatsapp-aponta-pesquisa-da-plataforma/" rel="noopener">via ABC da Comunicação</a></cite>
       </div>
       <div class="dor">
-        <div class="num">5,6</div>
+        <div class="num">5<small>,6</small></div>
         <p>é a nota, de 0 a 10, que o brasileiro dá aos chatbots que já usou.</p>
         <cite>Panorama Mobile Time/Opinion Box — <a href="https://www.uai.com.br/?p=182258" rel="noopener">via Uai</a></cite>
       </div>
@@ -236,8 +243,8 @@
     <p class="dor-texto">Números de pesquisas de mercado, citados como retrato do problema. Não são resultados da beleza.</p>
     <picture class="foto-larga rv-img rv">
       <source type="image/webp" srcset="/s/img/salao.webp" />
-      <img src="/s/img/salao.jpg" width="1024" height="439" loading="lazy"
-           alt="Cabeleireira ruiva secando o cabelo grisalho de uma cliente elegante diante de um espelho de moldura dourada" />
+      <img src="/s/img/salao.jpg" width="1536" height="640" loading="lazy"
+           alt="Cabeleireira ruiva penteando o cabelo longo de uma cliente sorridente, de blusa de seda caramelo" />
     </picture>
   </div>
 </section>
@@ -252,14 +259,14 @@
     </div>
 
     <div class="fada-destaque">
-      <picture class="rv-img rv">
+      <picture class="rv-img rv arco">
         <source type="image/webp" srcset="/s/img/profissional.webp" />
         <img src="/s/img/profissional.jpg" width="819" height="1024" loading="lazy"
              alt="Cabeleireira de cabelo preto em chanel, de avental, sorrindo ao olhar o celular entre as bancadas do salão" />
       </picture>
       <div class="rv">
-        <p class="secao" style="margin-bottom:22px"><span class="t">Feita só para cobrir falta de profissional</span></p>
-        <h3 style="font-size:clamp(30px,3.2vw,42px)">Fada: cobertura de falta de profissional</h3>
+        <p class="secao secao--cola"><span class="t">Feita só para cobrir falta de profissional</span></p>
+        <h3 class="h3-grande">Fada: cobertura de falta de profissional</h3>
         <ol>
           <li>A profissional avisa que vai faltar, e você pede a cobertura pelo WhatsApp ou pela tela.</li>
           <li>A Fada oferece o turno a todas da sua lista ao mesmo tempo, com os botões Posso e Não posso.</li>
@@ -271,7 +278,7 @@
       </div>
     </div>
 
-    <p class="secao centro-flex" style="margin:120px 0 0"><span class="t">Também fazemos, sob medida</span></p>
+    <p class="secao centro-flex secao--sub"><span class="t">Também fazemos, sob medida</span></p>
     <div class="ofertas">
       <article class="oferta rv">
         <span class="tag-oferta">Sob medida</span>
@@ -311,9 +318,10 @@
       </article>
     </div>
     <p class="e-mais rv">E mais, avaliados no projeto: sinal por PIX na hora de agendar e organização da base de clientes que hoje está numa planilha bagunçada.</p>
-    <div class="botoes rv" style="justify-content:center;margin-top:44px">
-      <a class="bt bt-cor" href="https://wa.me/5562985673142?text=Quero%20um%20rob%C3%B4%20sob%20medida%20para%20o%20meu%20sal%C3%A3o">Quero um robô sob medida</a>
+    <div class="botoes botoes--cta rv">
+      <a class="bt bt-cor" href="https://wa.me/5562985673142?text=Quero%20um%20rob%C3%B4%20sob%20medida%20para%20o%20meu%20sal%C3%A3o"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg>Contar o que travou meu dia</a>
     </div>
+    <div class="ornamento ornamento--fim" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
@@ -337,7 +345,7 @@
 <!-- ═══ 05 CONFIANÇA ══════════════════════════════════════════════════════ -->
 <section id="confianca">
   <div class="wrap par">
-    <picture class="rv-img rv">
+    <picture class="rv-img rv moldura">
       <source type="image/webp" srcset="/s/img/recepcao.webp" />
       <img src="/s/img/recepcao.jpg" width="819" height="1024" loading="lazy"
            alt="Gestora do salão ao telefone, no balcão de mármore, com o salão ainda vazio atrás" />
@@ -369,7 +377,7 @@
         <h3>Trinks</h3>
         <p>Funciona com a sua Trinks do jeito que ela está: lê a agenda, a equipe e a escala pela API e não mexe na sua agenda — quem marca continua sendo a sua equipe. A API é contratada à parte, direto com a Trinks; a beleza não é parceira oficial da Trinks.</p>
         <p>Para a Fada, o salão precisa de: Trinks com a API contratada e um número de WhatsApp do salão no WhatsApp oficial.</p>
-        <p style="margin:0"><a href="https://wa.me/5562985673142?text=Uso%20a%20Trinks%20e%20quero%20um%20rob%C3%B4%20para%20o%20meu%20sal%C3%A3o">Uso a Trinks</a></p>
+        <p class="sem-margem"><a class="bt bt-linha bt-p" href="https://wa.me/5562985673142?text=Uso%20a%20Trinks%20e%20quero%20um%20rob%C3%B4%20para%20o%20meu%20sal%C3%A3o">Uso a Trinks, quero conversar</a></p>
       </div>
       <div>
         <span class="tag">Avaliamos no projeto</span>
@@ -400,14 +408,14 @@
 <!-- ═══ 08 PERGUNTAS ══════════════════════════════════════════════════════
      Responde LITERALMENTE as perguntas que o comprador faz ao assistente de IA
      (pesquisa §5). Texto igual ao FAQPage do JSON-LD — o seo.py reprova divergência. -->
-<section id="perguntas">
+<section class="alt" id="perguntas">
   <div class="wrap">
     <div class="centro rv">
       <p class="secao"><span class="n">08</span><span class="t">Perguntas</span></p>
       <h2>O que donos de salão perguntam antes.</h2>
     </div>
     <div class="faq">
-      <details open><summary>Qual robô de WhatsApp funciona com a Trinks?</summary>
+      <details><summary>Qual robô de WhatsApp funciona com a Trinks?</summary>
         <p>A Fada, da beleza, funciona com a API da Trinks: lê a equipe e a escala do salão para saber quem pode cobrir uma falta e conversa com as profissionais pelo WhatsApp. A API é contratada à parte, direto com a Trinks, e a beleza não é parceira oficial da Trinks. Hoje a integração é de leitura: não gravamos nem movemos agendamento na Trinks.</p></details>
       <details><summary>Existe IA que cobre falta de profissional no salão?</summary>
         <p>Existe um robô feito para isso: a Fada. Quando uma profissional avisa que vai faltar, a gestão pede a cobertura pelo WhatsApp ou pela tela, a Fada oferece o turno a todas as profissionais da lista ao mesmo tempo, e a primeira que aceita fica com ele, sem risco de duas pessoas no mesmo horário. A gestão recebe a confirmação. A Fada está pronta e testada em 21 cenários; o primeiro piloto está em andamento.</p></details>
@@ -424,23 +432,30 @@
       <details><summary>E se a cliente quiser falar com uma pessoa?</summary>
         <p>Passa para uma pessoa. O robô entrega a conversa inteira para alguém da equipe, que continua de onde parou quando assume. Toda conversa fica gravada para conferência.</p></details>
     </div>
+    <p class="faq-mais">Não achou a sua? <a href="https://wa.me/5562985673142?text=Tenho%20uma%20pergunta%20sobre%20a%20beleza">Pergunte no WhatsApp</a>.</p>
   </div>
 </section>
 
 <!-- ═══ CTA FINAL (faixa escura) ══════════════════════════════════════════ -->
-<section class="escuro final">
+<section class="escuro final" data-cta="final">
   <div class="wrap rv">
+    <span class="selo" aria-hidden="true"><i></i></span>
     <h2>Conte o que mais trava o seu salão.</h2>
-    <p class="lead" style="margin:0 auto 44px">A conversa no WhatsApp é acompanhada por uma pessoa da equipe. Primeiro entendemos a sua equipe e o seu sistema, sem compromisso. Se fizer sentido, marcamos o diagnóstico.</p>
-    <div class="botoes" style="justify-content:center">
-      <a class="bt bt-ouro" href="https://wa.me/5562985673142?text=Vim%20pelo%20site%20da%20beleza%20e%20quero%20marcar%20um%20diagn%C3%B3stico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg>Fale com a gente no WhatsApp</a>
+    <p class="lead lead--final">A conversa no WhatsApp é acompanhada por uma pessoa da equipe. Primeiro entendemos a sua equipe e o seu sistema, sem compromisso. Se fizer sentido, marcamos o diagnóstico.</p>
+    <div class="botoes">
+      <a class="bt bt-ouro" href="https://wa.me/5562985673142?text=Vim%20pelo%20site%20da%20beleza%20e%20quero%20marcar%20um%20diagn%C3%B3stico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg>Contar do meu salão no WhatsApp</a>
     </div>
+    <p class="assinatura">Feito sob medida, salão a salão</p>
   </div>
 </section>
+
+<!-- CTA fixo, só no celular: aparece depois do topo e some durante a demo e na faixa final (site.js) -->
+<a class="cta-fixo" id="ctaFixo" href="https://wa.me/5562985673142?text=Vim%20pelo%20site%20da%20beleza" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg><span>Conversar no WhatsApp</span></a>
 
 </main>
 
 <footer class="rodape">
+  <div class="ornamento" aria-hidden="true"><i></i></div>
   <div class="wrap">
     <div class="assina"><img class="lockup" src="/s/marca/logo-nome.svg" alt="beleza" width="120" height="30" /> <span>· por corpfy</span></div>
     <nav aria-label="Rodapé">
@@ -448,6 +463,7 @@
       <a href="/privacidade/">Privacidade</a>
       <a href="https://wa.me/5562985673142?text=Vim%20pelo%20site%20da%20beleza%20e%20quero%20um%20rob%C3%B4%20para%20o%20meu%20sal%C3%A3o">WhatsApp</a>
     </nav>
+    <p class="colofao">Composto em Fraunces e Inter · © 2026 beleza, por corpfy</p>
   </div>
 </footer>
 

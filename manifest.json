@@ -5,10 +5,11 @@
   "start_url": "/",
   "display": "browser",
   "background_color": "#FDFAF6",
-  "theme_color": "#2E1C16",
+  "theme_color": "#FDFAF6",
   "icons": [
     { "src": "/s/marca/favicon-32.png", "sizes": "32x32", "type": "image/png" },
     { "src": "/s/marca/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/s/marca/icone-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/s/marca/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/s/marca/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

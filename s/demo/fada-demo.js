@@ -15,7 +15,9 @@
   if (!raiz) return;
 
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TURNO = '13h às 20h';
+  var TURNO = '13h\u00a0às\u00a020h'; // espaço que não quebra: o horário nunca se parte
+  var ZAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg>';
+  var LINK_ZAP = 'https://wa.me/5562985673142?text=Vim%20pela%20demo%20da%20Fada';
   var EQUIPE = [
     { id: 'ana',   nome: 'Ana',   cor: '#7C4A2D' },
     { id: 'bia',   nome: 'Bia',   cor: '#5B6B4E' },
@@ -45,7 +47,6 @@
     '<span class="fd-av"><img src="/s/marca/simbolo.svg" alt="" width="36" height="36"></span>' +
     '<div><b>Fada</b><small>robô de cobertura do salão</small></div>'));
   var chat = el('div', 'fd-chat');
-  chat.setAttribute('aria-live', 'polite');
   tela.appendChild(chat);
   var compor = el('div', 'fd-compor');
   var chip = el('button', 'fd-chip', 'Avisar uma falta');
@@ -61,13 +62,13 @@
   var cards = {};
   EQUIPE.forEach(function (p) {
     var c = el('div', 'fd-card');
-    c.setAttribute('aria-live', 'polite');
     var topo = el('div', 'fd-card-topo',
       '<span class="fd-av" style="--c:' + p.cor + '">' + p.nome[0] + '</span><b>' + p.nome + '</b>');
     var st = el('span', 'fd-status', 'aguardando');
     topo.appendChild(st);
     var cc = el('div', 'fd-chat');
     var bs = el('div', 'fd-botoes some', '<span class="fd-b sim">Posso</span><span class="fd-b nao">Não posso</span>');
+    bs.setAttribute('aria-hidden', 'true'); // ilustração: quem toca é a profissional, não a visitante
     c.appendChild(topo); c.appendChild(cc); c.appendChild(bs);
     grade.appendChild(c);
     cards[p.id] = { el: c, st: st, chat: cc, bs: bs, nome: p.nome };
@@ -86,15 +87,26 @@
   var ctrl = el('div', 'fd-ctrl');
   var btIniciar = el('button', 'bt bt-cor', 'Avisar uma falta');
   btIniciar.type = 'button';
-  var btDeNovo = el('button', 'bt bt-linha', 'Ver de novo');
+  var btDeNovo = el('button', 'bt bt-linha', 'Repetir');
   btDeNovo.type = 'button';
   btDeNovo.hidden = true;
   // No fim da demo, o pico de vontade: CTA de WhatsApp ao lado do "Ver de novo".
-  var ctaFim = el('a', 'bt bt-zap', 'Quero isso no meu salão');
-  ctaFim.href = 'https://wa.me/5562985673142?text=Vim%20pela%20demo%20da%20Fada';
+  var ctaFim = el('a', 'bt bt-zap', ZAP + 'Quero a Fada no meu salão');
+  ctaFim.href = LINK_ZAP;
   ctaFim.hidden = true;
   ctrl.appendChild(btIniciar); ctrl.appendChild(ctaFim); ctrl.appendChild(btDeNovo);
   raiz.appendChild(ctrl);
+  // uma voz só para leitor de tela (antes eram 5 regiões falando ao mesmo tempo)
+  var voz = el('p', 'fd-sr');
+  voz.setAttribute('aria-live', 'polite');
+  raiz.appendChild(voz);
+  function fala(t) { voz.textContent = t; }
+  // fim da demo: o convite aparece DENTRO do celular da gestora, onde o olho está
+  var fim = el('div', 'fd-fim',
+    '<a class="fd-chip fd-chip-zap" href="' + LINK_ZAP + '">' + ZAP + 'Quero a Fada no meu salão</a>' +
+    '<button type="button" class="fd-rever">Repetir</button>');
+  fim.hidden = true;
+  compor.appendChild(fim);
   raiz.appendChild(el('p', 'fd-legenda',
     'Exemplo ilustrativo, com nomes fictícios. A Fada de verdade usa o WhatsApp oficial, com ' +
     'mensagens aprovadas e os botões Posso e Não posso; o primeiro piloto está em andamento.'));
@@ -155,6 +167,8 @@
     [0, function () {
       chip.disabled = true; btIniciar.disabled = true;
       chat.innerHTML = '';
+      chat.appendChild(el('div', 'fd-dia', 'Hoje'));
+      raiz.classList.add('rodou');
       msg(chat, 'A Júlia avisou que não vem hoje. Preciso cobrir o turno das ' + TURNO + '.', 'out', 0);
       passo(1);
     }],
@@ -163,17 +177,17 @@
       digitar(false);
       msg(chat, 'Certo! Vou oferecer o turno de hoje, ' + TURNO + ', para 4 profissionais da sua lista ao mesmo tempo. A primeira que aceitar fica com ele.', 'in', 1);
     }],
-    [3100, function () { EQUIPE.forEach(function (p) { oferta(p.id); }); passo(2); mostra(lEquipe); }],
+    [3100, function () { EQUIPE.forEach(function (p) { oferta(p.id); }); passo(2); mostra(lEquipe); fala('A Fada ofereceu o turno a 4 profissionais.'); }],
     [4700, function () {
-      responde('bia', false, function (c) { c.el.classList.add('recusou'); c.st.textContent = 'não pode'; });
+      responde('bia', false, function (c) { c.el.classList.add('recusou'); c.st.textContent = 'não pode'; fala('Bia não pode.'); });
     }],
     [5800, function () {
-      responde('carla', false, function (c) { c.el.classList.add('recusou'); c.st.textContent = 'não pode'; });
+      responde('carla', false, function (c) { c.el.classList.add('recusou'); c.st.textContent = 'não pode'; fala('Carla não pode.'); });
     }],
     [7000, function () {
       responde('ana', true, function (c) {
         msg(c.chat, 'Combinado, Ana! O turno de hoje, ' + TURNO + ', é seu.', 'in', 2);
-        c.el.classList.add('aceitou'); c.st.textContent = 'aceitou primeiro';
+        c.el.classList.add('aceitou'); c.st.textContent = 'aceitou primeiro'; fala('Ana aceitou primeiro.');
         passo(3);
       });
     }],
@@ -187,12 +201,13 @@
     [10400, function () {
       digitar(false);
       msg(chat, '<b>Coberto por Ana — ' + TURNO + '.</b>', 'in', 3, 'fd-ok');
+      fala('Coberto por Ana, das 13 às 20 horas.');
       passo(4);
       mostra(cel);
     }],
     [11200, function () {
       btIniciar.hidden = true; btDeNovo.hidden = false; ctaFim.hidden = false; btIniciar.disabled = false;
-      chip.disabled = false; // o chip do celular não fica "morto" no fim: tocar de novo recomeça
+      chip.disabled = false; chip.hidden = true; fim.hidden = false; // o convite toma o lugar do chip
       rodando = false;
     }]
   ];
@@ -227,6 +242,7 @@
       c.st.textContent = 'aguardando';
     });
     passo(0);
+    fim.hidden = true; chip.hidden = false;
     chip.disabled = false; btIniciar.disabled = false;
     btIniciar.hidden = true; btDeNovo.hidden = true; ctaFim.hidden = true;
     digitando = null;
@@ -241,6 +257,7 @@
   chip.addEventListener('click', iniciar);
   btIniciar.addEventListener('click', iniciar);
   btDeNovo.addEventListener('click', iniciar);
+  fim.querySelector('.fd-rever').addEventListener('click', iniciar);
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
