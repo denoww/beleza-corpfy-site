@@ -21,6 +21,7 @@
     var celular = window.matchMedia('(max-width: 640px)').matches;
     var url = celular && VIDEO_9X16 ? VIDEO_9X16 : VIDEO_16X9;
     if (celular && VIDEO_9X16) video.classList.add('retrato');
+    else video.classList.add('horizontal');
     if (VIDEO_POSTER) video.poster = VIDEO_POSTER;
     video.src = url;
     video.hidden = false;

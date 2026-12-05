@@ -92,8 +92,8 @@
   ctrl.appendChild(btIniciar); ctrl.appendChild(btDeNovo);
   raiz.appendChild(ctrl);
   raiz.appendChild(el('p', 'fd-legenda',
-    'Exemplo ilustrativo, com nomes fictícios. Na operação real a Fada usa o WhatsApp oficial, ' +
-    'com mensagens aprovadas e os botões Posso e Não posso.'));
+    'Exemplo ilustrativo, com nomes fictícios. A Fada de verdade usa o WhatsApp oficial, com ' +
+    'mensagens aprovadas e os botões Posso e Não posso; o primeiro piloto está em andamento.'));
 
   // ---------- ações elementares ----------
   function msg(alvo, txt, lado, min, extra) {
@@ -115,6 +115,15 @@
     [].forEach.call(passos.children, function (li, i) {
       li.className = i < n - 1 ? 'feito' : (i === n - 1 ? 'on' : '');
     });
+  }
+  // Celular: gestora e equipe não cabem juntas na tela. Quando a Fada dispara a oferta, a
+  // página desce até os celulares da equipe; quando chega o "Coberto", volta para a gestora.
+  // Só se a demo estiver rodando (o visitante tocou) e nunca com reduced-motion.
+  function mostra(alvo) {
+    if (reduz || window.innerWidth > 860) return;
+    var r = alvo.getBoundingClientRect();
+    if (r.top >= 60 && r.bottom <= window.innerHeight) return;
+    window.scrollTo({ top: window.scrollY + r.top - 70, behavior: 'smooth' });
   }
   function oferta(p) {
     var c = cards[p];
@@ -148,7 +157,7 @@
       digitar(false);
       msg(chat, 'Certo! Vou oferecer o turno de hoje, ' + TURNO + ', para 4 profissionais da sua lista ao mesmo tempo. A primeira que aceitar fica com ele.', 'in', 1);
     }],
-    [3100, function () { EQUIPE.forEach(function (p) { oferta(p.id); }); passo(2); }],
+    [3100, function () { EQUIPE.forEach(function (p) { oferta(p.id); }); passo(2); mostra(lEquipe); }],
     [4700, function () {
       responde('bia', false, function (c) { c.el.classList.add('recusou'); c.st.textContent = 'não pode'; });
     }],
@@ -173,6 +182,7 @@
       digitar(false);
       msg(chat, '<b>Coberto por Ana — ' + TURNO + '.</b>', 'in', 3, 'fd-ok');
       passo(4);
+      mostra(cel);
     }],
     [11200, function () {
       msg(chat, 'Bia e Carla não podiam. A Duda respondeu depois e já ficou sabendo.', 'in', 3);

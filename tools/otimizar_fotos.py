@@ -17,7 +17,7 @@ LIMITE = 250 * 1024
 # nome_saida: (arquivo_original, caixa (x0,y0,x1,y1) em fração ou None, largura final)
 FOTOS = {
     'hero':          ('hero_2.jpg',          (0.03, 0.0, 0.958, 0.914), 1600),  # 16:9 sem os bilhetes
-    'hero-celular':  ('hero_2.jpg',          (0.352, 0.0, 0.768, 0.911), 900),  # 4:5 rosto + celular
+    'hero-4x5':      ('hero_2.jpg',          (0.352, 0.0, 0.768, 0.911), 900),  # 4:5 rosto + celular (desktop)
     'profissional':  ('profissional_2.jpg',  None, 1200),
     'salao':         ('salao_2.jpg',         None, 1400),
     'recepcao':      ('recepcao_2.jpg',      None, 1200),

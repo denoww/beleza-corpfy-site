@@ -96,19 +96,26 @@ section[id]{scroll-margin-top:64px}
 .nota{font-size:14px;color:var(--tinta-2);margin-top:14px}
 @media (max-width:480px){.hero .botoes .bt,.final .botoes .bt{width:100%}}
 
-/* ---------- HERO ---------- */
-.hero{padding:72px 0 40px;text-align:center}
-.hero h1{max-width:19ch;margin-left:auto;margin-right:auto}
-.hero .lead{margin:0 auto 28px}
-.selo{display:inline-flex;align-items:center;gap:8px;background:var(--cor-clara);color:var(--cor-escura);font-size:14px;font-weight:600;
-  padding:6px 14px;border-radius:980px;margin-bottom:22px}
-.selo img{width:18px;height:18px}
-.midia-hero{margin:44px auto 0;max-width:1080px;padding:0 24px}
-.midia-hero picture img,.midia-hero video{width:100%;border-radius:28px;aspect-ratio:16/9;object-fit:cover;object-position:50% 38%;background:#f2e6ec}
-@media (max-width:640px){
-  .hero{padding:44px 0 24px}
-  .midia-hero{padding:0 16px;margin-top:32px}
-  .midia-hero picture img{aspect-ratio:4/5;object-position:56% 45%;border-radius:22px}
+/* ---------- HERO ----------
+   Desktop: texto à esquerda, mídia (foto hoje, vídeo amanhã) à direita — a demo da Fada
+   aparece logo abaixo, perto da primeira dobra (juiz de venda, 04/12). Celular: texto em campo
+   sólido e a mídia INTEIRA embaixo (cicatriz das irmãs: foto atrás de texto vira borrão). */
+.hero{padding:64px 0 56px}
+.hero-grade{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;max-width:var(--max);margin:0 auto;padding:0 24px}
+.hero h1{font-size:clamp(34px,4.6vw,56px)}
+.hero .lead{margin:0 0 28px}
+.chamada{font-size:clamp(20px,2.2vw,24px);font-weight:600;letter-spacing:-.015em;color:var(--cor);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.chamada img{width:30px;height:30px;flex-shrink:0}
+.midia-hero picture img,.midia-hero video{width:100%;border-radius:28px;aspect-ratio:4/5;object-fit:cover;object-position:56% 40%;background:#f2e6ec}
+.midia-hero video.horizontal{aspect-ratio:16/9}
+@media (max-width:900px){
+  .hero{padding:40px 0 28px;text-align:center}
+  .hero-grade{grid-template-columns:1fr;gap:28px;padding:0 20px}
+  .chamada{justify-content:center;text-align:center}
+  .chamada img{display:none}
+  .hero .lead{margin:0 auto 24px}
+  .hero .botoes{justify-content:center}
+  .midia-hero picture img{aspect-ratio:4/3;object-position:56% 30%;border-radius:22px}
   .midia-hero video.retrato{aspect-ratio:9/16;border-radius:22px}
 }
 .legenda-midia{font-size:13px;color:var(--tinta-2);margin-top:10px;text-align:center}

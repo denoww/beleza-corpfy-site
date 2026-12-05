@@ -101,12 +101,12 @@
         {
           "@type": "Question",
           "name": "Como diminuir as faltas de clientes no salão?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Lembrando a cliente na véspera e facilitando a resposta: uma mensagem no WhatsApp com botões para confirmar ou pedir outro horário. Quem pede para remarcar ou cancelar vai direto para a recepção, e quem não responde entra numa lista para alguém ligar. Para o horário que vagar, uma lista de espera oferece a vaga a quem quer encaixe." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Lembrando a cliente na véspera e facilitando a resposta: uma mensagem no WhatsApp com botões para confirmar ou pedir outro horário. Quem pede para remarcar ou cancelar vai direto para a recepção. Montamos isso sob medida, ligado ao seu sistema. Para o horário que vagar, dá para montar sob medida uma lista de espera que oferece a vaga a quem pediu encaixe." }
         },
         {
           "@type": "Question",
           "name": "Como reduzir faltas de pacientes no consultório?",
-          "acceptedAnswer": { "@type": "Answer", "text": "O que mais ajuda é lembrar o paciente na véspera e tornar a resposta fácil: uma mensagem no WhatsApp com botões para confirmar ou pedir remarcação, e a lista de quem não respondeu indo para a recepção ligar. A beleza monta esse robô de confirmação sob medida, ligado ao sistema do consultório quando ele oferece API." }
+          "acceptedAnswer": { "@type": "Answer", "text": "O que mais ajuda é lembrar o paciente na véspera e tornar a resposta fácil: uma mensagem no WhatsApp com botões para confirmar ou pedir remarcação, e quem pede remarcação vai para a recepção. A beleza monta esse robô de confirmação sob medida, ligado ao sistema do consultório quando ele oferece API." }
         },
         {
           "@type": "Question",
@@ -136,7 +136,7 @@
         {
           "@type": "Question",
           "name": "E se a cliente quiser falar com uma pessoa?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Passa na hora. O robô entrega a conversa inteira para alguém da equipe, que continua de onde parou. Quem responde PARAR deixa de receber mensagens, e toda conversa fica gravada para conferência." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Passa na hora. O robô entrega a conversa inteira para alguém da equipe, que continua de onde parou. Toda conversa fica gravada para conferência." }
         }
       ]
     }
@@ -167,33 +167,36 @@
 <main>
 
 <!-- ═══ HERO ═══════════════════════════════════════════════════════════════
-     Texto em campo sólido e a mídia INTEIRA embaixo (cicatriz das irmãs: foto atrás de
-     texto vira borrão no celular). O slot da mídia é o do VÍDEO narrado: enquanto as
+     Desktop: texto + mídia lado a lado (a demo sobe para perto da 1ª dobra). Celular: texto
+     em campo sólido e a mídia INTEIRA embaixo. O slot da mídia é o do VÍDEO narrado: enquanto as
      URLs de /s/js/site.js (TODO-VIDEO) estiverem vazias, mostra a foto do hero. -->
 <section class="hero">
-  <div class="wrap">
-    <span class="selo"><img src="/s/marca/simbolo.svg" alt="" width="18" height="18" />Faltou alguém? A Fada acha quem cubra.</span>
-    <h1>Robôs de WhatsApp sob medida para o seu salão — ligados no sistema que você já usa.</h1>
-    <p class="lead">Eles resolvem o que a agenda sozinha não resolve: profissional que falta, horário que vaga e cliente que não confirma.</p>
-    <div class="botoes" style="justify-content:center">
-      <a class="bt bt-zap" href="https://wa.me/5562985673142?text=Quero%20ver%20a%20Fada%20cobrindo%20uma%20falta">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-        Quero ver a Fada no meu salão
-      </a>
-      <a class="bt bt-linha" href="#demo">Testar a demo agora</a>
+  <div class="hero-grade">
+    <div>
+      <p class="chamada"><img src="/s/marca/simbolo.svg" alt="" width="30" height="30" />Faltou alguém? A Fada acha quem cubra.</p>
+      <h1>Robôs de WhatsApp sob medida para o seu salão — ligados no sistema que você já usa.</h1>
+      <p class="lead">Eles resolvem o que a agenda sozinha não resolve: profissional que falta, horário que vaga e cliente que não confirma.</p>
+      <div class="botoes">
+        <a class="bt bt-zap" href="https://wa.me/5562985673142?text=Quero%20ver%20a%20Fada%20cobrindo%20uma%20falta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Quero ver a Fada no meu salão
+        </a>
+        <a class="bt bt-linha" href="#demo">Testar a demo agora</a>
+      </div>
+      <p class="nota">Quem responde no WhatsApp é uma pessoa da equipe, não um robô.</p>
     </div>
-  </div>
-  <div class="midia-hero">
-    <!-- TODO-VIDEO: o <video> só aparece quando /s/js/site.js tiver as URLs da CDN. -->
-    <video id="videoHero" controls playsinline preload="none" poster="/s/img/hero.jpg" hidden></video>
-    <picture id="fotoHero">
-      <source media="(max-width: 640px)" type="image/webp" srcset="/s/img/hero-celular.webp" />
-      <source media="(max-width: 640px)" srcset="/s/img/hero-celular.jpg" />
-      <source type="image/webp" srcset="/s/img/hero.webp" />
-      <img src="/s/img/hero.jpg" width="1248" height="702" fetchpriority="high"
-           alt="Dona de salão de bairro sorrindo para o celular, com a equipe trabalhando ao fundo" />
-    </picture>
-    <p class="legenda-midia" id="ctaVideo" hidden>Viu o vídeo? <a href="https://wa.me/5562985673142?text=Vim%20pelo%20v%C3%ADdeo%20da%20beleza">Fale com a gente no WhatsApp</a>.</p>
+    <div class="midia-hero">
+      <!-- TODO-VIDEO: o <video> só aparece quando /s/js/site.js tiver as URLs da CDN. -->
+      <video id="videoHero" controls playsinline preload="none" poster="/s/img/hero.jpg" hidden></video>
+      <picture id="fotoHero">
+        <source media="(max-width: 900px)" type="image/webp" srcset="/s/img/hero.webp" />
+        <source media="(max-width: 900px)" srcset="/s/img/hero.jpg" />
+        <source type="image/webp" srcset="/s/img/hero-4x5.webp" />
+        <img src="/s/img/hero-4x5.jpg" width="559" height="700" fetchpriority="high"
+             alt="Dona de salão de bairro sorrindo para o celular, com a equipe trabalhando ao fundo" />
+      </picture>
+      <p class="legenda-midia" id="ctaVideo" hidden>Viu o vídeo? <a href="https://wa.me/5562985673142?text=Vim%20pelo%20v%C3%ADdeo%20da%20beleza">Fale com a gente no WhatsApp</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -202,14 +205,14 @@
      (inventário 04/12/2026). Pausa fora da tela e com a aba escondida. -->
 <section class="alt" id="demo">
   <div class="wrap centro">
-    <span class="olho">A Fada, ao vivo</span>
+    <span class="olho">A Fada, em demonstração</span>
     <h2>Faltou alguém? A Fada acha quem cubra antes de você pegar o telefone.</h2>
     <p class="lead">Isto não é um vídeo. Faça o papel da gestora: toque em <b>Avisar uma falta</b> e veja a Fada chamar a equipe.</p>
-    <span class="estado">Pronta e testada em 21 cenários · primeiro piloto em andamento</span>
+    <span class="estado">Pronta e testada em 21 cenários · primeiro piloto em andamento · próximos salões entram também por piloto</span>
   </div>
   <div class="wrap">
     <div class="fada-demo" id="fadaDemo">
-      <noscript><p class="centro">A demonstração precisa de JavaScript. Em resumo: você avisa a falta pelo WhatsApp, a Fada oferece o turno a quatro profissionais ao mesmo tempo, a primeira que aceita fica com ele, quem chega depois fica sabendo que já foi coberto, e você recebe "Coberto por Ana — 13h às 20h".</p></noscript>
+      <noscript><p class="centro">A demonstração precisa de JavaScript. Em resumo (exemplo ilustrativo, nomes fictícios): você avisa a falta pelo WhatsApp, a Fada oferece o turno a quatro profissionais ao mesmo tempo, a primeira que aceita fica com ele, quem chega depois fica sabendo que já foi coberto, e você recebe "Coberto por Ana — 13h às 20h".</p></noscript>
     </div>
     <div class="botoes" style="justify-content:center;margin-top:28px">
       <a class="bt bt-zap" href="https://wa.me/5562985673142?text=Vim%20pela%20demo%20da%20Fada">Quero a Fada no meu salão</a>
@@ -272,7 +275,7 @@
           <li>Você recebe a confirmação. A supervisora acompanha os avisos.</li>
         </ol>
         <p style="font-size:16px;color:var(--tinta-2)">Você define a antecedência, quem é chamada primeiro e quem está de folga ou de férias. Toda conversa fica gravada para conferência. Lê a equipe e a escala pela API da Trinks.</p>
-        <span class="estado">Pronta e testada em 21 cenários · primeiro piloto em andamento</span>
+        <span class="estado">Pronta e testada em 21 cenários · primeiro piloto em andamento · próximos salões entram também por piloto</span>
       </div>
       <picture>
         <source type="image/webp" srcset="/s/img/profissional.webp" />
@@ -285,25 +288,25 @@
       <article class="oferta rv">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h4"/></svg></div>
         <h3>Recepcionista de WhatsApp</h3>
-        <p>Responde preço, endereço e horário de funcionamento a qualquer hora, consulta os horários livres e deixa o pedido de agendamento pronto para a equipe confirmar.</p>
-        <p class="obs">Marcar direto na agenda depende da API do seu sistema: avaliamos no projeto.</p>
+        <p>Montamos sob medida: responde preço, endereço e horário de funcionamento a qualquer hora e deixa o pedido de agendamento pronto para a equipe confirmar.</p>
+        <p class="obs">Mostrar horários livres ou marcar direto na agenda depende do seu sistema: avaliamos no projeto.</p>
       </article>
       <article class="oferta rv">
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div>
         <h3>Confirmação e remarcação</h3>
-        <p>Lembrete na véspera com botões para confirmar ou pedir outro horário. Quem pede para remarcar ou cancelar vai direto para a recepção, já identificada.</p>
+        <p>Montamos sob medida: lembrete na véspera com botões para confirmar ou pedir outro horário. Quem pede para remarcar ou cancelar vai direto para a recepção, já identificada.</p>
         <p class="obs">Mensagem do WhatsApp oficial: cobrada pela Meta.</p>
       </article>
       <article class="oferta rv">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15v6M14 18h6"/></svg></div>
         <h3>Encaixe e lista de espera</h3>
-        <p>A cliente entra na lista pelo WhatsApp. Vagou um horário, o robô oferece a quem está na lista e a primeira que aceita fica com ele — a mesma trava da Fada.</p>
+        <p>Montamos sob medida a partir do motor da Fada: a cliente entra na lista pelo WhatsApp e, quando vaga um horário, o robô oferece a vaga e a primeira que aceita fica com ela, com a mesma trava.</p>
         <p class="obs">Só para quem pediu para entrar na lista. A recepção marca na agenda.</p>
       </article>
       <article class="oferta rv">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></div>
         <h3>Reativação de cliente sumida</h3>
-        <p>Encontra quem não volta há tempo e manda um convite no momento certo, para quem aceitou receber mensagens do salão.</p>
+        <p>Montamos sob medida: a partir da sua base, separamos quem não volta há tempo e mandamos um convite no momento certo, só para quem aceitou receber mensagens do salão.</p>
         <p class="obs">Com consentimento e dentro da LGPD. Nada de disparo em massa.</p>
       </article>
       <article class="oferta rv">
@@ -315,8 +318,8 @@
       <article class="oferta rv">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21V9l5-4 5 4v12M13 21V11l4-3 4 3v10M3 21h18"/></svg></div>
         <h3>Rede e franquia</h3>
-        <p>Regra por unidade: quem pode cobrir onde, quem é chamada primeiro, quem está de folga. Mapeamos com a rede e entregamos unidade por unidade.</p>
-        <p class="obs">A Fada foi desenhada desde o começo para uma rede de salões.</p>
+        <p>Montamos regra por unidade: quem pode cobrir onde, quem é chamada primeiro, quem está de folga. Mapeamos com a rede e entregamos unidade por unidade.</p>
+        <p class="obs">Sob medida: no diagnóstico definimos as regras de cada unidade.</p>
         <p style="margin-top:12px"><a href="https://wa.me/5562985673142?text=Tenho%20uma%20rede%20de%20sal%C3%B5es%20e%20quero%20um%20rob%C3%B4">Tenho uma rede</a></p>
       </article>
     </div>
@@ -355,12 +358,12 @@
     <div class="rv">
       <span class="olho">Chatbot que funciona de verdade</span>
       <h2>Robô que sabe a hora de chamar uma pessoa.</h2>
-      <p>O brasileiro dá nota <b>5,6 de 10</b> aos chatbots que já usou (Panorama Mobile Time/Opinion Box, <a href="https://www.uai.com.br/?p=182258" rel="noopener">via Uai</a>). A causa costuma ser a mesma: o robô que não deixa sair. O nosso foi feito para o contrário.</p>
+      <p>O brasileiro dá nota <b>5,6 de 10</b> aos chatbots que já usou (Panorama Mobile Time/Opinion Box, <a href="https://www.uai.com.br/?p=182258" rel="noopener">via Uai</a>). Uma queixa comum é o robô que não deixa sair. O nosso foi feito para o contrário.</p>
       <ul class="lista-check">
         <li>Passa a conversa inteira para alguém da equipe quando ela sai do combinado.</li>
-        <li>Quem responde PARAR deixa de receber mensagens.</li>
+        <li>Na Fada, quem responde PARAR deixa de receber mensagens.</li>
         <li>Toda conversa fica gravada para você conferir.</li>
-        <li>Chave geral e modo de teste: você liga, desliga e testa antes de valer.</li>
+        <li>Na Fada: chave geral e modo de teste — você liga, desliga e testa antes de valer.</li>
       </ul>
     </div>
   </div>
@@ -375,9 +378,9 @@
     </div>
     <div class="integra rv">
       <div>
-        <span class="tag tag-ok">Pronto</span>
+        <span class="tag tag-ok">Pronto para leitura</span>
         <h3>Trinks</h3>
-        <p>Funciona com a API da Trinks para ler a agenda, a equipe e a escala do salão. A API é contratada à parte, direto com a Trinks. A beleza não é parceira oficial da Trinks, e hoje a integração é só de leitura: quem marca na agenda continua sendo a sua equipe.</p>
+        <p>Funciona com a sua Trinks do jeito que ela está: lê a agenda, a equipe e a escala pela API e não mexe na sua agenda — quem marca continua sendo a sua equipe. A API é contratada à parte, direto com a Trinks; a beleza não é parceira oficial da Trinks.</p>
         <p style="margin:0"><a href="https://wa.me/5562985673142?text=Uso%20a%20Trinks%20e%20quero%20um%20rob%C3%B4%20para%20o%20meu%20sal%C3%A3o">Uso a Trinks</a></p>
       </div>
       <div>
@@ -449,9 +452,9 @@
       <details><summary>Existe IA que cobre falta de profissional no salão?</summary>
         <p>Existe um robô feito para isso: a Fada. Quando uma profissional avisa que vai faltar, a gestão pede a cobertura pelo WhatsApp ou pela tela, a Fada oferece o turno a todas as profissionais da lista ao mesmo tempo, e a primeira que aceita fica com ele, sem risco de duas pessoas no mesmo horário. A gestão recebe a confirmação. A Fada está pronta e testada em 21 cenários; o primeiro piloto está em andamento.</p></details>
       <details><summary>Como diminuir as faltas de clientes no salão?</summary>
-        <p>Lembrando a cliente na véspera e facilitando a resposta: uma mensagem no WhatsApp com botões para confirmar ou pedir outro horário. Quem pede para remarcar ou cancelar vai direto para a recepção, e quem não responde entra numa lista para alguém ligar. Para o horário que vagar, uma lista de espera oferece a vaga a quem quer encaixe.</p></details>
+        <p>Lembrando a cliente na véspera e facilitando a resposta: uma mensagem no WhatsApp com botões para confirmar ou pedir outro horário. Quem pede para remarcar ou cancelar vai direto para a recepção. Montamos isso sob medida, ligado ao seu sistema. Para o horário que vagar, dá para montar sob medida uma lista de espera que oferece a vaga a quem pediu encaixe.</p></details>
       <details><summary>Como reduzir faltas de pacientes no consultório?</summary>
-        <p>O que mais ajuda é lembrar o paciente na véspera e tornar a resposta fácil: uma mensagem no WhatsApp com botões para confirmar ou pedir remarcação, e a lista de quem não respondeu indo para a recepção ligar. A beleza monta esse robô de confirmação sob medida, ligado ao sistema do consultório quando ele oferece API.</p></details>
+        <p>O que mais ajuda é lembrar o paciente na véspera e tornar a resposta fácil: uma mensagem no WhatsApp com botões para confirmar ou pedir remarcação, e quem pede remarcação vai para a recepção. A beleza monta esse robô de confirmação sob medida, ligado ao sistema do consultório quando ele oferece API.</p></details>
       <details><summary>Existe chatbot que agenda direto no Clinicorp?</summary>
         <p>A beleza não tem integração pronta com o Clinicorp e não é parceira dele. Se o consultório usa Clinicorp ou outro sistema, avaliamos no diagnóstico o que ele permite pela API; quando não dá para gravar direto, o robô deixa o pedido pronto e quem confirma o horário é a recepção.</p></details>
       <details><summary>Quanto custa um robô de WhatsApp para salão?</summary>
@@ -463,7 +466,7 @@
       <details><summary>Preciso trocar de sistema?</summary>
         <p>Não. O robô trabalha em cima do que você já usa. Com a Trinks, a leitura de agenda e equipe já funciona pela API. Com outro sistema, planilha ou caderno, avaliamos no projeto como ligar.</p></details>
       <details><summary>E se a cliente quiser falar com uma pessoa?</summary>
-        <p>Passa na hora. O robô entrega a conversa inteira para alguém da equipe, que continua de onde parou. Quem responde PARAR deixa de receber mensagens, e toda conversa fica gravada para conferência.</p></details>
+        <p>Passa na hora. O robô entrega a conversa inteira para alguém da equipe, que continua de onde parou. Toda conversa fica gravada para conferência.</p></details>
     </div>
   </div>
 </section>
@@ -472,7 +475,7 @@
 <section class="escuro final">
   <div class="wrap rv">
     <h2>Conte o que mais trava o seu salão.</h2>
-    <p class="lead" style="margin:0 auto 28px">A primeira conversa é para entender o problema. Se fizer sentido, marcamos o diagnóstico.</p>
+    <p class="lead" style="margin:0 auto 28px">Quem responde é uma pessoa da equipe, não um robô. A primeira conversa é para entender a sua equipe e o seu sistema, sem compromisso. Se fizer sentido, marcamos o diagnóstico.</p>
     <div class="botoes" style="justify-content:center">
       <a class="bt bt-zap" href="https://wa.me/5562985673142?text=Vim%20pelo%20site%20da%20beleza%20e%20quero%20marcar%20um%20diagn%C3%B3stico">Fale com a gente no WhatsApp</a>
     </div>
