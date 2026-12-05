@@ -1,0 +1,14 @@
+/* Tokens de COR da marca beleza — a ÚNICA fonte dos hex da marca no site.
+   Trocar a marca = trocar este arquivo + os arquivos de imagem de /s/marca/ (e, por limitação
+   do HTML/manifest, o theme-color do <head> e do manifest.json; o guard avisa se divergirem).
+   Nomes fixados pelo BRIEF — não renomear. Contraste medido em /s/marca/LEIA-ME.md. */
+:root{
+  --cor:#BE185D;             /* rosa profundo — 6,04:1 no branco (AA texto) */
+  --cor-escura:#831843;      /* hover e texto miúdo — 9,65:1 */
+  --cor-clara:#FCE7F3;
+  --acento-negativo:#F472B6; /* acento em fundo escuro — 6,35:1 no #1d1d1f */
+  --tinta:#1d1d1f;
+  --fundo:#ffffff;
+  --fundo-alt:#FFF7FB;
+  --cor-borda:color-mix(in srgb, var(--cor) 45%, transparent);
+}

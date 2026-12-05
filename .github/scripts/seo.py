@@ -275,6 +275,28 @@ def confere_estaticos() -> None:
             confere_assets(arq, arq.read_text(encoding='utf-8'))
 
 
+def confere_marca() -> None:
+    """A marca é isolada em /s/marca/ (o logo é provisório e vai ser trocado). O hex da marca
+    vive SÓ no `tokens.css`; fora dele, só o theme-color (HTML/manifest não aceitam var()), que
+    tem de bater com o `--cor`. Hex da marca solto em CSS/HTML/JS = trocar a marca deixa sobra."""
+    tok = (RAIZ / 's' / 'marca' / 'tokens.css').read_text(encoding='utf-8')
+    hexes = dict(re.findall(r'--([a-z-]+):\s*(#[0-9A-Fa-f]{6})', tok))
+    cor = hexes.get('cor', '').lower()
+    marca = {hexes[k].lower() for k in ('cor', 'cor-escura', 'cor-clara', 'acento-negativo') if k in hexes}
+    for arq in [RAIZ / 'index.html', RAIZ / 'privacidade' / 'index.html', *sorted((RAIZ / 's').rglob('*'))]:
+        if not arq.is_file() or arq.suffix not in ('.css', '.js', '.html') or arq.parent.name == 'marca':
+            continue
+        txt = arq.read_text(encoding='utf-8')
+        for h in re.findall(r'#[0-9A-Fa-f]{6}\b', txt):
+            if h.lower() in marca and not re.search(r'theme-color" content="' + re.escape(h), txt):
+                falha(f'{arq.relative_to(RAIZ)}: hex da marca {h} solto — use var(--…) do /s/marca/tokens.css')
+    for arq, padrao in ((RAIZ / 'index.html', r'theme-color" content="(#[0-9A-Fa-f]{6})'),
+                        (RAIZ / 'manifest.json', r'"theme_color":\s*"(#[0-9A-Fa-f]{6})')):
+        m = re.search(padrao, arq.read_text(encoding='utf-8'))
+        if m and m.group(1).lower() != cor:
+            falha(f'{arq.name}: theme-color {m.group(1)} ≠ --cor {cor} do tokens.css')
+
+
 def confere_llms() -> None:
     """O `llms.txt` também é copy pública — e é o que o assistente de IA lê primeiro."""
     llms = RAIZ / 'llms.txt'
@@ -458,6 +480,7 @@ def main() -> int:
     confere_arquivos_de_raiz()
     confere_preco_coerente()
     confere_estaticos()
+    confere_marca()
     confere_llms()
 
     for arq in sorted(paginas()):

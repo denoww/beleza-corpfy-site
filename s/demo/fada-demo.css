@@ -5,7 +5,7 @@
 .fd-rotulo{font-size:13px;font-weight:600;color:var(--cor-escura);margin:0 0 10px;letter-spacing:.01em}
 
 /* celular da gestora */
-.fd-cel{background:#111;border-radius:38px;padding:10px;box-shadow:0 30px 60px -30px rgba(131,24,67,.45)}
+.fd-cel{background:#111;border-radius:38px;padding:10px;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--cor-escura) 45%,transparent)}
 .fd-tela{background:var(--fd-fundo);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;height:520px}
 .fd-topo{display:flex;align-items:center;gap:10px;background:#fff;padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.06)}
 .fd-topo b{display:block;font-size:16px;font-weight:600}

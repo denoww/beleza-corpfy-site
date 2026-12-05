@@ -80,6 +80,10 @@ def main():
     # favicon.ico (16/32/48) a partir do PNG grande
     from PIL import Image
     Image.open(OUT / 'icone-512.png').save(OUT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+    # cópias exigidas na RAIZ do host (/favicon.ico etc.) — sempre derivadas daqui
+    import shutil
+    for n in ('favicon.ico', 'favicon-32.png', 'apple-touch-icon.png'):
+        shutil.copy(OUT / n, RAIZ / n)
     for n in ('logo-relatorio.png', 'logo-relatorio-negativo.png'):
         print(n, hashlib.md5((OUT / n).read_bytes()).hexdigest())
 

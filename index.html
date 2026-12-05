@@ -8,9 +8,11 @@
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://beleza.corpfy.com/" />
 
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<!-- Marca isolada em /s/marca/: trocar o logo = trocar os arquivos de lá (e rodar
+     tools/gen_marca.py, que também copia os ícones para a raiz). -->
+<link rel="icon" href="/s/marca/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/s/marca/favicon-32.png" />
+<link rel="apple-touch-icon" href="/s/marca/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.json" />
 <meta name="theme-color" content="#BE185D" />
 
@@ -32,6 +34,7 @@
 <!-- Tudo que é estático mora em /s/ (lista FECHADA de caminhos do host, ver CLAUDE.md).
      Fonte Inter servida daqui mesmo: sem Google Fonts, sem IP do visitante indo a terceiro. -->
 <link rel="preload" href="/s/fontes/inter.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/s/marca/tokens.css" />
 <link rel="stylesheet" href="/s/css/site.css" />
 <link rel="stylesheet" href="/s/demo/fada-demo.css" />
 <script>document.documentElement.classList.add('js')</script>
@@ -149,7 +152,7 @@
 <header class="nav">
   <div class="nav-in">
     <a class="marca" href="/" aria-label="beleza, início">
-      <img src="/s/marca/simbolo.svg" alt="" width="28" height="28" />beleza
+      <img class="lockup" src="/s/marca/logo.svg" alt="beleza" width="112" height="28" />
     </a>
     <nav class="nav-links" aria-label="Seções">
       <a href="#demo">A Fada</a>
@@ -487,7 +490,7 @@
 
 <footer class="rodape">
   <div class="wrap">
-    <div class="assina"><img src="/s/marca/simbolo.svg" alt="" width="22" height="22" />beleza <span>· por corpfy</span></div>
+    <div class="assina"><img class="lockup" src="/s/marca/logo.svg" alt="beleza" width="88" height="22" /> <span>· por corpfy</span></div>
     <nav aria-label="Rodapé">
       <a href="/logar">Entrar</a>
       <a href="/privacidade/">Privacidade</a>

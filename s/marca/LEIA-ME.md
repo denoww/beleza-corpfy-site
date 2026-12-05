@@ -44,3 +44,16 @@ pontas + dois brilhos menores) em branco num tile arredondado rosa (raio 22%).
 | `#5f5f66` (texto secundário) sobre `#ffffff` / `#FFF7FB` | 6,33:1 / 6,02:1 | AA ✅ |
 | brilho `#831843` sobre tile `#F472B6` (negativo) | 3,64:1 | ≥ 3:1 gráfico ✅ (não é texto) |
 | botão WhatsApp: branco sobre `#107C41` | 5,2:1 | AA ✅ (o `#128C4B` dava 4,30 e reprovava) |
+
+## Trocar a marca (logo provisório — o dono escolhe entre propostas)
+
+A marca é isolada aqui. O resto do site só **referencia** arquivos desta pasta:
+- cabeçalho e rodapé: `logo.svg` (lockup) · avatar da demo e chamada do hero: `simbolo.svg`
+- favicons/ícones: `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icone-512.png`
+  (as cópias exigidas na raiz do host — `/favicon.ico` etc. — saem do `tools/gen_marca.py`)
+- JSON-LD `logo`: `logo.png` · cores: **`tokens.css`** (único lugar com o hex da marca)
+- `og.jpg` (em `/s/img/`) é só foto, sem logo — não precisa trocar.
+
+Para trocar: substitua os arquivos (mesmos nomes) e os valores de `tokens.css`. Única exceção que
+o HTML/JSON não deixa ser variável: `theme-color` no `<head>` do `index.html` e no `manifest.json`
+— troque o hex nos dois (o `seo.py` avisa se divergirem do `--cor` do `tokens.css`).
