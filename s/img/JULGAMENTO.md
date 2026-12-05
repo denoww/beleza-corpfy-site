@@ -1,6 +1,25 @@
 # Julgamento das fotos — beleza.corpfy.com
 
-## Rodada PREMIUM (04/12/2026) — a que está no site
+## Rodada ELENCO (04/12/2026, noite) — a que está no site
+
+Decisão do dono: o site usa **as mesmas pessoas do vídeo** (elenco variado de propósito, com destaque
+para loira e ruiva, "quiet luxury"). Originais 1024×1024 e prompts em `scratchpad/beleza/ELENCO.md`
+(Bedrock Stability Ultra; seed não fixada, por isso se usa o ARQUIVO, não se regera a pessoa).
+Antes disso, duas tentativas de elenco próprio (v6–v9) foram descartadas por ordem do dono.
+
+| Vaga | Pessoa do elenco | Nota | Juiz | Recorte (fração do original) |
+|---|---|---|---|---|
+| Hero 4:5 (+ hero 16:9 e og) | `loira-dona-cafe` — dona loira platinada, seda marfim, café | **8** | quiet luxury, mãos e reflexo coerentes; sorri para a câmera; cabelo lê platinado (~50 anos) | (0,10; 0; 0,90; 1) · 16:9 y 6–62% |
+| Profissional 4:5 | `nipo-cabeleireira-celular` — nipo-brasileira de chanel, avental | **7,5** | crível, só o verso do celular | (0,13; 0; 0,93; 1) |
+| Recepção 4:5 | `negra-gestora-preocupada` — gestora negra ao telefone no balcão | **6,5** | rica e bonita, mas pose de influencer e mais jovem que o descrito; passa no eliminatório | (0,20; 0; 1; 1) |
+| Salão 21:9 | `ruiva-cabeleireira-e-senhora-grisalha` — ruiva secando cabelo de senhora 60+ | **7** | ruiva é o destaque do conjunto; recorte mostra o secador sem o espelho vazio | y 22–65% |
+
+**Conjunto: sim, com ressalva** — branca, nipo, negra, ruiva e senhora 60+, nenhum grupo domina e a
+ruiva se destaca. Ressalva: a loira lê como platinada/prateada (soma com a senhora grisalha) e três
+vagas repetem blusa de seda creme. Sem homens (aceitável num salão feminino; o barbeiro do elenco
+destoa do luxo). Fora do site: `trio-clientes-espera` (pose de catálogo) e `barbeiro-grisalho-…`.
+
+## Rodada PREMIUM (04/12/2026) — substituída
 
 Pedido do dono: site com cara de premium. Prompt-base: *editorial photograph for a luxury beauty
 magazine, high-end Brazilian hair salon, warm natural window light, sand, cream, warm beige and

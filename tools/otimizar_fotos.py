@@ -13,16 +13,14 @@ from PIL import Image
 ORIG = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 OUT = Path(__file__).resolve().parents[1] / 's' / 'img'
 LIMITE = 250 * 1024
-SALAO, SALAO_CAIXA = 'v4salao_4.jpg', (0.0, 0.06, 1.0, 0.82)  # juiz: v4salao_4, 7/10
-
-# nome_saida: (arquivo_original, caixa (x0,y0,x1,y1) em fração ou None, largura final)
+# rodada ELENCO (04/12/2026): as MESMAS pessoas do vídeo — originais 1024x1024 em scratchpad/beleza/elenco/
+# (ELENCO.md). Sem upscale: 1024 px é o maior original que existe.
 FOTOS = {
-    # rodada PREMIUM (04/12/2026, fotos v2/v3/v4 de fotos/gerar_v2.py, juiz em s/img/JULGAMENTO.md)
-    'hero-4x5':      ('v2hero_3.jpg',         (0.0145, 0.0, 0.9855, 1.0), 1000),   # 4:5
-    'hero':          ('v2hero_3.jpg',         (0.0, 0.08, 1.0, 0.543), 1200),      # 16:9 (poster do vídeo)
-    'profissional':  ('v2profissional_2.jpg', (0.28, 0.0, 0.828, 1.0), 1000),      # 4:5, sem os frascos da direita
-    'recepcao':      ('v2recepcao_3.jpg',     (0.346, 0.0, 0.894, 1.0), 1000),     # 4:5, sem monitor/teclado da esquerda
-    'salao':         (SALAO,                  SALAO_CAIXA, 1600),                   # 21:9
+    'hero-4x5':      ('loira-dona-cafe.jpg',                       (0.10, 0.0, 0.90, 1.0), 1024),   # 4:5
+    'hero':          ('loira-dona-cafe.jpg',                       (0.0, 0.06, 1.0, 0.6225), 1024), # 16:9 (poster do vídeo e og)
+    'profissional':  ('nipo-cabeleireira-celular.jpg',             (0.13, 0.0, 0.93, 1.0), 1024),   # 4:5
+    'recepcao':      ('negra-gestora-preocupada.jpg',              (0.20, 0.0, 1.00, 1.0), 1024),   # 4:5
+    'salao':         ('ruiva-cabeleireira-e-senhora-grisalha.jpg', (0.0, 0.22, 1.0, 0.6486), 1024), # 21:9
 }
 
 def salvar(img, nome):
@@ -56,7 +54,7 @@ def main():
     alvo = 1200 / 630
     W, H = h.size
     nh = round(W / alvo)
-    y0 = max(0, round(H * 0.45 - nh / 2))
+    y0 = max(0, round(H * 0.40 - nh / 2))
     og = h.crop((0, y0, W, y0 + nh)).resize((1200, 630), Image.LANCZOS)
     og.save(OUT / 'og.jpg', 'JPEG', quality=84, optimize=True, progressive=True)
     print('og.jpg', (OUT / 'og.jpg').stat().st_size // 1024, 'KB')
