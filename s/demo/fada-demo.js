@@ -89,7 +89,11 @@
   var btDeNovo = el('button', 'bt bt-linha', 'Ver de novo');
   btDeNovo.type = 'button';
   btDeNovo.hidden = true;
-  ctrl.appendChild(btIniciar); ctrl.appendChild(btDeNovo);
+  // No fim da demo, o pico de vontade: CTA de WhatsApp ao lado do "Ver de novo".
+  var ctaFim = el('a', 'bt bt-zap', 'Quero isso no meu salão');
+  ctaFim.href = 'https://wa.me/5562985673142?text=Vim%20pela%20demo%20da%20Fada';
+  ctaFim.hidden = true;
+  ctrl.appendChild(btIniciar); ctrl.appendChild(ctaFim); ctrl.appendChild(btDeNovo);
   raiz.appendChild(ctrl);
   raiz.appendChild(el('p', 'fd-legenda',
     'Exemplo ilustrativo, com nomes fictícios. A Fada de verdade usa o WhatsApp oficial, com ' +
@@ -185,10 +189,7 @@
       mostra(cel);
     }],
     [11200, function () {
-      msg(chat, 'Bia e Carla não podiam. A Duda respondeu depois e já ficou sabendo.', 'in', 3);
-    }],
-    [12000, function () {
-      btIniciar.hidden = true; btDeNovo.hidden = false; btIniciar.disabled = false;
+      btIniciar.hidden = true; btDeNovo.hidden = false; ctaFim.hidden = false; btIniciar.disabled = false;
       rodando = false;
     }]
   ];
@@ -224,7 +225,7 @@
     });
     passo(0);
     chip.disabled = false; btIniciar.disabled = false;
-    btIniciar.hidden = false; btDeNovo.hidden = true;
+    btIniciar.hidden = false; btDeNovo.hidden = true; ctaFim.hidden = true;
     digitando = null;
   }
   function iniciar() {
