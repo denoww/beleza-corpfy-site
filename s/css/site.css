@@ -426,3 +426,41 @@ html:not(.js) .rv-img img{clip-path:none;transform:none}
 .rv{opacity:.001;transform:translateY(12px);transition-duration:.7s}
 @media print{.rv,.rv-img img{opacity:1;transform:none;clip-path:none}}
 @media (prefers-reduced-motion:reduce){.rv,.rv-img img{opacity:1;transform:none;transition:none;clip-path:none}}
+
+/* ---------- PÓS-CONCORRENTES (05/12/2026) ---------- */
+/* frase de posição da Fada, logo abaixo do h2 da demo */
+.posicao{font-family:var(--serifa);font-size:clamp(20px,1.2vw + 14px,25px);line-height:1.35;color:var(--tinta);max-width:34ch;margin:18px auto 14px;text-wrap:balance}
+.posicao em{font-style:italic;color:var(--cor-escura)}
+
+/* a Fada em 4 passos visuais (substitui a lista em numeral romano) */
+.fada-destaque ol.quatro-passos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;counter-reset:f;margin:28px 0 26px}
+.fada-destaque ol.quatro-passos li{counter-increment:f;padding:20px 0;border-top:1px solid var(--linha);font-size:15.5px;line-height:1.45;color:var(--tinta-2)}
+.fada-destaque ol.quatro-passos li::before{content:counter(f,decimal-leading-zero);position:static;display:block;font-family:var(--serifa);font-size:22px;line-height:1;color:var(--ouro);margin-bottom:10px}
+.fada-destaque ol.quatro-passos b{display:block;font-family:var(--serifa);font-weight:400;font-size:20px;line-height:1.25;color:var(--tinta);margin-bottom:6px}
+.fada-destaque ol.quatro-passos span{display:block}
+.fada-destaque ol.quatro-passos li:nth-child(-n+2){border-top-color:var(--linha-ouro)}
+@media (max-width:520px){
+  .fada-destaque ol.quatro-passos{grid-template-columns:minmax(0,1fr)}
+  .fada-destaque ol.quatro-passos li{display:grid;grid-template-columns:40px minmax(0,1fr);padding:18px 0}
+  .fada-destaque ol.quatro-passos li::before{grid-row:1/3;margin:0;font-size:20px;padding-top:3px}
+  .fada-destaque ol.quatro-passos li:nth-child(2){border-top-color:var(--linha)}
+}
+
+/* seção 05 mais direta */
+#confianca .abre{font-size:18px;color:var(--tinta-2);margin:18px 0 0;max-width:44ch}
+#confianca .frase-forte{font-family:var(--serifa);font-size:clamp(22px,1.4vw + 14px,28px);line-height:1.3;color:var(--tinta);margin:18px 0 6px;text-wrap:balance}
+.lista-controle li{color:var(--tinta-2)}
+.lista-controle li b{font-weight:600;color:var(--tinta)}
+
+/* botões por situação (CTA final, faixa escura) */
+.situacoes{margin:44px auto 0;max-width:880px;padding-top:32px;border-top:1px solid color-mix(in srgb,var(--escuro-texto) 16%,transparent)}
+.situacoes-t{font-size:14px;letter-spacing:.04em;color:color-mix(in srgb,var(--escuro-texto) 82%,transparent);margin:0 0 16px}
+.situacoes-bts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.escuro a.bt-sit{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:var(--raio);font-size:15px;font-weight:500;
+  color:var(--escuro-texto);text-decoration:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--escuro-texto) 38%,transparent);transition:background .25s,color .25s,box-shadow .25s}
+.escuro a.bt-sit:hover{background:var(--escuro-texto);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--escuro-texto)}
+@media (max-width:480px){
+  .situacoes-bts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .escuro a.bt-sit{justify-content:center;text-align:center;padding:8px 10px;font-size:14px;line-height:1.25}
+}
+@media (prefers-reduced-motion:reduce){.escuro a.bt-sit{transition:none}}

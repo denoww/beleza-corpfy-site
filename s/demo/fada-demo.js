@@ -5,9 +5,13 @@
  * botões Posso / Não posso, a primeira que aceita fica (trava no banco: quem chega depois vê
  * "já foi coberto") e a gestão recebe a confirmação. Nomes fictícios, exemplo ilustrativo.
  *
+ * A demo CHEGA PRONTA (05/12/2026): o visitante vê a conversa inteira já resolvida, sem tocar,
+ * e "Ver de novo do começo" reproduz a animação. No celular, só 2 cartões da equipe + "ver as
+ * outras 2" (antes eram 4 cartões vazios ocupando ~2 telas).
+ *
  * Relógio próprio: o tempo só anda com a demo VISÍVEL e a aba ATIVA
- * (IntersectionObserver + visibilitychange). Com prefers-reduced-motion, tocar em
- * "Avisar uma falta" mostra direto o quadro final, sem animação.
+ * (IntersectionObserver + visibilitychange). Com prefers-reduced-motion, "Ver de novo do
+ * começo" mostra direto o quadro final, sem animação.
  */
 (function () {
   'use strict';
@@ -15,6 +19,8 @@
   if (!raiz) return;
 
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var instantaneo = false; // monta o quadro final de uma vez (estado de chegada da página)
+  function semAnim() { return reduz || instantaneo; }
   var TURNO = '13h\u00a0às\u00a020h'; // espaço que não quebra: o horário nunca se parte
   var ZAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg>';
   var LINK_ZAP = 'https://wa.me/5562985673142?text=Vim%20pela%20demo%20da%20Fada';
@@ -74,20 +80,30 @@
     cards[p.id] = { el: c, st: st, chat: cc, bs: bs, nome: p.nome };
   });
   lEquipe.appendChild(grade);
+  // celular: só os 2 primeiros cartões; o resto abre por este botão (CSS esconde no computador)
+  var btMais = el('button', 'fd-mais', 'Ver as outras 2 profissionais');
+  btMais.type = 'button';
+  btMais.setAttribute('aria-expanded', 'false');
+  btMais.addEventListener('click', function () {
+    var aberto = grade.classList.toggle('aberto');
+    btMais.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    btMais.textContent = aberto ? 'Mostrar menos' : 'Ver as outras 2 profissionais';
+  });
+  lEquipe.appendChild(btMais);
   palco.appendChild(lGestora);
   palco.appendChild(lEquipe);
   raiz.appendChild(palco);
 
   var passos = el('ol', 'fd-passos',
-    '<li>Você avisa a falta pelo WhatsApp</li>' +
-    '<li>A Fada chama todas ao mesmo tempo</li>' +
-    '<li>A primeira que aceita fica com o turno</li>' +
-    '<li>Você recebe: coberto</li>');
+    '<li>Avisou a falta</li>' +
+    '<li>A Fada chama todas</li>' +
+    '<li>A primeira fica</li>' +
+    '<li>Você recebe a confirmação</li>');
   raiz.appendChild(passos);
   var ctrl = el('div', 'fd-ctrl');
   var btIniciar = el('button', 'bt bt-cor', 'Avisar uma falta');
   btIniciar.type = 'button';
-  var btDeNovo = el('button', 'bt bt-linha', 'Repetir');
+  var btDeNovo = el('button', 'bt bt-linha', 'Ver de novo do começo');
   btDeNovo.type = 'button';
   btDeNovo.hidden = true;
   // No fim da demo, o pico de vontade: CTA de WhatsApp ao lado do "Ver de novo".
@@ -100,11 +116,11 @@
   var voz = el('p', 'fd-sr');
   voz.setAttribute('aria-live', 'polite');
   raiz.appendChild(voz);
-  function fala(t) { voz.textContent = t; }
+  function fala(t) { if (!instantaneo) voz.textContent = t; }
   // fim da demo: o convite aparece DENTRO do celular da gestora, onde o olho está
   var fim = el('div', 'fd-fim',
     '<a class="fd-chip fd-chip-zap" href="' + LINK_ZAP + '">' + ZAP + 'Quero a Fada no meu salão</a>' +
-    '<button type="button" class="fd-rever">Repetir</button>');
+    '<button type="button" class="fd-rever">Ver de novo do começo</button>');
   fim.hidden = true;
   compor.appendChild(fim);
   raiz.appendChild(el('p', 'fd-legenda',
@@ -113,7 +129,7 @@
 
   // ---------- ações elementares ----------
   function msg(alvo, txt, lado, min, extra) {
-    var m = el('div', 'fd-msg fd-' + lado + (extra ? ' ' + extra : '') + (reduz ? '' : ' fd-entra'),
+    var m = el('div', 'fd-msg fd-' + lado + (extra ? ' ' + extra : '') + (semAnim() ? '' : ' fd-entra'),
       txt + (min != null ? '<small>' + hora(min) + '</small>' : ''));
     // tira a classe da animação ao terminar: o estado final não depende de a animação ter rodado
     m.addEventListener('animationend', function () { m.classList.remove('fd-entra'); });
@@ -138,7 +154,7 @@
   // página desce até os celulares da equipe; quando chega o "Coberto", volta para a gestora.
   // Só se a demo estiver rodando (o visitante tocou) e nunca com reduced-motion.
   function mostra(alvo) {
-    if (reduz || window.innerWidth > 860) return;
+    if (semAnim() || window.innerWidth > 860) return;
     var r = alvo.getBoundingClientRect();
     if (r.top >= 60 && r.bottom <= window.innerHeight) return;
     window.scrollTo({ top: window.scrollY + r.top - 70, behavior: 'smooth' });
@@ -149,13 +165,13 @@
     msg(c.chat, 'Oi, ' + c.nome + '! Tem turno hoje, <b>' + TURNO + '</b>. Você pode cobrir?', 'in', 1);
     c.bs.classList.remove('some');
     c.st.textContent = 'nova mensagem';
-    if (!reduz) { c.el.classList.remove('recebeu'); void c.el.offsetWidth; c.el.classList.add('recebeu'); }
+    if (!semAnim()) { c.el.classList.remove('recebeu'); void c.el.offsetWidth; c.el.classList.add('recebeu'); }
   }
   function responde(p, sim, depois) {
     var c = cards[p];
     var b = c.bs.querySelector(sim ? '.sim' : '.nao');
     b.classList.add('toque');
-    agenda(reduz ? 0 : 350, function () {
+    agenda(semAnim() ? 0 : 350, function () {
       c.bs.classList.add('some');
       msg(c.chat, sim ? 'Posso' : 'Não posso', 'out', 2);
       depois(c);
@@ -216,7 +232,7 @@
   var visivel = true, abaAtiva = !document.hidden, rodando = false;
   var relogio = 0, ultimo = 0, fila = [], extras = [];
   function agenda(ms, fn) {
-    if (reduz) { fn(); return; }
+    if (semAnim()) { fn(); return; }
     extras.push([relogio + ms, fn]);
   }
   function tick(t) {
@@ -247,10 +263,14 @@
     btIniciar.hidden = true; btDeNovo.hidden = true; ctaFim.hidden = true;
     digitando = null;
   }
+  function quadroFinal() {
+    zera();
+    ROTEIRO.forEach(function (r) { r[1](); });
+  }
   function iniciar() {
     if (rodando) return;
+    if (reduz) { quadroFinal(); fala('Coberto por Ana, das 13 às 20 horas.'); return; }
     zera();
-    if (reduz) { ROTEIRO.forEach(function (r) { r[1](); }); return; }
     fila = ROTEIRO.slice(); extras = []; relogio = 0; ultimo = 0; rodando = true;
     requestAnimationFrame(tick);
   }
@@ -266,5 +286,8 @@
   }
   document.addEventListener('visibilitychange', function () { abaAtiva = !document.hidden; ultimo = 0; });
 
-  zera();
+  // chega pronta: a conversa já resolvida, sem animação e sem falar no leitor de tela
+  instantaneo = true;
+  quadroFinal();
+  instantaneo = false;
 })();

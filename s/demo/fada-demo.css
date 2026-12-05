@@ -128,3 +128,18 @@
 .fd-rever{background:none;border:0;font:500 13px 'Inter',system-ui,sans-serif;color:var(--tinta-2);min-height:36px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .fd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 .fd-ctrl{min-height:54px}
+
+/* ---------- CHEGA PRONTA + CELULAR COMPACTO (05/12/2026) ---------- */
+/* "ver as outras 2": só existe no celular */
+.fd-mais{display:none}
+@media (max-width:520px){
+  .fd-cards:not(.aberto) .fd-card:nth-child(n+3){display:none}
+  .fd-mais{display:block;width:100%;margin-top:10px;min-height:44px;background:none;border:1px dashed color-mix(in srgb,var(--tinta) 22%,transparent);
+    border-radius:var(--raio);font:500 14px 'Inter',system-ui,sans-serif;color:var(--tinta-2);cursor:pointer}
+  .fd-mais:hover{color:var(--tinta);border-color:var(--fio)}
+  /* os 4 passos já aparecem na seção 03; aqui no celular só ocupariam espaço */
+  .fd-passos{display:none}
+  .fd-tela,.fada-demo.rodou .fd-tela{min-height:0}
+  .fd-legenda{margin-top:18px}
+  .fada-demo{margin-top:44px}
+}

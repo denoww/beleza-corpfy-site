@@ -106,6 +106,16 @@
         },
         {
           "@type": "Question",
+          "name": "Já tenho robô de agendamento. A Fada serve para quê?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Para o outro lado do balcão. O robô de agendamento conversa com a cliente; a Fada conversa com a sua equipe: quando alguém falta, ela oferece o turno às colegas e avisa a gestão quando uma aceita. Os dois trabalham juntos, cada um no seu número." }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso trocar o número de WhatsApp do salão?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Não. A Fada fala com a equipe por um número separado, só para o robô, no WhatsApp oficial — normalmente um chip novo. O número que as suas clientes já conhecem continua como está." }
+        },
+        {
+          "@type": "Question",
           "name": "Como diminuir as faltas de clientes no salão?",
           "acceptedAnswer": { "@type": "Answer", "text": "Lembrando a cliente na véspera e facilitando a resposta: uma mensagem no WhatsApp com botões para confirmar ou pedir outro horário. Quem pede para remarcar ou cancelar vai direto para a recepção. Montamos isso sob medida, ligado ao seu sistema. Para o horário que vagar, dá para montar sob medida uma lista de espera que oferece a vaga a quem pediu encaixe." }
         },
@@ -131,8 +141,18 @@
         },
         {
           "@type": "Question",
+          "name": "Consigo pausar ou desligar o robô?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sim. A Fada tem uma chave geral: desligada, ela para de chamar na hora e nenhuma mensagem nova sai. Ela começa desligada e, antes de valer, dá para testar com as mensagens indo só para os números que você escolher." }
+        },
+        {
+          "@type": "Question",
           "name": "E se a cliente quiser falar com uma pessoa?",
           "acceptedAnswer": { "@type": "Answer", "text": "Passa para uma pessoa. O robô entrega a conversa inteira para alguém da equipe, que continua de onde parou quando assume. Toda conversa fica gravada para conferência." }
+        },
+        {
+          "@type": "Question",
+          "name": "Com quem ficam os dados?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Com o seu salão. O salão é o controlador dos dados, e a beleza os trata em nome dele, só para operar o serviço. Não vendemos dados nem os usamos para publicidade. Encerrado o contrato, os dados são devolvidos ou eliminados, como o salão decidir. Detalhes na Política de Privacidade." }
         }
       ]
     }
@@ -203,7 +223,8 @@
   <div class="wrap centro rv">
     <p class="secao"><span class="n">01</span><span class="t">A Fada, em demonstração</span></p>
     <h2>Faltou alguém? A Fada chama a equipe toda antes de você pegar o telefone.</h2>
-    <p class="lead">Faça o papel da gestora: toque em <b>Avisar uma falta</b> e veja a Fada chamar a equipe.</p>
+    <p class="posicao">Robô que responde cliente já existe. A Fada cuida do outro lado do balcão: <em>a sua equipe</em>.</p>
+    <p class="lead">Abaixo, uma falta coberta do aviso ao “coberto”. Toque em <b>Ver de novo do começo</b> para assistir passo a passo.</p>
     <p class="estado">Pronta e testada em 21 cenários · primeiro piloto em andamento · próximos salões entram também por piloto</p>
   </div>
   <div class="wrap">
@@ -267,11 +288,11 @@
       <div class="rv">
         <p class="secao secao--cola"><span class="t">Feita só para cobrir falta de profissional</span></p>
         <h3 class="h3-grande">Fada: cobertura de falta de profissional</h3>
-        <ol>
-          <li>A profissional avisa que vai faltar, e você pede a cobertura pelo WhatsApp ou pela tela.</li>
-          <li>A Fada oferece o turno a todas da sua lista ao mesmo tempo, com os botões Posso e Não posso.</li>
-          <li>A primeira que aceita fica com o turno. Quem responde depois fica sabendo que já foi coberto.</li>
-          <li>Você recebe a confirmação. A supervisora acompanha os avisos.</li>
+        <ol class="quatro-passos">
+          <li><b>Avisou a falta</b><span>A profissional avisa a Fada pelo WhatsApp, ou você pede a cobertura.</span></li>
+          <li><b>A Fada chama todas</b><span>Oferece o turno, ao mesmo tempo, a quem pode cobrir, com os botões Posso e Não posso.</span></li>
+          <li><b>A primeira fica</b><span>Quem toca Posso primeiro leva o turno. As outras ficam sabendo que já foi coberto — nunca duas no mesmo horário.</span></li>
+          <li><b>Você recebe a confirmação</b><span>A gestão recebe “coberto”, com o nome de quem vai. Se ninguém puder, a supervisora é lembrada até resolver.</span></li>
         </ol>
         <p class="det">Você define a antecedência, quem é chamada primeiro e quem está de folga ou de férias. Toda conversa fica gravada para conferência. Lê a equipe e a escala pela API da Trinks.</p>
         <p class="estado">Pronta e testada em 21 cenários · primeiro piloto em andamento · próximos salões entram também por piloto</p>
@@ -353,12 +374,14 @@
     <div class="rv">
       <p class="secao"><span class="n">05</span><span class="t">Chatbot que sabe a hora de parar</span></p>
       <h2>Robô que sabe a hora de chamar uma pessoa.</h2>
-      <p>O brasileiro dá nota <b>5,6 de 10</b> aos chatbots que já usou (Panorama Mobile Time/Opinion Box, <a href="https://www.uai.com.br/?p=182258" rel="noopener">via Uai</a>). Uma queixa comum é o robô que não deixa sair. O nosso foi feito para o contrário.</p>
-      <ul class="lista-fio">
-        <li>Passa a conversa inteira para alguém da equipe quando ela sai do combinado.</li>
-        <li>Toda conversa fica gravada para você conferir.</li>
-        <li>Na Fada, quem responde PARAR deixa de receber mensagens.</li>
-        <li>Na Fada: chave geral e modo de teste — você liga, desliga e testa antes de valer.</li>
+      <p class="abre">Tem robô que promete atender sem ninguém por perto. O nosso foi feito para o contrário.</p>
+      <p class="frase-forte">A Fada cuida da chamada. Você cuida do salão.</p>
+      <ul class="lista-fio lista-controle">
+        <li><b>Chave geral.</b> Desligou, a Fada para de chamar na hora e nenhuma mensagem nova sai.</li>
+        <li><b>Modo de teste.</b> Antes de valer, as mensagens vão só para os números que você escolher.</li>
+        <li><b>Uma pessoa assume.</b> Quando a conversa sai do combinado, ela passa inteira para alguém da equipe.</li>
+        <li><b>PARAR é respeitado.</b> Quem responde PARAR deixa de receber mensagens.</li>
+        <li><b>Tudo gravado.</b> Toda conversa fica registrada para você conferir.</li>
       </ul>
     </div>
   </div>
@@ -376,7 +399,7 @@
         <span class="tag">Pronto para leitura</span>
         <h3>Trinks</h3>
         <p>Funciona com a sua Trinks do jeito que ela está: lê a agenda, a equipe e a escala pela API e não mexe na sua agenda — quem marca continua sendo a sua equipe. A API é contratada à parte, direto com a Trinks; a beleza não é parceira oficial da Trinks.</p>
-        <p>Para a Fada, o salão precisa de: Trinks com a API contratada e um número de WhatsApp do salão no WhatsApp oficial.</p>
+        <p>Para a Fada, o salão precisa de: Trinks com a API contratada e um número de WhatsApp separado, só para o robô, no WhatsApp oficial.</p>
         <p class="sem-margem"><a class="bt bt-linha bt-p" href="https://wa.me/5562985673142?text=Uso%20a%20Trinks%20e%20quero%20um%20rob%C3%B4%20para%20o%20meu%20sal%C3%A3o">Uso a Trinks, quero conversar</a></p>
       </div>
       <div>
@@ -419,6 +442,10 @@
         <p>A Fada, da beleza, funciona com a API da Trinks: lê a equipe e a escala do salão para saber quem pode cobrir uma falta e conversa com as profissionais pelo WhatsApp. A API é contratada à parte, direto com a Trinks, e a beleza não é parceira oficial da Trinks. Hoje a integração é de leitura: não gravamos nem movemos agendamento na Trinks.</p></details>
       <details><summary>Existe IA que cobre falta de profissional no salão?</summary>
         <p>Existe um robô feito para isso: a Fada. Quando uma profissional avisa que vai faltar, a gestão pede a cobertura pelo WhatsApp ou pela tela, a Fada oferece o turno a todas as profissionais da lista ao mesmo tempo, e a primeira que aceita fica com ele, sem risco de duas pessoas no mesmo horário. A gestão recebe a confirmação. A Fada está pronta e testada em 21 cenários; o primeiro piloto está em andamento.</p></details>
+      <details><summary>Já tenho robô de agendamento. A Fada serve para quê?</summary>
+        <p>Para o outro lado do balcão. O robô de agendamento conversa com a cliente; a Fada conversa com a sua equipe: quando alguém falta, ela oferece o turno às colegas e avisa a gestão quando uma aceita. Os dois trabalham juntos, cada um no seu número.</p></details>
+      <details><summary>Preciso trocar o número de WhatsApp do salão?</summary>
+        <p>Não. A Fada fala com a equipe por um número separado, só para o robô, no WhatsApp oficial — normalmente um chip novo. O número que as suas clientes já conhecem continua como está.</p></details>
       <details><summary>Como diminuir as faltas de clientes no salão?</summary>
         <p>Lembrando a cliente na véspera e facilitando a resposta: uma mensagem no WhatsApp com botões para confirmar ou pedir outro horário. Quem pede para remarcar ou cancelar vai direto para a recepção. Montamos isso sob medida, ligado ao seu sistema. Para o horário que vagar, dá para montar sob medida uma lista de espera que oferece a vaga a quem pediu encaixe.</p></details>
       <details><summary>Quanto custa um robô de WhatsApp para salão?</summary>
@@ -429,8 +456,12 @@
         <p>Não prometemos prazo fixo, porque ele depende do sistema do salão e da aprovação do número e das mensagens no WhatsApp oficial pela Meta. O que combinamos é a ordem: diagnóstico, um piloto curto com critério de aceite definido antes, e a entrega por fases.</p></details>
       <details><summary>Preciso trocar de sistema?</summary>
         <p>Não. O robô trabalha em cima do que você já usa. Com a Trinks, a leitura de agenda e equipe já funciona pela API. Com outro sistema, planilha ou caderno, avaliamos no projeto como ligar.</p></details>
+      <details><summary>Consigo pausar ou desligar o robô?</summary>
+        <p>Sim. A Fada tem uma chave geral: desligada, ela para de chamar na hora e nenhuma mensagem nova sai. Ela começa desligada e, antes de valer, dá para testar com as mensagens indo só para os números que você escolher.</p></details>
       <details><summary>E se a cliente quiser falar com uma pessoa?</summary>
         <p>Passa para uma pessoa. O robô entrega a conversa inteira para alguém da equipe, que continua de onde parou quando assume. Toda conversa fica gravada para conferência.</p></details>
+      <details><summary>Com quem ficam os dados?</summary>
+        <p>Com o seu salão. O salão é o controlador dos dados, e a beleza os trata em nome dele, só para operar o serviço. Não vendemos dados nem os usamos para publicidade. Encerrado o contrato, os dados são devolvidos ou eliminados, como o salão decidir. Detalhes na <a href="/privacidade/">Política de Privacidade.</a></p></details>
     </div>
     <p class="faq-mais">Não achou a sua? <a href="https://wa.me/5562985673142?text=Tenho%20uma%20pergunta%20sobre%20a%20beleza">Pergunte no WhatsApp</a>.</p>
   </div>
@@ -444,6 +475,15 @@
     <p class="lead lead--final">A conversa no WhatsApp é acompanhada por uma pessoa da equipe. Primeiro entendemos a sua equipe e o seu sistema, sem compromisso. Se fizer sentido, marcamos o diagnóstico.</p>
     <div class="botoes">
       <a class="bt bt-ouro" href="https://wa.me/5562985673142?text=Vim%20pelo%20site%20da%20beleza%20e%20quero%20marcar%20um%20diagn%C3%B3stico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg>Contar do meu salão no WhatsApp</a>
+    </div>
+    <div class="situacoes">
+      <p class="situacoes-t">Ou comece pela sua situação — a mensagem já vai pronta:</p>
+      <div class="situacoes-bts">
+        <a class="bt-sit" href="https://wa.me/5562985673142?text=J%C3%A1%20uso%20a%20Trinks%20e%20quero%20ver%20a%20Fada%20no%20meu%20sal%C3%A3o">Já uso a Trinks</a>
+        <a class="bt-sit" href="https://wa.me/5562985673142?text=Uso%20outro%20sistema%20de%20agenda%20e%20quero%20saber%20se%20a%20Fada%20funciona%20com%20ele">Uso outro sistema</a>
+        <a class="bt-sit" href="https://wa.me/5562985673142?text=Tenho%20mais%20de%20uma%20unidade%20e%20quero%20a%20Fada%20na%20rede">Tenho mais de uma unidade</a>
+        <a class="bt-sit" href="https://wa.me/5562985673142?text=Algu%C3%A9m%20da%20minha%20equipe%20sempre%20falta%20e%20quero%20ver%20a%20Fada%20cobrindo">Alguém sempre falta</a>
+      </div>
     </div>
     <p class="assinatura">Feito sob medida, salão a salão</p>
   </div>

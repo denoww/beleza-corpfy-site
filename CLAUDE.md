@@ -71,7 +71,11 @@ Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **
 **WhatsApp:** todo CTA tem `text=` próprio (o site não tem analytics — mede-se pela frase que chega):
 "Quero ver a Fada cobrindo uma falta" (hero), "Vim pela demo da Fada", "Vim pelo vídeo da beleza"
 (só aparece com o vídeo ligado), "Tenho uma rede de salões…",
-"Uso a Trinks…", "Quero um robô sob medida…", "…quero marcar um diagnóstico" (CTA final).
+"Uso a Trinks…", "Quero um robô sob medida…", "…quero marcar um diagnóstico" (CTA final) e, desde
+05/12, os 4 botões por situação do CTA final: "Já uso a Trinks e quero ver a Fada…", "Uso outro sistema de agenda…",
+"Tenho mais de uma unidade…", "Alguém da minha equipe sempre falta…".
+
+**Demo:** chega PRONTA (quadro final sem tocar); "Ver de novo do começo" reproduz. No celular, 2 cartões + "Ver as outras 2".
 
 **Vídeo do topo:** preencher `VIDEO_16X9` / `VIDEO_9X16` / `VIDEO_POSTER` em `s/js/site.js`. Vazio =
 mostra a foto do hero (vídeo que não toca é pior que foto). O host do vídeo é CDN externa — se for
