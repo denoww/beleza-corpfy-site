@@ -1,7 +1,7 @@
 # beleza-corpfy-site — playbook
 
 Site de **beleza** ("por corpfy"): robôs de WhatsApp sob medida para salão, barbearia, estética e
-manicure (+ bloco modular de consultório odontológico). Carro-chefe: **Fada**, o robô que cobre
+manicure — SÓ salão e estética (decisão do dono, 04/12: dentista ganha `dentista.corpfy.com` depois). Carro-chefe: **Fada**, o robô que cobre
 falta de profissional. HTML estático escrito à mão, sem framework. Host único:
 **https://beleza.corpfy.com** (sem domínio próprio, decisão do dono).
 
@@ -62,7 +62,6 @@ Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **
 | Home (HTML + JSON-LD Organization/WebSite/Service sem Offer/FAQPage) | `index.html` |
 | CSS / JS do site (vídeo do topo: constantes **TODO-VIDEO**) | `s/css/site.css`, `s/js/site.js` |
 | Demo jogável da Fada (pausa fora da tela/aba, respeita reduced-motion) | `s/demo/` |
-| Bloco modular consultório (pode ir para `dentista.corpfy.com`) | entre `INÍCIO/FIM BLOCO MODULAR` no `index.html` + 2 perguntas do FAQ |
 | Marca final "Gota de ouro" (SVG só path/rect) + paleta nude/dourado em `tokens.css` + contraste medido | `s/marca/`, `s/marca/LEIA-ME.md`, gerador `tools/gen_marca.py` |
 | Fotos julgadas (webp + jpg ≤ 250 KB) | `s/img/`, `s/img/JULGAMENTO.md`, `tools/otimizar_fotos.py` |
 | Fontes auto-hospedadas: Inter (corpo, 30 KB) e Fraunces (títulos, tamanho óptico variável, 55 KB, OFL) | `s/fontes/` |
@@ -71,7 +70,7 @@ Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **
 
 **WhatsApp:** todo CTA tem `text=` próprio (o site não tem analytics — mede-se pela frase que chega):
 "Quero ver a Fada cobrindo uma falta" (hero), "Vim pela demo da Fada", "Vim pelo vídeo da beleza"
-(só aparece com o vídeo ligado), "Tenho consultório e quero um robô", "Tenho uma rede de salões…",
+(só aparece com o vídeo ligado), "Tenho uma rede de salões…",
 "Uso a Trinks…", "Quero um robô sob medida…", "…quero marcar um diagnóstico" (CTA final).
 
 **Vídeo do topo:** preencher `VIDEO_16X9` / `VIDEO_9X16` / `VIDEO_POSTER` em `s/js/site.js`. Vazio =

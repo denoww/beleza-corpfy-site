@@ -22,7 +22,6 @@ FOTOS = {
     'hero':          ('v2hero_3.jpg',         (0.0, 0.08, 1.0, 0.543), 1200),      # 16:9 (poster do vídeo)
     'profissional':  ('v2profissional_2.jpg', (0.28, 0.0, 0.828, 1.0), 1000),      # 4:5, sem os frascos da direita
     'recepcao':      ('v2recepcao_3.jpg',     (0.346, 0.0, 0.894, 1.0), 1000),     # 4:5, sem monitor/teclado da esquerda
-    'consultorio':   ('v3consultorio_4.jpg',  (0.271, 0.0, 0.819, 1.0), 1000),     # 4:5, sem o monitor da esquerda
     'salao':         (SALAO,                  SALAO_CAIXA, 1600),                   # 21:9
 }
 

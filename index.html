@@ -54,7 +54,7 @@
       "alternateName": "beleza por corpfy",
       "url": "https://beleza.corpfy.com/",
       "logo": "https://beleza.corpfy.com/s/marca/logo.png",
-      "description": "Robôs de WhatsApp sob medida para salão de beleza, barbearia, estética e consultório, ligados no sistema que o cliente já usa.",
+      "description": "Robôs de WhatsApp sob medida para salão de beleza, barbearia e estética, ligados no sistema que o cliente já usa.",
       "areaServed": "BR",
       "parentOrganization": { "@type": "Organization", "name": "corpfy" },
       "contactPoint": [
@@ -83,7 +83,7 @@
       "description": "Projeto sob medida: diagnóstico, piloto curto com critério de aceite e entrega por fases. Inclui a Fada, robô que oferece o turno de uma profissional que faltou às colegas pelo WhatsApp, ao mesmo tempo, e fica com a primeira que aceita. Funciona com a API da Trinks para ler agenda e equipe. Sempre passa a conversa para uma pessoa quando precisa.",
       "provider": { "@id": "https://beleza.corpfy.com/#organizacao" },
       "areaServed": "BR",
-      "audience": { "@type": "BusinessAudience", "audienceType": "Salões de beleza, barbearias, clínicas de estética, manicures e consultórios odontológicos" },
+      "audience": { "@type": "BusinessAudience", "audienceType": "Salões de beleza, barbearias, clínicas de estética e manicures" },
       "url": "https://beleza.corpfy.com/"
     },
     {
@@ -106,16 +106,6 @@
           "@type": "Question",
           "name": "Como diminuir as faltas de clientes no salão?",
           "acceptedAnswer": { "@type": "Answer", "text": "Lembrando a cliente na véspera e facilitando a resposta: uma mensagem no WhatsApp com botões para confirmar ou pedir outro horário. Quem pede para remarcar ou cancelar vai direto para a recepção. Montamos isso sob medida, ligado ao seu sistema. Para o horário que vagar, dá para montar sob medida uma lista de espera que oferece a vaga a quem pediu encaixe." }
-        },
-        {
-          "@type": "Question",
-          "name": "Como reduzir faltas de pacientes no consultório?",
-          "acceptedAnswer": { "@type": "Answer", "text": "O que mais ajuda é lembrar o paciente na véspera e tornar a resposta fácil: uma mensagem no WhatsApp com botões para confirmar ou pedir remarcação, e quem pede remarcação vai para a recepção. A beleza monta esse robô de confirmação sob medida, ligado ao sistema do consultório quando ele oferece API." }
-        },
-        {
-          "@type": "Question",
-          "name": "Existe chatbot que agenda direto no Clinicorp?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A beleza não tem integração pronta com o Clinicorp e não é parceira dele. Se o consultório usa Clinicorp ou outro sistema, avaliamos no diagnóstico o que ele permite pela API; quando não dá para gravar direto, o robô deixa o pedido pronto e quem confirma o horário é a recepção." }
         },
         {
           "@type": "Question",
@@ -233,14 +223,14 @@
         <cite>ABSB e Sebrae, pesquisa com mais de 60 salões, maio de 2022 — <a href="https://www.cnnbrasil.com.br/nacional/falta-de-profissionais-qualificados-afeta-44-dos-saloes-do-pais-aponta-pesquisa/" rel="noopener">via CNN Brasil</a></cite>
       </div>
       <div class="dor">
-        <div class="num">32%</div>
-        <p>dos agendamentos online em clínicas chegam fora do horário comercial — quando não há ninguém para responder.</p>
-        <cite>BoaConsulta, 21,9 mil pedidos em 2026 — <a href="https://medicinasa.com.br/?p=174980" rel="noopener">via Medicina S/A</a></cite>
+        <div class="num">73%</div>
+        <p>dos consumidores preferem mandar mensagem a usar outro canal para falar com uma empresa.</p>
+        <cite>73,3% — <a href="https://abcdacomunicacao.com.br/73-dos-consumidores-preferem-mensagens-e-64-ja-compram-pelo-whatsapp-aponta-pesquisa-da-plataforma/" rel="noopener">via ABC da Comunicação</a></cite>
       </div>
       <div class="dor">
-        <div class="num">22%</div>
-        <p>viram agendamento quando a resposta passa de 24 horas. Respondidos em até 1 hora, são de 56% a 59%.</p>
-        <cite>BoaConsulta, 21,9 mil pedidos em 2026 — <a href="https://medicinasa.com.br/?p=174980" rel="noopener">via Medicina S/A</a></cite>
+        <div class="num">5,6</div>
+        <p>é a nota, de 0 a 10, que o brasileiro dá aos chatbots que já usou. Robô mal feito afasta cliente.</p>
+        <cite>Panorama Mobile Time/Opinion Box — <a href="https://www.uai.com.br/?p=182258" rel="noopener">via Uai</a></cite>
       </div>
     </div>
     <p class="dor-texto">Números de pesquisas de mercado, citados como retrato do problema. Não são resultados da beleza.</p>
@@ -406,34 +396,6 @@
   </div>
 </section>
 
-<!-- ▼▼▼ INÍCIO BLOCO MODULAR: CONSULTÓRIO ODONTOLÓGICO ▼▼▼
-     Bloco isolado de propósito: pode ser movido inteiro para dentista.corpfy.com.
-     Depende só de .par/.consultorio do site.css, /s/img/consultorio.* e do item
-     "Como reduzir faltas de pacientes no consultório?" + "Existe chatbot que agenda direto
-     no Clinicorp?" do FAQ (mover junto, com o FAQPage do JSON-LD). -->
-<section class="alt consultorio" id="consultorio">
-  <div class="wrap par">
-    <div class="rv">
-      <p class="secao"><span class="t">Também para consultório odontológico</span></p>
-      <h2>O mesmo cuidado com a agenda do dentista.</h2>
-      <p>Paciente que esquece, retorno que ninguém lembra, pedido que chega fora do horário. Fazemos sob medida:</p>
-      <ul>
-        <li><b>Confirmação de consulta</b> na véspera, com botões para confirmar ou pedir remarcação.</li>
-        <li><b>Retorno programado</b>, como a limpeza de seis meses, para quem aceitou receber mensagens.</li>
-        <li><b>Acompanhamento de orçamento</b> que não fechou, sempre passando para a recepção.</li>
-        <li><b>Atendimento fora do horário</b> para dúvidas de endereço, horário e convênio.</li>
-      </ul>
-      <p style="font-size:15px;color:var(--tinta-2)">O robô não dá diagnóstico, não faz triagem clínica e não mexe em prontuário. Isso é com o dentista.</p>
-      <a class="bt bt-cor" href="https://wa.me/5562985673142?text=Tenho%20consult%C3%B3rio%20e%20quero%20um%20rob%C3%B4">Tenho consultório</a>
-    </div>
-    <picture class="rv-img rv">
-      <source type="image/webp" srcset="/s/img/consultorio.webp" />
-      <img src="/s/img/consultorio.jpg" width="666" height="832" loading="lazy"
-           alt="Dentista conversando com uma paciente sorridente num consultório de madeira clara" />
-    </picture>
-  </div>
-</section>
-<!-- ▲▲▲ FIM BLOCO MODULAR: CONSULTÓRIO ODONTOLÓGICO ▲▲▲ -->
 
 <!-- ═══ 08 PERGUNTAS ══════════════════════════════════════════════════════
      Responde LITERALMENTE as perguntas que o comprador faz ao assistente de IA
@@ -451,10 +413,6 @@
         <p>Existe um robô feito para isso: a Fada. Quando uma profissional avisa que vai faltar, a gestão pede a cobertura pelo WhatsApp ou pela tela, a Fada oferece o turno a todas as profissionais da lista ao mesmo tempo, e a primeira que aceita fica com ele, sem risco de duas pessoas no mesmo horário. A gestão recebe a confirmação. A Fada está pronta e testada em 21 cenários; o primeiro piloto está em andamento.</p></details>
       <details><summary>Como diminuir as faltas de clientes no salão?</summary>
         <p>Lembrando a cliente na véspera e facilitando a resposta: uma mensagem no WhatsApp com botões para confirmar ou pedir outro horário. Quem pede para remarcar ou cancelar vai direto para a recepção. Montamos isso sob medida, ligado ao seu sistema. Para o horário que vagar, dá para montar sob medida uma lista de espera que oferece a vaga a quem pediu encaixe.</p></details>
-      <details><summary>Como reduzir faltas de pacientes no consultório?</summary>
-        <p>O que mais ajuda é lembrar o paciente na véspera e tornar a resposta fácil: uma mensagem no WhatsApp com botões para confirmar ou pedir remarcação, e quem pede remarcação vai para a recepção. A beleza monta esse robô de confirmação sob medida, ligado ao sistema do consultório quando ele oferece API.</p></details>
-      <details><summary>Existe chatbot que agenda direto no Clinicorp?</summary>
-        <p>A beleza não tem integração pronta com o Clinicorp e não é parceira dele. Se o consultório usa Clinicorp ou outro sistema, avaliamos no diagnóstico o que ele permite pela API; quando não dá para gravar direto, o robô deixa o pedido pronto e quem confirma o horário é a recepção.</p></details>
       <details><summary>Quanto custa um robô de WhatsApp para salão?</summary>
         <p>Cada projeto é orçado depois de um diagnóstico do salão, porque depende do que você quer resolver e do sistema que você usa. Há dois custos que não são nossos e que você paga direto: as mensagens do WhatsApp oficial, cobradas pela Meta, e a API da Trinks, quando ela entra, cobrada pela Trinks.</p></details>
       <details><summary>O robô tira o trabalho da recepção?</summary>
