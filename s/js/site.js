@@ -10,9 +10,9 @@
      - VIDEO_9X16: MP4 vertical (celular, <= 640 px); vazio = usa o 16:9 também no celular
      - VIDEO_POSTER: quadro de capa; vazio = usa /s/img/hero.jpg
      ==================================================================================== */
-  var VIDEO_16X9 = '';   // TODO-VIDEO
+  var VIDEO_16X9 = '/s/video/fada-16x9.mp4'; // vídeo 3D R2, juiz 8,5/8 em 05/12/2026
   var VIDEO_9X16 = '';   // TODO-VIDEO
-  var VIDEO_POSTER = ''; // TODO-VIDEO
+  var VIDEO_POSTER = '/s/video/fada-16x9-poster.jpg';
 
   var video = document.getElementById('videoHero');
   var foto = document.getElementById('celHero'); // o celular da Fada ocupa o slot até o vídeo chegar
