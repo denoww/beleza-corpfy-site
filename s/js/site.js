@@ -11,7 +11,8 @@
      - VIDEO_POSTER: quadro de capa; vazio = usa /s/img/hero.jpg
      ==================================================================================== */
   var VIDEO_16X9 = '/s/video/fada-16x9-v2.mp4'; // vídeo 3D R2 sem telefone no cartão, juiz 8,5/8 em 05/12/2026
-  var VIDEO_9X16 = '';   // TODO-VIDEO
+  var VIDEO_9X16 = '/s/video/fada-9x16-v2.mp4'; // 3D R2 vertical sem telefone, 05/12/2026
+  var VIDEO_POSTER_9X16 = '/s/video/fada-9x16-poster.jpg';
   var VIDEO_POSTER = '/s/video/fada-16x9-poster.jpg';
 
   var video = document.getElementById('videoHero');
@@ -26,7 +27,7 @@
     if (celular && VIDEO_9X16) video.classList.add('retrato');
     else video.classList.add('horizontal');
     // o poster só é baixado quando o vídeo liga (no HTML ele baixaria 60 KB à toa)
-    video.poster = VIDEO_POSTER || '/s/img/hero.jpg';
+    video.poster = (celular && VIDEO_9X16 ? VIDEO_POSTER_9X16 : VIDEO_POSTER) || '/s/img/hero.jpg';
     video.src = url;
     video.hidden = false;
     if (foto) foto.hidden = true;
