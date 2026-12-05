@@ -1,0 +1,86 @@
+# beleza-corpfy-site — playbook
+
+Site de **beleza** ("por corpfy"): robôs de WhatsApp sob medida para salão, barbearia, estética e
+manicure (+ bloco modular de consultório odontológico). Carro-chefe: **Fada**, o robô que cobre
+falta de profissional. HTML estático escrito à mão, sem framework. Host único:
+**https://beleza.corpfy.com** (sem domínio próprio, decisão do dono).
+
+## Infra — o host é DIVIDIDO com o ERP
+
+- O CloudFront de `beleza.corpfy.com` manda para o **GitHub Pages** só a **lista FECHADA** de
+  caminhos abaixo; o resto (inclusive **`/logar`**) vai para o **ERP**, no mesmo host.
+- **Sem arquivo `CNAME`** (o `guarda.yml` reprova se aparecer): o domínio é do CloudFront, não do Pages.
+- Lista fechada (combinada com a sessão Corpfy — **caminho novo = avisar a sessão principal ANTES**):
+  `/`, `/livreto/`, `/livreto.pdf`, `/privacidade/`, `/robots.txt`, `/sitemap.xml`,
+  `/sitemap-index.xml`, `/llms.txt`, `/s/*`, `/favicon.ico`, `/favicon-32.png`,
+  `/apple-touch-icon.png`, `/manifest.json`, `/7b3e9c1a4f6d24b8e0a5c7d9f1234567.txt` (IndexNow).
+- **Todo estático em `/s/`** (`css`, `js`, `img`, `marca`, `demo`, `fontes`). Nada em `/assets`,
+  `/vite`, `/gerenciar`, `/logar`, `/api`, `/auth`, `/users` — são do ERP. Links absolutos a partir da raiz.
+- O `seo.py` reprova referência a caminho fora da lista (`CAMINHOS_PERMITIDOS`): localmente funciona,
+  no ar vira 404 do ERP. Se a lista mudar no CloudFront, mude lá também.
+- `_config.yml` exclui do Pages o playbook, `tools/` e os `.md` de `/s/` (segunda cerca).
+
+## Deploy
+
+**Deploy = `git push` na `main`** (Pages publica; CloudFront entrega). ⛔ Push só com OK da sessão
+principal (Corpfy). Conferir produção pelo conteúdo, não pelo "subiu":
+`diff <(curl -s https://beleza.corpfy.com/index.html) index.html && echo "prod == HEAD"`.
+Lembrar do cache do CloudFront ao conferir (invalidação é da sessão Corpfy).
+
+## Como verificar antes de commitar
+
+- `python3 .github/scripts/seo.py` — gera sitemap e reprova: copy proibida, caminho fora da lista,
+  FAQPage ≠ texto visível, `aggregateRating`/`review`, título > 60, description > 160, H1 ≠ 1.
+  Force uma violação de propósito de vez em quando para ver o vermelho.
+- Servir: `python3 -m http.server 18731 --bind 127.0.0.1` na raiz; prints em **1440 e 390 px**
+  (Playwright/Chromium headless com **`TMPDIR=/tmp/bz`** — TMPDIR longo mata o Chromium sem aviso).
+  Confira rolagem horizontal no celular (já aconteceu: grid da demo com `1fr` estourou para 410 px;
+  use `minmax(0,1fr)`).
+
+## Regras de verdade (o juiz de veracidade confere)
+
+Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **Só o que existe.**
+- Fada: dizer **"pronta e testada em 21 cenários; primeiro piloto em andamento"**. ⛔ Nunca "já cobriu
+  faltas", nunca citar cliente (o nome da franquia do piloto **não** entra).
+- Trinks: "funciona com a API da Trinks (leitura de agenda e equipe)", API **contratada à parte**.
+  ⛔ Escrever/mover agendamento na Trinks, "parceiro oficial" (Trinks, Clinicorp, Meta).
+  Outros sistemas: **"avaliamos no projeto"** — nunca logo de integração na vitrine.
+- ⛔ Voz/ligação, Instagram, Google Agenda, "substitui a recepção", "100% automático", prazo fixo,
+  "grátis para sempre", diagnóstico/triagem/prontuário odonto, slogan "IA de verdade" (é da Belasis),
+  número de resultado nosso, disparo em massa sem opt-in.
+- Número de mercado **só como dor, com fonte** visível.
+- Custos de terceiros sempre explicados: mensagens do WhatsApp oficial (Meta) e API da Trinks (Trinks).
+- Sempre há passagem para uma pessoa — é argumento de confiança, não detalhe.
+- Tudo isso vira regex em `PROIBIDAS` no `seo.py`, com escape por negação ("não substitui" passa).
+  **Não-feature entregue ⇒ a regra sai no MESMO commit** em que a copy passa a dizer a verdade
+  (senão o guard proíbe a verdade), e o `llms.txt` muda junto.
+
+## Peças
+
+| O quê | Onde |
+|---|---|
+| Home (HTML + JSON-LD Organization/WebSite/Service sem Offer/FAQPage) | `index.html` |
+| CSS / JS do site (vídeo do topo: constantes **TODO-VIDEO**) | `s/css/site.css`, `s/js/site.js` |
+| Demo jogável da Fada (pausa fora da tela/aba, respeita reduced-motion) | `s/demo/` |
+| Bloco modular consultório (pode ir para `dentista.corpfy.com`) | entre `INÍCIO/FIM BLOCO MODULAR` no `index.html` + 2 perguntas do FAQ |
+| Marca (SVG só path/rect) + contraste medido | `s/marca/`, `s/marca/LEIA-ME.md`, gerador `tools/gen_marca.py` |
+| Fotos julgadas (webp + jpg ≤ 250 KB) | `s/img/`, `s/img/JULGAMENTO.md`, `tools/otimizar_fotos.py` |
+| Fonte Inter auto-hospedada (subset latin, 30 KB) | `s/fontes/inter.woff2` |
+| Contato e login (fonte da verdade, dotfiles) | `.whatsapp`, `.login` (`/logar`) |
+| Guardas | `.github/workflows/{seo,guarda}.yml`, `.github/scripts/{seo,indexnow}.py` |
+
+**WhatsApp:** todo CTA tem `text=` próprio (o site não tem analytics — mede-se pela frase que chega):
+"Quero ver a Fada cobrindo uma falta" (hero), "Vim pela demo da Fada", "Vim pelo vídeo da beleza"
+(só aparece com o vídeo ligado), "Tenho consultório e quero um robô", "Tenho uma rede de salões…",
+"Uso a Trinks…", "Quero um robô sob medida…", "…quero marcar um diagnóstico" (CTA final).
+
+**Vídeo do topo:** preencher `VIDEO_16X9` / `VIDEO_9X16` / `VIDEO_POSTER` em `s/js/site.js`. Vazio =
+mostra a foto do hero (vídeo que não toca é pior que foto). O host do vídeo é CDN externa — se for
+servido daqui, tem de caber em `/s/`.
+
+**Analytics:** não há. No dia em que entrar GA4, a seção "Visitantes deste site" de
+`privacidade/index.html` muda **no mesmo commit** (hoje afirma que não há medição).
+
+**Imagens:** foto = gerador (Bedrock Stability, `negative_prompt` contra texto/tela/logo/bordado),
+UI = HTML/CSS. Vários candidatos por vaga + juiz com rubrica; só o vencedor entra. Amplie antes de
+aprovar: bordado e rótulo com letra falsa foram o que mais eliminou.

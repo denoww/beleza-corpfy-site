@@ -41,6 +41,6 @@ pontas + dois brilhos menores) em branco num tile arredondado rosa (raio 22%).
 | `#F472B6` sobre `#1d1d1f` | 6,35:1 | AA ✅ |
 | `#F472B6` sobre `#000000` | 7,93:1 | AAA ✅ |
 | `#1d1d1f` sobre `#ffffff` | 16,83:1 | AAA ✅ |
-| `#5f5f66` (texto secundário) sobre `#ffffff` | ~6,1:1 | AA ✅ |
+| `#5f5f66` (texto secundário) sobre `#ffffff` / `#FFF7FB` | 6,33:1 / 6,02:1 | AA ✅ |
 | brilho `#831843` sobre tile `#F472B6` (negativo) | 3,64:1 | ≥ 3:1 gráfico ✅ (não é texto) |
-| botão WhatsApp: branco sobre `#128C4B` | ~4,9:1 | AA ✅ |
+| botão WhatsApp: branco sobre `#107C41` | 5,2:1 | AA ✅ (o `#128C4B` dava 4,30 e reprovava) |
