@@ -47,7 +47,9 @@ BASE = 'https://beleza.corpfy.com'
 # Lista FECHADA de caminhos que o CloudFront entrega ao Pages (BRIEF, infra combinada com a
 # sessão Corpfy). Caminho novo = avisar a sessão principal ANTES, senão vira 404 no ar.
 CAMINHOS_PERMITIDOS = (
-    '/', '/livreto/', '/livreto.pdf', '/privacidade/', '/robots.txt', '/sitemap.xml',
+    # /livreto/ e /livreto.pdf saíram em 05/12/2026: a distribution não manda /livreto* ao Pages
+    # (cai no 302 do middleware do ERP). Voltam só depois de a sessão Corpfy pôr os behaviors.
+    '/', '/privacidade/', '/robots.txt', '/sitemap.xml',
     '/sitemap-index.xml', '/llms.txt', '/favicon.ico', '/favicon-32.png',
     '/apple-touch-icon.png', '/manifest.json', '/7b3e9c1a4f6d24b8e0a5c7d9f1234567.txt',
 )
