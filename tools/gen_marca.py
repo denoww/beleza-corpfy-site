@@ -5,9 +5,9 @@ proposta 5 da rodada de 10 logos; substituiu a "Gota de ouro").
     python3 tools/gen_marca.py
 
 Conceito: três penas em leque — lê-se como asa de fada e como o leque de um escovado bem feito.
-A palavra "fada" (minúscula) é URW Gothic Book convertida em curva (SVG só com path/rect, nada de
-<text>; a fonte NÃO vai para o site). Licença da fonte: AGPL-3 com exceção de fonte (URW++,
-pacote fonts-urw-base35) — ver s/marca/LEIA-ME.md.
+A palavra "fada" (minúscula) é TeX Gyre Adventor Regular (desde 05/12/2026; antes URW Gothic Book) convertida em curva (SVG só com path/rect, nada de
+<text>; a fonte NÃO vai para o site). Licença da fonte: GUST Font License (GFL, livre, permite uso em logo); arquivo em
+tools/fontes/ (fora do que o site serve), baixado do CTAN — ver s/marca/LEIA-ME.md.
 
 Cores: SÓ da paleta do s/marca/tokens.css (lidas de lá, nada de hex novo aqui).
 
@@ -25,7 +25,7 @@ from fontTools.pens.boundsPen import BoundsPen
 
 RAIZ = Path(__file__).resolve().parents[1]
 OUT = RAIZ / 's' / 'marca'
-FONTE = Path('/usr/share/fonts/opentype/urw-base35/URWGothic-Book.otf')
+FONTE = RAIZ / 'tools' / 'fontes' / 'texgyreadventor-regular.otf'
 
 TOK = dict(re.findall(r'--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})\b', (OUT / 'tokens.css').read_text()))
 COR, TINTA, TINTA2 = TOK['cor'], TOK['tinta'], TOK['tinta-2']

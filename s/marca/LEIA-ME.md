@@ -11,13 +11,12 @@ positivo e `--acento-negativo` (#E6C273) no negativo/ícone; "fada" em `--tinta`
 
 ## Fonte da palavra "fada" — e a licença
 
-**URW Gothic Book** (URW++, pacote Debian `fonts-urw-base35`, `/usr/share/fonts/opentype/urw-base35/
-URWGothic-Book.otf`; é o clone livre da ITC Avant Garde Gothic). Licença: **AGPL-3 com exceção de
-fonte** (a exceção cobre embutir a fonte em PostScript/PDF). A fonte **não é distribuída** pelo site:
-só os contornos de 4 letras ("fada") e de "por corpfy", convertidos em curva no SVG. ⚠️ A exceção da
-AGPL não fala de contorno em logo; se um dia for preciso licença sem dúvida nenhuma, a TeX Gyre
-Adventor (GUST Font License, derivada da mesma URW Gothic, letras praticamente iguais) é a troca
-1-para-1: mude `FONTE` no gerador e rode de novo.
+**TeX Gyre Adventor Regular** (GUST e-foundry; derivada da URW Gothic, clone livre da ITC Avant Garde
+Gothic). Licença: **GUST Font License (GFL)**, livre, que permite uso e modificação, inclusive em logo.
+Arquivo em `tools/fontes/texgyreadventor-regular.otf`, baixado do CTAN
+(mirrors.ctan.org/fonts/tex-gyre/opentype/) em 05/12/2026; `tools/` não é publicado. A fonte vira curva no
+SVG (só os contornos de "fada" e "por corpfy"). Troca aprovada pelo Rodrigo em 05/12/2026, pelo painel,
+para tirar a dúvida da licença AGPL da URW Gothic Book usada antes. As letras ficaram praticamente iguais.
 
 ## Símbolo completo × símbolo pequeno
 

@@ -14,7 +14,7 @@ sem framework. O nome do repo ficou `beleza-corpfy-site` por história; não ren
 - Topo: H1 "Faltou alguém? A Fada procura quem cubra."; eyebrow "Robô de WhatsApp para salões";
   "Ligada à Trinks, só leitura… Outros sistemas, avaliamos no projeto". Sem "horário que vaga /
   cliente que não confirma" como dor resolvida.
-- Logo: **"Asa-leque"** (três penas em leque + "fada" minúsculo em URW Gothic, aprovada pelo
+- Logo: **"Asa-leque"** (três penas em leque + "fada" minúsculo em TeX Gyre Adventor, aprovada pelo
   Rodrigo em 05/12/2026; substituiu a Gota de ouro). Abaixo de 64 px vale o símbolo PEQUENO (2 penas,
   `simbolo-*-pequeno.svg`): favicon 16/32/48 e avatar de 36 px da demo. O ornamento dos CSS é
   `var(--pena)`. Gerador `tools/gen_marca.py`; detalhes e licença da fonte em `s/marca/LEIA-ME.md`.
