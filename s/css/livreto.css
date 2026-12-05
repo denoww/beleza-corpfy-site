@@ -35,6 +35,13 @@
 .capa-foto{position:relative;display:block}
 .capa-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:2px}
 .capa-foto::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--linha-ouro);z-index:-1}
+/* vídeo 3D vertical na capa (tela); no PDF volta a foto (05/12/2026) */
+.capa-so-pdf{display:none}
+.capa-video video{display:block;width:100%;max-width:400px;margin-left:auto;aspect-ratio:9/16;height:auto;background:#2a1d17;border-radius:2px}
+.capa-moldura{position:relative;max-width:400px;margin-left:auto;z-index:0}
+.capa-moldura::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--linha-ouro);z-index:-1}
+.capa-video-leg{max-width:400px;margin:28px 0 0 auto;font-size:13px;color:var(--tinta-2,#6b5a50)}
+@media (max-width:860px){.capa-moldura,.capa-video-leg{max-width:340px;margin-left:auto;margin-right:auto}.capa-moldura::after{inset:10px -10px -10px 10px}}
 .capa-pe{max-width:976px;width:calc(100% - 64px);margin:64px auto 0;padding:24px 0 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2);
   border-top:1px solid var(--linha-ouro)}
 @media (max-width:860px){
@@ -137,6 +144,8 @@
    ========================================================================= */
 @page{size:A4;margin:0}
 @media print{
+  .capa-video{display:none!important}
+  .capa-so-pdf{display:block!important}
   html,body{background:var(--fundo);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{width:210mm}
   .lv-topo,.lv-rodape{display:none}
