@@ -83,6 +83,7 @@ Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **
 |---|---|
 | Home (HTML + JSON-LD Organization/WebSite/Service sem Offer/FAQPage) | `index.html` |
 | CSS / JS do site (vídeo do topo: constantes **TODO-VIDEO**) | `s/css/site.css`, `s/js/site.js` |
+| **Livreto** (peça comercial, 9 folhas A4; texto só do que a home promete) + PDF gerado da própria página. Mudou o livreto → rode `TMPDIR=/tmp/bz PW=<playwright-core> node tools/livreto_pdf.js http://127.0.0.1:<porta>` e commite o `livreto.pdf` junto. ⚠️ No ar exige o behavior `/livreto*` → `pages-beleza` na distribution `E2VFAGP7B4K7EI` (sessão Corpfy) | `livreto/index.html`, `s/css/livreto.css`, `livreto.pdf`, `tools/livreto_pdf.js` |
 | Demo jogável da Fada (pausa fora da tela/aba, respeita reduced-motion) | `s/demo/` |
 | Marca final "Gota de ouro" (SVG só path/rect) + paleta nude/dourado em `tokens.css` + contraste medido | `s/marca/`, `s/marca/LEIA-ME.md`, gerador `tools/gen_marca.py` |
 | Fotos julgadas (webp + jpg ≤ 250 KB) | `s/img/`, `s/img/JULGAMENTO.md`, `tools/otimizar_fotos.py` |

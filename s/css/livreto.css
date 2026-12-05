@@ -1,0 +1,240 @@
+/* =========================================================================
+   LIVRETO da Fada (/livreto/ e /livreto.pdf) — 05/12/2026
+   Usa o site.css (tipografia, .secao, .passos, .integra, .custos, .lista-fio, .estado) e só
+   acrescenta a "folha": cada <section class="pg"> é uma seção na tela e UMA folha A4 na impressão.
+   Cores: SÓ var(--…) do /s/marca/tokens.css (o seo.py reprova hex da marca solto).
+   PDF: tools/livreto_pdf.js (Playwright, A4, fundo impresso). Mexeu aqui → gere o PDF de novo.
+   ========================================================================= */
+
+/* ---------- topo enxuto (só na tela) ---------- */
+.lv-topo{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--fundo) 94%,transparent);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--linha)}
+.lv-topo-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:var(--max);margin:0 auto;padding:0 32px}
+.lv-topo .marca img{height:30px;width:auto}
+.lv-topo-acoes{display:flex;align-items:center;gap:22px}
+.lv-pdf{font-size:14px;color:var(--tinta);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;
+  background:linear-gradient(var(--linha-ouro),var(--linha-ouro)) left calc(50% + 11px)/100% 1px no-repeat}
+.lv-pdf:hover{color:var(--cor)}
+@media (max-width:640px){.lv-topo-in{padding:0 18px}.lv-topo-acoes{gap:16px}.lv-topo .nav-cta{padding:0 14px}}
+
+/* ---------- a folha ---------- */
+.pg{position:relative;padding:120px 0}
+.pg-in{max-width:1040px;margin:0 auto;padding:0 32px}
+.pg .pe{display:none}
+.pg h2{max-width:22ch}
+.pg .det{font-size:16px;color:var(--tinta-2);max-width:62ch;margin-top:36px}
+@media (max-width:640px){.pg{padding:72px 0}.pg-in{padding:0 22px}}
+
+/* capa */
+.pg-capa{padding:88px 0 56px}
+.capa-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center}
+.capa-logo{height:56px;width:auto;margin:0 0 56px}
+.pg-capa .sobre{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2);display:flex;align-items:center;gap:16px;margin:0 0 26px}
+.pg-capa .sobre::before{content:"";width:40px;height:1px;background:var(--fio)}
+.pg-capa .lead{margin:0 0 30px}
+.capa-foto{position:relative;display:block}
+.capa-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:2px}
+.capa-foto::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--linha-ouro);z-index:-1}
+.capa-pe{max-width:976px;width:calc(100% - 64px);margin:64px auto 0;padding:24px 0 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2);
+  border-top:1px solid var(--linha-ouro)}
+@media (max-width:860px){
+  .capa-grade{grid-template-columns:1fr;gap:44px}
+  .capa-logo{height:44px;margin-bottom:36px}
+  .capa-foto img{aspect-ratio:4/3;object-position:50% 22%}
+  .capa-foto::after{inset:10px -10px -10px 10px}
+}
+@media (max-width:640px){.pg-capa{padding:48px 0 40px}.capa-pe{width:calc(100% - 44px);padding-top:20px;margin-top:48px;font-size:12px}}
+
+/* texto + foto */
+.par-lv{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:center}
+.foto-lv img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+@media (max-width:860px){.par-lv{grid-template-columns:1fr;gap:44px}.foto-lv img{aspect-ratio:4/3;object-position:50% 25%}}
+
+/* dado de mercado (só como dor, com fonte) */
+.dado{margin-top:36px;padding-top:28px;border-top:1px solid var(--linha-ouro)}
+.dado-num{font-family:var(--serifa);font-size:clamp(52px,5vw,72px);line-height:1;letter-spacing:-.03em;color:var(--ouro);margin:0 0 14px}
+.dado-txt{font-size:16px;margin:0 0 10px;max-width:48ch}
+.dado-fonte{font-size:13px;color:var(--tinta-2);margin:0;max-width:56ch}
+
+/* 02: quatro passos + conversa */
+.resolve{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:48px}
+.quatro-lv{list-style:none;margin:0;padding:0;counter-reset:f}
+.quatro-lv li{counter-increment:f;padding:18px 0 18px 48px;position:relative;border-top:1px solid var(--linha)}
+.quatro-lv li:last-child{border-bottom:1px solid var(--linha)}
+.quatro-lv li::before{content:counter(f,upper-roman);position:absolute;left:0;top:17px;font-family:var(--serifa);font-size:20px;color:var(--ouro)}
+.quatro-lv b{display:block;font-family:var(--serifa);font-weight:400;font-size:21px;line-height:1.25;margin-bottom:4px}
+.quatro-lv span{display:block;font-size:16px;color:var(--tinta-2)}
+.lv-conversa{margin:0}
+.lv-cels{display:flex;align-items:center;justify-content:center;gap:0;position:relative}
+.lv .lv-conversa .fd-cel{width:270px;margin:0;flex-shrink:0}
+.lv .lv-conversa .fd-tela{height:470px}
+.lv .lv-conversa .fd-msg{font-size:14px}
+.lv .lv-conversa .ch-ana{display:flex;position:relative;inset:auto;transform:none;width:200px;margin-left:-36px;align-self:flex-end;margin-bottom:56px}
+.lv .lv-conversa .legenda-midia{margin:20px 0 0}
+@media (max-width:900px){.resolve{grid-template-columns:1fr;gap:48px}}
+@media (max-width:520px){
+  .lv-cels{flex-direction:column;align-items:center}
+  .lv .lv-conversa .fd-cel{width:min(300px,100%)}
+  .lv .lv-conversa .fd-tela{height:400px}
+  .lv .lv-conversa .ch-ana{margin:16px 0 0;align-self:center;width:min(300px,100%)}
+}
+
+/* 03: controles da gestão */
+.frase-lv{font-family:var(--serifa);font-size:clamp(22px,2.2vw,28px);line-height:1.25;color:var(--cor);margin:-4px 0 40px}
+.controles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--linha-ouro)}
+.controles li{padding:22px 0 22px 28px;border-bottom:1px solid var(--linha);position:relative}
+.controles li::before{content:"";position:absolute;left:0;top:30px;width:8px;height:11px;background:var(--fio);-webkit-mask:var(--gota) center/contain no-repeat;mask:var(--gota) center/contain no-repeat}
+.controles b{display:block;font-family:var(--serifa);font-weight:400;font-size:21px;line-height:1.25;margin-bottom:4px}
+.controles span{display:block;font-size:16px;color:var(--tinta-2)}
+@media (max-width:760px){.controles{grid-template-columns:1fr}}
+
+/* 04: integração + número */
+.lv-integra{margin-top:48px}
+.numero{margin-top:48px;padding:32px 36px;background:var(--fundo-alt);border-left:2px solid var(--fio);border-radius:0 var(--raio-s) var(--raio-s) 0}
+.numero h3{margin-bottom:12px}
+.numero p{font-size:16px;color:var(--tinta-2);max-width:66ch}
+.numero p:last-child{margin-bottom:0}
+@media (max-width:640px){.numero{padding:24px 22px}}
+
+/* 05: passos na faixa escura */
+.lv-passos{margin-top:56px}
+@media (max-width:560px){.lv-passos li:last-child{border-bottom:0}}
+.prazo{margin:44px 0 0;font-size:15px;max-width:66ch;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--escuro-texto) 14%,transparent)}
+
+/* 06: custos e saída */
+.lv-custos{margin-top:48px}
+.saida{margin-top:56px;display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:baseline;padding:32px 0 0;border-top:1px solid var(--linha-ouro)}
+.saida-t{font-family:var(--serifa);font-size:clamp(24px,2.4vw,30px);line-height:1.2;color:var(--tinta);margin:0}
+.saida p:last-child{margin:0;font-size:16px;color:var(--tinta-2);max-width:52ch}
+@media (max-width:760px){.saida{grid-template-columns:1fr}}
+@media (max-width:860px){.lv-custos .custo:last-child{border-bottom:0}}
+
+/* contato */
+.fim{text-align:center}
+.fim h2{margin-inline:auto;font-size:clamp(34px,3vw + 20px,58px)}
+.fim .lead{margin:0 auto}
+.selo{display:inline-flex;margin-bottom:28px}
+.selo i{width:14px;height:19px}
+.contato{display:inline-grid;grid-template-columns:auto auto;gap:40px;align-items:center;text-align:left;margin:56px auto 0;padding:32px;border:1px solid color-mix(in srgb,var(--acento-negativo) 40%,transparent);border-radius:var(--raio-l)}
+.qr-link{display:block;background:var(--fundo);padding:14px;border-radius:var(--raio)}
+.qr{display:block;width:150px;height:150px;color:var(--tinta)}
+.contato-rot{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin:0 0 4px;color:var(--acento-negativo)!important}
+.contato-val{font-family:var(--serifa);font-size:24px;line-height:1.2;margin:0 0 20px}
+.escuro .contato-val a{color:var(--fundo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acento-negativo) 60%,transparent)}
+.contato-dica{font-size:14px;margin:0;max-width:30ch}
+.assina-lv{display:flex;align-items:center;justify-content:center;gap:10px;margin:56px 0 0;font-size:14px}
+.assina-lv img{height:30px;width:auto}
+@media (max-width:640px){
+  .contato{grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px;padding:24px 20px;width:100%}
+  .contato-dica{margin-inline:auto}
+}
+
+.lv-rodape{padding:40px 0 48px}
+
+/* =========================================================================
+   IMPRESSÃO / PDF — A4, uma .pg por folha, sem topo nem rodapé do site.
+   Medidas em mm/pt: a folha não depende da largura da janela.
+   ========================================================================= */
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:var(--fundo);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{width:210mm}
+  .lv-topo,.lv-rodape{display:none}
+  .pg{width:210mm;height:297mm;padding:22mm 19mm 20mm;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid;
+    display:flex;flex-direction:column;justify-content:center}
+  .pg:last-of-type{break-after:auto;page-break-after:auto}
+  .pg-in{max-width:none;padding:0;width:100%}
+  .pg .pe{display:flex;justify-content:space-between;position:absolute;left:19mm;right:19mm;bottom:11mm;margin:0;
+    font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-2);border-top:1px solid var(--linha-ouro);padding-top:3mm}
+  .escuro .pe{color:var(--escuro-texto);border-top-color:color-mix(in srgb,var(--acento-negativo) 35%,transparent)}
+  .pe span{font-family:var(--serifa);letter-spacing:0;font-size:10pt;color:var(--ouro)}
+  .escuro .pe span{color:var(--acento-negativo)}
+
+  /* tipografia da folha */
+  p{font-size:11pt}
+  .lista-fio li{font-size:11pt;padding-top:4mm;padding-bottom:4mm}
+  h1{font-size:34pt}
+  h2{font-size:25pt;margin-bottom:.5em}
+  h3{font-size:14pt}
+  .lead{font-size:12.5pt;max-width:46ch}
+  .secao{margin-bottom:7mm;font-size:8pt}
+  .secao .n{font-size:20pt}
+  .pg .det{font-size:10.5pt;margin-top:10mm}
+  a{text-decoration:none}
+
+  /* capa */
+  .pg-capa{justify-content:space-between;padding-top:20mm}
+  .capa-grade{grid-template-columns:1fr;gap:9mm}
+  .capa-logo{height:13mm;margin-bottom:12mm}
+  .pg-capa .sobre{font-size:8pt;margin-bottom:6mm}
+  .pg-capa h1{max-width:15ch;margin-bottom:5mm}
+  .pg-capa .lead{margin-bottom:5mm}
+  .capa-foto img{aspect-ratio:auto;height:128mm;object-position:50% 28%}
+  .capa-foto::after{inset:4mm -4mm -4mm 4mm}
+  .capa-pe{position:absolute;left:19mm;right:19mm;bottom:11mm;width:auto;margin:0;padding:3mm 0 0;font-size:8pt;max-width:none}
+
+  /* texto + foto: lado a lado na folha */
+  .par-lv{grid-template-columns:1.2fr .8fr;gap:10mm}
+  .foto-lv img{aspect-ratio:auto;height:150mm;object-position:50% 30%}
+  .dado{margin-top:8mm;padding-top:6mm}
+  .dado-num{font-size:40pt;margin-bottom:3mm}
+  .dado-txt{font-size:10pt}
+  .dado-fonte{font-size:8pt}
+
+  /* 02 */
+  .resolve{grid-template-columns:1.05fr .95fr;gap:8mm;margin-top:8mm}
+  .quatro-lv li{padding:4.6mm 0 4.6mm 10mm}
+  .quatro-lv li::before{top:4.4mm;font-size:14pt}
+  .quatro-lv b{font-size:14pt}
+  .quatro-lv span{font-size:10.5pt}
+  .lv .lv-conversa .fd-cel{width:58mm;padding:6px;border-radius:30px}
+  .lv .lv-conversa .fd-tela{height:108mm;border-radius:25px}
+  .lv .lv-conversa .fd-topo{padding:30px 12px 9px}
+  .lv .lv-conversa .fd-msg{font-size:8.5pt}
+  .lv .lv-conversa .ch-ana{width:40mm;margin-left:-14mm;margin-bottom:10mm;padding:9px 8px;gap:5px}
+  .lv .lv-conversa .ch-ana .fd-msg{font-size:8pt}
+  .ch-ana-rot{font-size:6.5pt;letter-spacing:.06em}
+  .lv .lv-conversa .legenda-midia{font-size:8pt;margin-top:4mm}
+
+  /* 03 */
+  .frase-lv{font-size:16pt;margin-bottom:8mm}
+  .controles{column-gap:9mm}
+  .controles li{padding:6.5mm 0 6.5mm 6mm}
+  .controles li::before{top:8.6mm}
+  .controles b{font-size:14.5pt}
+  .controles span{font-size:10.5pt}
+
+  /* 04 */
+  .lv-integra{margin-top:8mm;column-gap:10mm}
+  .integra > div{padding-top:7mm}
+  .integra p,.numero p{font-size:11pt}
+  .numero{margin-top:14mm;padding:9mm 9mm}
+
+  /* 05 (escura) */
+  .lv-passos{margin-top:10mm;grid-template-columns:1fr 1fr}
+  .passos li{padding:9mm 7mm 8mm 0}
+  .passos li + li{padding-left:7mm}
+  .passos li:nth-child(3){padding-left:0;border-left:0}
+  .passos li:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--escuro-texto) 14%,transparent)}
+  .passos li::before{font-size:20pt;margin-bottom:4mm}
+  .passos h3{font-size:14pt}
+  .passos p{font-size:11pt}
+  .prazo{font-size:9.5pt;margin-top:9mm;padding-top:5mm}
+
+  /* 06 */
+  .lv-custos{margin-top:8mm;grid-template-columns:1fr}
+  .custo,.custo + .custo{padding:7.5mm 0;border-left:0;border-bottom:1px solid var(--linha)}
+  .custo p{font-size:11pt}
+  .saida{margin-top:10mm;padding-top:7mm;grid-template-columns:1fr;gap:3mm}
+  .saida-t{font-size:18pt}
+  .saida p:last-child{font-size:10.5pt}
+
+  /* contato */
+  .fim h2{font-size:30pt}
+  .contato{margin-top:12mm;padding:7mm;gap:9mm}
+  .qr{width:38mm;height:38mm}
+  .contato-val{font-size:15pt;margin-bottom:5mm}
+  .contato-rot{font-size:7.5pt}
+  .contato-dica{font-size:9pt}
+  .assina-lv{margin-top:12mm}
+}
