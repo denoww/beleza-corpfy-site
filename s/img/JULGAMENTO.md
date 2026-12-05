@@ -1,5 +1,12 @@
 # Julgamento das fotos — beleza.corpfy.com
 
+## Rodada LOIRA (05/12/2026, 15h) — faixa `salao`, a que está no site
+
+Pedido do Rodrigo (print do celular): trocar pela **loira de ~30, padrão Miss Universo**. Mesmo gerador e cena da
+rodada MISS (`scratchpad/beleza/miss/gen_loira.py`, chave `d`, 6 seeds). Escolhida `miss-d_s1234567` (loira mel,
+cetim champanhe, salão com cadeira e lustre ao fundo, rosto perto do centro: sobrevive ao recorte 4:3 do celular
+em object-position 48%). Conferida em zoom: olhos, dentes e brinco sem defeito; mãos fora do quadro.
+
 ## Rodada MISS (05/12/2026) — faixa `salao` (21:9, acima da seção 03)
 
 Pedido do Rodrigo (print do celular): trocar a ruiva + cliente por **uma mulher de ~30, beleza padrão
