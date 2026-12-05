@@ -17,10 +17,10 @@
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TURNO = '13h às 20h';
   var EQUIPE = [
-    { id: 'ana',   nome: 'Ana',   cor: '#9D174D' },
-    { id: 'bia',   nome: 'Bia',   cor: '#6D28D9' },
-    { id: 'carla', nome: 'Carla', cor: '#0F766E' },
-    { id: 'duda',  nome: 'Duda',  cor: '#B45309' }
+    { id: 'ana',   nome: 'Ana',   cor: '#7C4A2D' },
+    { id: 'bia',   nome: 'Bia',   cor: '#5B6B4E' },
+    { id: 'carla', nome: 'Carla', cor: '#3F5A63' },
+    { id: 'duda',  nome: 'Duda',  cor: '#9C5B3B' }
   ];
 
   function el(tag, cls, html) {

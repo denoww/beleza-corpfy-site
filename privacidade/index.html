@@ -18,22 +18,23 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/s/marca/favicon-32.png" />
 <link rel="apple-touch-icon" href="/s/marca/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.json" />
-<!-- Sem analytics nesta versão do site (e sem Google Fonts: a Inter é servida de /s/fontes/).
+<!-- Sem analytics nesta versão do site (e sem Google Fonts: Inter e Fraunces são servidas de /s/fontes/).
      ⚠️ No dia em que entrar GA4, a seção "Visitantes deste site" muda NO MESMO COMMIT —
      ela hoje afirma que não há medição. Molde: acompanhaobra-site/privacidade.html. -->
 <link rel="stylesheet" href="/s/marca/tokens.css" />
 <style>
   @font-face{font-family:'Inter';src:url('/s/fontes/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
-  :root{--tinta-2:#5f5f66;--linha:rgba(0,0,0,.12);--max:760px}
+  @font-face{font-family:'Fraunces';src:url('/s/fontes/fraunces.woff2') format('woff2');font-weight:300 600;font-display:swap}
+  :root{--linha:color-mix(in srgb,var(--tinta) 12%,transparent);--max:760px}
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#fff;color:var(--tinta);font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-    font-size:17px;line-height:1.5;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+  body{background:var(--fundo);color:var(--tinta);font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  header{border-bottom:1px solid var(--linha);padding:16px 0;margin-bottom:56px}
-  header a{display:inline-flex;align-items:center;gap:8px;color:var(--tinta);text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.02em}
-  header img{width:26px;height:26px}
-  h1{font-size:clamp(32px,5vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:16px}
-  h2{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:44px 0 12px}
+  header{border-bottom:1px solid var(--linha);padding:20px 0;margin-bottom:72px}
+  header a{display:inline-flex}
+  header img{height:28px;width:auto}
+  h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(38px,5vw,56px);font-weight:400;letter-spacing:-.015em;line-height:1.05;margin-bottom:18px}
+  h2{font-family:'Fraunces',Georgia,serif;font-size:27px;font-weight:400;margin:52px 0 14px;padding-top:28px;border-top:1px solid color-mix(in srgb,var(--fio) 70%,transparent)}
   p{margin-bottom:16px;color:var(--tinta-2)}
   p.destaque{color:var(--tinta)}
   ul{margin:0 0 16px 22px;color:var(--tinta-2)}
@@ -49,7 +50,7 @@
 <body>
 
 <header>
-  <div class="wrap"><a href="/"><img src="/s/marca/simbolo.svg" alt="" width="26" height="26" />beleza</a></div>
+  <div class="wrap"><a href="/" aria-label="beleza, início"><img src="/s/marca/logo-nome.svg" alt="beleza" width="112" height="28" /></a></div>
 </header>
 
 <main class="wrap">

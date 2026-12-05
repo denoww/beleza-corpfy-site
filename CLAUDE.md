@@ -63,9 +63,9 @@ Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **
 | CSS / JS do site (vídeo do topo: constantes **TODO-VIDEO**) | `s/css/site.css`, `s/js/site.js` |
 | Demo jogável da Fada (pausa fora da tela/aba, respeita reduced-motion) | `s/demo/` |
 | Bloco modular consultório (pode ir para `dentista.corpfy.com`) | entre `INÍCIO/FIM BLOCO MODULAR` no `index.html` + 2 perguntas do FAQ |
-| Marca (SVG só path/rect) + contraste medido | `s/marca/`, `s/marca/LEIA-ME.md`, gerador `tools/gen_marca.py` |
+| Marca final "Gota de ouro" (SVG só path/rect) + paleta nude/dourado em `tokens.css` + contraste medido | `s/marca/`, `s/marca/LEIA-ME.md`, gerador `tools/gen_marca.py` |
 | Fotos julgadas (webp + jpg ≤ 250 KB) | `s/img/`, `s/img/JULGAMENTO.md`, `tools/otimizar_fotos.py` |
-| Fonte Inter auto-hospedada (subset latin, 30 KB) | `s/fontes/inter.woff2` |
+| Fontes auto-hospedadas: Inter (corpo, 30 KB) e Fraunces (títulos, tamanho óptico variável, 55 KB, OFL) | `s/fontes/` |
 | Contato e login (fonte da verdade, dotfiles) | `.whatsapp`, `.login` (`/logar`) |
 | Guardas | `.github/workflows/{seo,guarda}.yml`, `.github/scripts/{seo,indexnow}.py` |
 
@@ -81,6 +81,12 @@ servido daqui, tem de caber em `/s/`.
 **Analytics:** não há. No dia em que entrar GA4, a seção "Visitantes deste site" de
 `privacidade/index.html` muda **no mesmo commit** (hoje afirma que não há medição).
 
+**Direção de arte (premium, 04/12):** fundo creme, texto quase preto quente, dourado SÓ em detalhe
+(fios de 1 px, numerais de seção 01–08 em serifa, pontos); faixa escura `--escuro` com texto creme;
+botão principal escuro e de canto 6 px; nada de badge colorido, emoji ou ícone em caixinha. Cor só por
+`var(--…)`: o `seo.py` reprova hex de token solto (e o rosa antigo).
+
 **Imagens:** foto = gerador (Bedrock Stability, `negative_prompt` contra texto/tela/logo/bordado),
 UI = HTML/CSS. Vários candidatos por vaga + juiz com rubrica; só o vencedor entra. Amplie antes de
-aprovar: bordado e rótulo com letra falsa foram o que mais eliminou.
+aprovar: bordado, rótulo com letra falsa e reflexo de espelho incoerente foram o que mais eliminou.
+⚠️ "nude" no prompt da Stability = recusa de todos os pedidos (`Filter reason: prompt`).

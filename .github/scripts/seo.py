@@ -276,25 +276,28 @@ def confere_estaticos() -> None:
 
 
 def confere_marca() -> None:
-    """A marca é isolada em /s/marca/ (o logo é provisório e vai ser trocado). O hex da marca
-    vive SÓ no `tokens.css`; fora dele, só o theme-color (HTML/manifest não aceitam var()), que
-    tem de bater com o `--cor`. Hex da marca solto em CSS/HTML/JS = trocar a marca deixa sobra."""
+    """A marca é isolada em /s/marca/. Os hex da marca vivem SÓ no `tokens.css`; fora dele, só o
+    theme-color (HTML/manifest não aceitam var()), que tem de bater com o `--escuro` (faixa
+    escura da marca). Hex de token solto em CSS/HTML/JS = trocar a paleta deixa sobra."""
     tok = (RAIZ / 's' / 'marca' / 'tokens.css').read_text(encoding='utf-8')
-    hexes = dict(re.findall(r'--([a-z-]+):\s*(#[0-9A-Fa-f]{6})', tok))
-    cor = hexes.get('cor', '').lower()
-    marca = {hexes[k].lower() for k in ('cor', 'cor-escura', 'cor-clara', 'acento-negativo') if k in hexes}
-    for arq in [RAIZ / 'index.html', RAIZ / 'privacidade' / 'index.html', *sorted((RAIZ / 's').rglob('*'))]:
-        if not arq.is_file() or arq.suffix not in ('.css', '.js', '.html') or arq.parent.name == 'marca':
+    hexes = dict(re.findall(r'--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})\b', tok))
+    alvo = hexes.get('escuro', '').lower()
+    marca = {v.lower() for v in hexes.values() if v.lower() != '#ffffff'}
+    # sobra da paleta antiga (rosa, 04/12) — não pode voltar
+    marca |= {'#be185d', '#831843', '#f472b6', '#fce7f3', '#fff7fb'}
+    for arq in [RAIZ / 'index.html', RAIZ / 'privacidade' / 'index.html', RAIZ / 'manifest.json',
+                *sorted((RAIZ / 's').rglob('*'))]:
+        if not arq.is_file() or arq.suffix not in ('.css', '.js', '.html', '.json') or arq.parent.name == 'marca':
             continue
-        txt = arq.read_text(encoding='utf-8')
+        txt = re.sub(r'theme-color" content="#[0-9A-Fa-f]{6}|"(?:theme|background)_color":\s*"#[0-9A-Fa-f]{6}', '', arq.read_text(encoding='utf-8'))
         for h in re.findall(r'#[0-9A-Fa-f]{6}\b', txt):
-            if h.lower() in marca and not re.search(r'theme-color" content="' + re.escape(h), txt):
+            if h.lower() in marca:
                 falha(f'{arq.relative_to(RAIZ)}: hex da marca {h} solto — use var(--…) do /s/marca/tokens.css')
     for arq, padrao in ((RAIZ / 'index.html', r'theme-color" content="(#[0-9A-Fa-f]{6})'),
                         (RAIZ / 'manifest.json', r'"theme_color":\s*"(#[0-9A-Fa-f]{6})')):
         m = re.search(padrao, arq.read_text(encoding='utf-8'))
-        if m and m.group(1).lower() != cor:
-            falha(f'{arq.name}: theme-color {m.group(1)} ≠ --cor {cor} do tokens.css')
+        if m and m.group(1).lower() != alvo:
+            falha(f'{arq.name}: theme-color {m.group(1)} ≠ --escuro {alvo} do tokens.css')
 
 
 def confere_llms() -> None:

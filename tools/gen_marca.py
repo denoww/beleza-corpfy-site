@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""Gera a identidade do beleza em s/marca/ — SVG só com path/rect (wordmark convertido em
-curva a partir do Inter 600) e os PNG derivados (via Inkscape).
+"""Gera a identidade do beleza em s/marca/ — marca final "Gota de ouro" (escolhida pelo dono em
+04/12/2026, proposta do artista). SVG só com path/rect (nada de <text>: "beleza" e "por corpfy"
+viram curva a partir do Inter 600) e os PNG derivados (via Inkscape).
 
     python3 tools/gen_marca.py
 
-Gramática das irmãs .app: tile arredondado + wordmark Inter 600, tracking -0,02em.
-Símbolo: o brilho da Fada (estrela de 4 pontas + brilho menor) em branco no tile rosa.
+Conceito: a gota (tintura, cuidado, perfume) carrega uma estrela vazada — luxo silencioso em
+nude e dourado, o brilho fica no detalhe.
+
+Ponto fraco da proposta, consertado aqui: o dourado #B98228 no tile nude #F5EBE3 dá 2,84:1 e
+some a 16–32 px. Por isso há DOIS símbolos:
+  - simbolo.svg (positivo, para o site): gota em dourado escuro #9A6A22 no nude — 4,01:1;
+  - simbolo-icone.svg (favicon e ícones): INVERTIDO — gota dourado-claro #E6C273 no tile bronze
+    escuro #2E1C16 — 9,53:1. Conferido a 16 e 32 px no PNG.
 """
-import hashlib, io, subprocess, sys
+import hashlib, shutil, subprocess
 from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -18,74 +25,98 @@ RAIZ = Path(__file__).resolve().parents[1]
 OUT = RAIZ / 's' / 'marca'
 FONTE = Path.home() / 'workspace/baterponto/assets/fonts/Inter.ttf'
 
-COR = '#BE185D'        # --cor (texto/tile no branco)
-COR_NEG = '#F472B6'    # --acento-negativo (no fundo escuro)
-TINTA = '#1d1d1f'
+NUDE = '#F5EBE3'
+BRONZE = '#2E1C16'
+NOME, SUB = '#4A2C22', '#7A5236'                 # positivo
+NOME_NEG, SUB_NEG = '#F5EBE3', '#D4A64A'         # negativo
 
-# brilho da Fada no quadrado 100x100
-BRILHO = ('M50 17C52.6 38.5 58.5 44.6 80 47.5 58.5 50.4 52.6 56.5 50 78 47.4 56.5 41.5 50.4 20 47.5 41.5 44.6 47.4 38.5 50 17Z'
-          'M75 16C76 23.2 78 25.2 84.5 26.2 78 27.2 76 29.2 75 36.4 74 29.2 72 27.2 65.5 26.2 72 25.2 74 23.2 75 16Z'
-          'M29 66C29.7 71 31 72.4 35.5 73 31 73.6 29.7 75 29 80 28.3 75 27 73.6 22.5 73 27 72.4 28.3 71 29 66Z')
+# geometria do artista, no quadrado 100x100
+GOTA = 'M50 12C50 12 22 44 22 62A28 28 0 0 0 78 62C78 44 50 12 50 12Z'
+SOMBRA = 'M50 12C50 12 22 44 22 62A28 28 0 0 0 50 90Z'
+ESTRELA = 'M50 47 Q50 62 65 62 Q50 62 50 77 Q50 62 35 62 Q50 62 50 47Z'
 
-def tile(x=0, y=0, s=100, cor=COR, brilho='#fff'):
+PALETAS = {
+    'positivo': dict(tile=NUDE, gota='#9A6A22', sombra='#7A4E12', estrela=NUDE),
+    'icone':    dict(tile=BRONZE, gota='#E6C273', sombra='#B8862B', estrela=BRONZE),
+    'negativo': dict(tile=BRONZE, gota='#E6C273', sombra='#B8862B', estrela=BRONZE),
+}
+
+
+def simbolo(x, y, s, p):
     k = s / 100
-    return (f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="{22*k:.2f}" fill="{cor}"/>'
-            f'<path transform="translate({x} {y}) scale({k:.4f})" fill="{brilho}" d="{BRILHO}"/>')
+    return (f'<g transform="translate({x} {y}) scale({k:.4f})">'
+            f'<rect width="100" height="100" rx="24" fill="{p["tile"]}"/>'
+            f'<path d="{GOTA}" fill="{p["gota"]}"/>'
+            f'<path d="{SOMBRA}" fill="{p["sombra"]}" opacity="0.35"/>'
+            f'<path d="{ESTRELA}" fill="{p["estrela"]}"/></g>')
 
-def wordmark(texto, tamanho, tracking=-0.02):
-    f = TTFont(FONTE)
-    f = instantiateVariableFont(f, {'wght': 600, 'opsz': 32}, inplace=False)
-    upm = f['head'].unitsPerEm; esc = tamanho / upm
+
+_fonte = None
+def texto(t, tamanho, tracking):
+    global _fonte
+    if _fonte is None:
+        _fonte = instantiateVariableFont(TTFont(FONTE), {'wght': 600, 'opsz': 32}, inplace=False)
+    f = _fonte
+    esc = tamanho / f['head'].unitsPerEm
     cmap = f.getBestCmap(); gs = f.getGlyphSet(); hmtx = f['hmtx']
     x = 0; partes = []
-    for ch in texto:
+    for ch in t:
         g = cmap[ord(ch)]
-        pen = SVGPathPen(gs)
-        gs[g].draw(TransformPen(pen, (esc, 0, 0, -esc, x, 0)))
-        partes.append(pen.getCommands())
+        if ch != ' ':
+            pen = SVGPathPen(gs)
+            gs[g].draw(TransformPen(pen, (esc, 0, 0, -esc, x, 0)))
+            partes.append(pen.getCommands())
         x += hmtx[g][0] * esc + tracking * tamanho
-    x -= tracking * tamanho
-    asc = f['OS/2'].sCapHeight * esc  # altura de maiúscula ~ ascendente do "b"/"l"
-    return ' '.join(partes), x, asc
+    return ' '.join(partes), x - tracking * tamanho
+
 
 def svg(w, h, corpo):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" '
             f'width="{w:.0f}" height="{h:.0f}">{corpo}</svg>\n')
 
-def lockup(cor_nome, cor_tile, brilho='#fff'):
-    T = 120  # tamanho da fonte em unidades do svg
-    d, larg, asc = wordmark('beleza', T)
-    s = 128; gap = 34
-    # baseline: centraliza a altura x-height+ascendente no tile
-    base = s / 2 + asc / 2
-    corpo = tile(0, 0, s, cor_tile, brilho) + f'<path fill="{cor_nome}" transform="translate({s+gap} {base:.2f})" d="{d}"/>'
-    return svg(s + gap + larg + 4, s, corpo)
+
+def lockup(p, cor_nome, cor_sub, com_sub=True):
+    s = 100; gap = 24
+    d1, l1 = texto('beleza', 62, -0.02)
+    if com_sub:
+        d2, l2 = texto('por corpfy', 21, 0.01)
+        base1, base2 = 58, 88
+        corpo = (simbolo(0, 0, s, p)
+                 + f'<path fill="{cor_nome}" transform="translate({s+gap} {base1})" d="{d1}"/>'
+                 + f'<path fill="{cor_sub}" transform="translate({s+gap+2} {base2})" d="{d2}"/>')
+        return svg(s + gap + max(l1, l2) + 4, s, corpo)
+    corpo = simbolo(0, 0, s, p) + f'<path fill="{cor_nome}" transform="translate({s+gap} 70)" d="{d1}"/>'
+    return svg(s + gap + l1 + 4, s, corpo)
+
 
 def png(svg_path, png_path, largura):
     subprocess.run(['inkscape', str(svg_path), '--export-type=png', f'--export-filename={png_path}',
                     f'--export-width={largura}'], check=True, capture_output=True)
 
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / 'simbolo.svg').write_text(svg(100, 100, tile()))
-    (OUT / 'logo.svg').write_text(lockup(TINTA, COR))
-    # negativo: nome branco, tile no acento claro com brilho na cor escura — difere do positivo de propósito
-    (OUT / 'logo-negativo.svg').write_text(lockup('#ffffff', COR_NEG, '#831843'))
+    (OUT / 'simbolo.svg').write_text(svg(100, 100, simbolo(0, 0, 100, PALETAS['positivo'])))
+    (OUT / 'simbolo-icone.svg').write_text(svg(100, 100, simbolo(0, 0, 100, PALETAS['icone'])))
+    (OUT / 'logo.svg').write_text(lockup(PALETAS['positivo'], NOME, SUB))
+    # negativo: SEM retângulo de fundo (transparente), para pôr sobre a faixa escura do site
+    (OUT / 'logo-negativo.svg').write_text(lockup(PALETAS['negativo'], NOME_NEG, SUB_NEG))
+    # só símbolo + "beleza": topo do site (o "por corpfy" a 28 px de altura ficaria ilegível)
+    (OUT / 'logo-nome.svg').write_text(lockup(PALETAS['positivo'], NOME, SUB, com_sub=False))
+    (OUT / 'logo-nome-negativo.svg').write_text(lockup(PALETAS['negativo'], NOME_NEG, SUB_NEG, com_sub=False))
     png(OUT / 'simbolo.svg', OUT / 'logo.png', 128)
-    png(OUT / 'simbolo.svg', OUT / 'favicon-32.png', 32)
-    png(OUT / 'simbolo.svg', OUT / 'apple-touch-icon.png', 180)
-    png(OUT / 'simbolo.svg', OUT / 'icone-512.png', 512)
+    png(OUT / 'simbolo-icone.svg', OUT / 'favicon-32.png', 32)
+    png(OUT / 'simbolo-icone.svg', OUT / 'apple-touch-icon.png', 180)
+    png(OUT / 'simbolo-icone.svg', OUT / 'icone-512.png', 512)
     png(OUT / 'logo.svg', OUT / 'logo-relatorio.png', 1200)
     png(OUT / 'logo-negativo.svg', OUT / 'logo-relatorio-negativo.png', 1200)
-    # favicon.ico (16/32/48) a partir do PNG grande
     from PIL import Image
     Image.open(OUT / 'icone-512.png').save(OUT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
-    # cópias exigidas na RAIZ do host (/favicon.ico etc.) — sempre derivadas daqui
-    import shutil
     for n in ('favicon.ico', 'favicon-32.png', 'apple-touch-icon.png'):
-        shutil.copy(OUT / n, RAIZ / n)
+        shutil.copy(OUT / n, RAIZ / n)          # cópias exigidas na RAIZ do host
     for n in ('logo-relatorio.png', 'logo-relatorio-negativo.png'):
         print(n, hashlib.md5((OUT / n).read_bytes()).hexdigest())
+
 
 if __name__ == '__main__':
     main()

@@ -4,8 +4,8 @@
   "description": "Robôs de WhatsApp sob medida para salão de beleza, ligados no sistema que você já usa.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#BE185D",
+  "background_color": "#FDFAF6",
+  "theme_color": "#2E1C16",
   "icons": [
     { "src": "/s/marca/favicon-32.png", "sizes": "32x32", "type": "image/png" },
     { "src": "/s/marca/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },

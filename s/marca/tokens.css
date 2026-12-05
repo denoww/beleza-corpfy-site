@@ -1,14 +1,20 @@
-/* Tokens de COR da marca beleza — a ÚNICA fonte dos hex da marca no site.
-   Trocar a marca = trocar este arquivo + os arquivos de imagem de /s/marca/ (e, por limitação
-   do HTML/manifest, o theme-color do <head> e do manifest.json; o guard avisa se divergirem).
-   Nomes fixados pelo BRIEF — não renomear. Contraste medido em /s/marca/LEIA-ME.md. */
+/* Tokens de COR da marca beleza ("Gota de ouro", escolhida em 04/12/2026) — a ÚNICA fonte
+   dos hex da marca no site. Trocar a marca = trocar este arquivo + as imagens de /s/marca/
+   (e, por limitação do HTML/manifest, o theme-color do <head> e do manifest.json; o seo.py
+   reprova se divergirem do --tinta). Nomes fixados pelo BRIEF — não renomear.
+   Contraste medido (WCAG 2.x) em /s/marca/LEIA-ME.md. */
 :root{
-  --cor:#BE185D;             /* rosa profundo — 6,04:1 no branco (AA texto) */
-  --cor-escura:#831843;      /* hover e texto miúdo — 9,65:1 */
-  --cor-clara:#FCE7F3;
-  --acento-negativo:#F472B6; /* acento em fundo escuro — 6,35:1 no #1d1d1f */
-  --tinta:#1d1d1f;
-  --fundo:#ffffff;
-  --fundo-alt:#FFF7FB;
+  --cor:#8A5A1C;             /* bronze — texto/link: 5,67:1 no creme; botão com texto branco 5,9:1 */
+  --cor-escura:#5E3A0F;      /* hover e texto miúdo — 9,67:1 no creme */
+  --cor-clara:#F5EBE3;       /* nude — tile do símbolo, realces */
+  --acento-negativo:#E6C273; /* dourado claro na faixa escura — 9,53:1 no #2E1C16 */
+  --ouro:#9A6A22;            /* numerais de seção em serifa (texto grande): 4,53:1 no creme */
+  --fio:#C9A25C;             /* fios de 1 px e detalhes decorativos (não é texto) */
+  --tinta:#2E1C16;           /* texto quase preto quente — 15,6:1 no creme */
+  --tinta-2:#6B5448;         /* texto secundário — 6,76:1 no creme, 5,98:1 no nude */
+  --fundo:#FDFAF6;           /* creme */
+  --fundo-alt:#F8F1EA;       /* nude bem claro */
+  --escuro:#2E1C16;          /* faixa escura */
+  --escuro-texto:#E9DCCF;    /* texto creme na faixa escura — 12,06:1 */
   --cor-borda:color-mix(in srgb, var(--cor) 45%, transparent);
 }

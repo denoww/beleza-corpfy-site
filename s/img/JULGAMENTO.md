@@ -1,30 +1,31 @@
-# Julgamento das fotos — beleza.corpfy.com (04/12/2026)
+# Julgamento das fotos — beleza.corpfy.com
 
-Gerador: Bedrock Stability (`stable-image-ultra-v1:1` para hero, profissional, consultório e as
-regerações; `stable-image-core-v1:1` para salão e recepção da 1ª rodada), região us-west-2.
-Pessoas geradas por IA: **autorizado pelo dono** neste projeto. `negative_prompt` contra texto,
-tela legível, logo, letreiro, bordado e cara de banco de imagem.
+## Rodada PREMIUM (04/12/2026) — a que está no site
 
-Juiz: subagente com visão (não escreveu prompt nem copy), rubrica do roteiro §7.1 passo 4c —
-*vende/conversa com a vaga? parece foto de verdade? texto ou tela alucinada (eliminatório, ≤3)?
-cara de stock?* + mãos/rostos e "parece Brasil de bairro, gente diversa". Duas rodadas: 20
-candidatos na 1ª, 12 regerados na 2ª (recepção, consultório, salão). Só o vencedor de cada vaga
-entra no site.
+Pedido do dono: site com cara de premium. Prompt-base: *editorial photograph for a luxury beauty
+magazine, high-end Brazilian hair salon, warm natural window light, sand, cream, warm beige and
+soft gold tones, brass details, travertine and light oak, shallow depth of field, medium format
+film, quiet luxury*. Gerador: Bedrock Stability `stable-image-ultra-v1:1` (us-west-2), 4 candidatos
+por vaga, `negative_prompt` contra texto, tela, logo, pose de stock, luz fria. Pessoas geradas por
+IA: autorizado pelo dono. Script: `scratchpad/beleza/fotos/gerar_v2.py`.
 
-| Vaga | Vencedor (original) | Nota | Motivo do juiz | Concorrentes (nota) |
-|---|---|---|---|---|
-| Hero — gestora olhando o celular, aliviada | `hero_2.jpg` | **8** | Olha o celular e sorri de leve, "parece que o problema se resolveu"; mulher madura, salão real, mãos ok. Bilhetes com letra falsa no canto inferior direito → **cortados** no recorte (8% de baixo) | hero_1 (4, pose pra câmera), hero_3 (3, tela acesa), hero_4 (3, tela acesa e sorriso de stock) |
-| Profissional recebendo a oferta | `profissional_2.jpg` | **8** | Unhas feitas (lê como manicure), sorriso discreto para o celular, mãos corretas, nenhum texto relevante | 1 (6, microtexto nos frascos), 3 (3, cartaz com texto), 4 (3, "UM" legível nos frascos) |
-| Salão cheio | `salao_2.jpg` | **7** | Salão popular real, muitas cadeiras, gente diversa, sem texto legível. Ressalva: reflexo levemente incoerente no espelho da direita | salao_1 (5), salao_3 (2, letreiro), salao_4 (4, estampa com letras); 2ª rodada inteira ≤ 3 (tom errado, pose) |
-| Recepção | `recepcao_2.jpg` | **6** (no limite) | Limpa, sem bordado; papéis só com traços. Ressalva: um pouco de cara de banco de imagem e pouca diversidade de tom de pele | 1ª rodada: 1/3/4 = 3 (bordado legível); 2ª rodada: 2–3 (letreiros, monitor com marca, bordado inventado) |
-| Consultório odontológico | `consultorio2_1.jpg` | **8** | Paciente pardo sorrindo, dentista em primeiro plano, janela com telhado de bairro; calorosa, sem texto | consultorio_3 (6, fria/europeia), consultorio_1/4 (2, tela com texto, paciente de máscara), 2ª rodada 2/3/4 = 5/2/4 |
+⚠️ A palavra **"nude"** no prompt faz o filtro da Stability recusar TODOS os pedidos
+(`Filter reason: prompt`) — use "sand/cream/warm beige".
 
-Uso no site: `hero` (16:9) e `hero-celular` (4:5) no topo; `profissional` no destaque da Fada;
-`salao` na seção de dores; `recepcao` em "Sempre passa para uma pessoa"; `consultorio` no bloco
-modular de consultório. `og.jpg` = recorte 1200×630 do hero.
+Juiz: subagente com visão que não escreveu prompt nem copy. Eliminatório (≤3): texto/rótulo
+legível, tela visível, mão/rosto/corpo deformado, reflexo incoerente, pose encarando a câmera.
 
-⚠️ Recepção é o elo fraco (6). Se for regerar: "camiseta lisa sem logo, frascos sem rótulo,
-parede sem placas, recepcionista preta atendendo uma senhora" — a `recepcao2_1` com camiseta lisa
-o juiz daria 8.
+| Vaga | Vencedor | Nota | Motivo do juiz | Outros (nota) | Recorte |
+|---|---|---|---|---|---|
+| Hero (4:5) | `v2hero_3` | **8** | olha para fora do quadro, serena, celular na mão; luz âmbar, camisa creme, balcão de mármore | 1 (2), 2 (4), 4 (3) — todas encarando a câmera | inteira (4:5) |
+| Profissional | `v2profissional_2` | **8** | de perfil lendo o celular sem a tela aparecer; luz de janela, pincéis dourados | 1 (2), 3 (6, reflexo de outra pessoa), 4 (3) | 4:5, sem os frascos da direita |
+| Recepção (troca da antiga 6/10) | `v2recepcao_3` | **7** | senhora negra de cabelo grisalho sorrindo no balcão; tons quentes e dourado | 1 (2, frasco com letras), 2 (3, cabelo deformado), 4 (5) | 4:5, sem monitor/teclado da esquerda |
+| Salão (21:9) | `v4salao_4` (3ª geração) | **7** | cliente de perfil com a cabeleireira trabalhando; creme e dourado; rótulos ilegíveis | v2: vazias (≤6); v3: reflexos de gente que não está na sala (2–5); v4 1/2/3 = 5/2/2 | y 6%–82% |
+| Consultório (4:5) | `v3consultorio_4` (2ª geração) | **7,5** | dentista e paciente conversando de perfil, máscara abaixada, fundo bege quente | v2 inteira ≤5 (fria, monitor, luva azul); v3 1/2/3 = 6,5/6/4 | x 27%–82% (tira o monitor) |
 
-Recortes e otimização: `tools/otimizar_fotos.py` (webp + jpg de fallback, ≤ 250 KB cada).
+Recortes e otimização: `tools/otimizar_fotos.py` (webp + jpg ≤ 250 KB). `og.jpg` = faixa 1200×630
+do hero; `hero.jpg` (16:9) é o poster do vídeo (TODO-VIDEO).
+
+## Rodada 1 (04/12/2026, manhã) — substituída
+Fotos "de bairro" (hero_2 8, profissional_2 8, salao_2 7, recepcao_2 6, consultorio2_1 8). Saíram
+porque o dono pediu cara de premium; a recepção era o elo fraco (6/10, cara de banco de imagem).

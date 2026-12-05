@@ -4,7 +4,7 @@
     python3 tools/otimizar_fotos.py <pasta-dos-originais>
 
 Saída: <nome>.webp + <nome>.jpg (fallback), cada um <= 250 KB. Os recortes vêm do juiz:
-o hero corta os 8% de baixo (bilhetes com letra falsa no canto inferior direito).
+os recortes tiram o que o juiz eliminaria (monitor, frasco com rótulo).
 """
 import sys
 from pathlib import Path
@@ -13,15 +13,17 @@ from PIL import Image
 ORIG = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 OUT = Path(__file__).resolve().parents[1] / 's' / 'img'
 LIMITE = 250 * 1024
+SALAO, SALAO_CAIXA = 'v4salao_4.jpg', (0.0, 0.06, 1.0, 0.82)  # juiz: v4salao_4, 7/10
 
 # nome_saida: (arquivo_original, caixa (x0,y0,x1,y1) em fração ou None, largura final)
 FOTOS = {
-    'hero':          ('hero_2.jpg',          (0.03, 0.0, 0.958, 0.914), 1600),  # 16:9 sem os bilhetes
-    'hero-4x5':      ('hero_2.jpg',          (0.352, 0.0, 0.768, 0.911), 900),  # 4:5 rosto + celular (desktop)
-    'profissional':  ('profissional_2.jpg',  None, 1200),
-    'salao':         ('salao_2.jpg',         None, 1400),
-    'recepcao':      ('recepcao_2.jpg',      None, 1200),
-    'consultorio':   ('consultorio2_1.jpg',  None, 1200),
+    # rodada PREMIUM (04/12/2026, fotos v2/v3/v4 de fotos/gerar_v2.py, juiz em s/img/JULGAMENTO.md)
+    'hero-4x5':      ('v2hero_3.jpg',         (0.0145, 0.0, 0.9855, 1.0), 1000),   # 4:5
+    'hero':          ('v2hero_3.jpg',         (0.0, 0.08, 1.0, 0.543), 1200),      # 16:9 (poster do vídeo)
+    'profissional':  ('v2profissional_2.jpg', (0.28, 0.0, 0.828, 1.0), 1000),      # 4:5, sem os frascos da direita
+    'recepcao':      ('v2recepcao_3.jpg',     (0.346, 0.0, 0.894, 1.0), 1000),     # 4:5, sem monitor/teclado da esquerda
+    'consultorio':   ('v3consultorio_4.jpg',  (0.271, 0.0, 0.819, 1.0), 1000),     # 4:5, sem o monitor da esquerda
+    'salao':         (SALAO,                  SALAO_CAIXA, 1600),                   # 21:9
 }
 
 def salvar(img, nome):
@@ -55,7 +57,7 @@ def main():
     alvo = 1200 / 630
     W, H = h.size
     nh = round(W / alvo)
-    y0 = max(0, round(H * 0.38 - nh / 2))
+    y0 = max(0, round(H * 0.45 - nh / 2))
     og = h.crop((0, y0, W, y0 + nh)).resize((1200, 630), Image.LANCZOS)
     og.save(OUT / 'og.jpg', 'JPEG', quality=84, optimize=True, progressive=True)
     print('og.jpg', (OUT / 'og.jpg').stat().st_size // 1024, 'KB')

@@ -1,53 +1,54 @@
 /* Demo jogável da Fada — HTML/CSS/JS puro, nítida em qualquer tela (nada de vídeo).
    Tudo escopado em .fd- para não vazar no site. */
-.fada-demo{--fd-verde:#E7F6EC;--fd-bolha:#fff;--fd-fundo:#F3EEE9;max-width:1000px;margin:40px auto 0}
-.fd-palco{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:28px;align-items:start}
-.fd-rotulo{font-size:13px;font-weight:600;color:var(--cor-escura);margin:0 0 10px;letter-spacing:.01em}
+.fada-demo{--fd-bolha:#fff;--fd-fundo:#F2EBE3;--fd-saida:#EADBC8;--fd-cinza:var(--tinta-2);max-width:1040px;margin:72px auto 0}
+.fd-palco{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:48px;align-items:start}
+.fd-rotulo{font-size:12px;font-weight:500;color:var(--tinta-2);margin:0 0 14px;letter-spacing:.16em;text-transform:uppercase}
 
 /* celular da gestora */
-.fd-cel{background:#111;border-radius:38px;padding:10px;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--cor-escura) 45%,transparent)}
-.fd-tela{background:var(--fd-fundo);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;height:520px}
-.fd-topo{display:flex;align-items:center;gap:10px;background:#fff;padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.06)}
+.fd-cel{background:var(--escuro);border-radius:44px;padding:9px;box-shadow:0 0 0 1px color-mix(in srgb,var(--fio) 55%,transparent),0 40px 80px -40px color-mix(in srgb,var(--tinta) 55%,transparent)}
+.fd-tela{background:var(--fd-fundo);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;height:520px}
+.fd-topo{display:flex;align-items:center;gap:10px;background:var(--fundo);padding:18px 18px 14px;border-bottom:1px solid color-mix(in srgb,var(--tinta) 8%,transparent)}
 .fd-topo b{display:block;font-size:16px;font-weight:600}
-.fd-topo small{display:block;font-size:12.5px;color:#5f5f66}
+.fd-topo small{display:block;font-size:12.5px;color:var(--tinta-2)}
 .fd-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;color:#fff;background:var(--c,#999);flex-shrink:0}
 .fd-av img{width:36px;height:36px}
 .fd-chat{flex:1;overflow:hidden;padding:14px 12px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22px);mask-image:linear-gradient(to bottom,transparent 0,#000 22px);display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
-.fd-dica{align-self:center;text-align:center;background:#FFF7D6;color:#4a3b00;font-size:14px;line-height:1.4;border-radius:12px;padding:10px 12px;max-width:92%}
-.fd-msg{max-width:86%;font-size:15px;line-height:1.38;padding:8px 11px 7px;border-radius:14px;background:var(--fd-bolha);color:#1d1d1f;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.fd-msg small{display:block;text-align:right;font-size:11px;color:#6e6e73;margin-top:2px}
+.fd-dica{align-self:center;text-align:center;background:var(--fundo);color:var(--tinta);border:1px solid color-mix(in srgb,var(--fio) 60%,transparent);font-size:14px;line-height:1.4;border-radius:12px;padding:10px 12px;max-width:92%}
+.fd-msg{max-width:86%;font-size:15px;line-height:1.38;padding:8px 11px 7px;border-radius:14px;background:var(--fd-bolha);color:var(--tinta);box-shadow:0 1px 0 color-mix(in srgb,var(--tinta) 6%,transparent)}
+.fd-msg small{display:block;text-align:right;font-size:11px;color:var(--tinta-2);margin-top:2px}
 .fd-in{align-self:flex-start;border-top-left-radius:4px}
-.fd-out{align-self:flex-end;background:#D9FDD3;border-top-right-radius:4px}
-.fd-ok{background:#fff;border-left:4px solid #128C4B}
-.fd-ok b{color:#0b5a2e}
-.fd-digitando{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:4px}
-.fd-digitando i{width:7px;height:7px;border-radius:50%;background:#9a9aa0;animation:fd-pula 1s infinite}
+.fd-out{align-self:flex-end;background:var(--fd-saida);border-top-right-radius:4px}
+.fd-ok{background:var(--fundo);border-left:3px solid var(--cor)}
+.fd-ok b{color:var(--cor-escura)}
+.fd-digitando{align-self:flex-start;background:var(--fd-bolha);border-radius:14px;padding:10px 14px;display:flex;gap:4px}
+.fd-digitando i{width:7px;height:7px;border-radius:50%;background:var(--tinta-2);animation:fd-pula 1s infinite}
 .fd-digitando i:nth-child(2){animation-delay:.15s}.fd-digitando i:nth-child(3){animation-delay:.3s}
 @keyframes fd-pula{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-.fd-compor{background:#fff;padding:10px 12px;display:flex;gap:8px;border-top:1px solid rgba(0,0,0,.06)}
-.fd-chip{flex:1;min-height:44px;border-radius:980px;border:0;background:var(--cor);color:#fff;font:600 15px/1 'Inter',system-ui,sans-serif;cursor:pointer}
+.fd-compor{background:var(--fundo);padding:12px 14px 16px;display:flex;gap:8px;border-top:1px solid color-mix(in srgb,var(--tinta) 8%,transparent)}
+.fd-chip{flex:1;min-height:46px;border-radius:10px;border:0;background:var(--tinta);color:var(--fundo);font:600 15px/1 'Inter',system-ui,sans-serif;cursor:pointer}
 .fd-chip:hover{background:var(--cor-escura)}
-.fd-chip[disabled]{background:#e5e5ea;color:#6e6e73;cursor:default}
+.fd-chip[disabled]{background:color-mix(in srgb,var(--tinta) 8%,transparent);color:var(--tinta-2);cursor:default}
 
 /* celulares da equipe */
-.fd-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.fd-card{background:#fff;border:1px solid rgba(0,0,0,.09);border-radius:22px;padding:14px;min-height:236px;display:flex;flex-direction:column;transition:border-color .4s,background .4s,opacity .4s}
+.fd-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fd-card{background:var(--fundo);border:1px solid color-mix(in srgb,var(--tinta) 10%,transparent);border-radius:14px;padding:16px;min-height:236px;display:flex;flex-direction:column;transition:border-color .4s,background .4s,opacity .4s}
 .fd-card-topo{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;margin-bottom:10px;min-width:0}
-.fd-card-topo b{font-size:16px;font-weight:600}
-.fd-status{margin-left:auto;font-size:12px;font-weight:600;border-radius:980px;padding:3px 9px;background:#f2f2f5;color:#5f5f66;white-space:nowrap}
+.fd-card-topo b{font-family:var(--serifa);font-size:19px;font-weight:400}
+.fd-status{margin-left:auto;font-size:12px;font-weight:600;border-radius:4px;padding:3px 9px;background:color-mix(in srgb,var(--tinta) 6%,transparent);color:var(--tinta-2);white-space:nowrap}
 .fd-card .fd-chat{padding:0;gap:6px;justify-content:flex-start;background:none;-webkit-mask-image:none;mask-image:none}
 .fd-card .fd-msg{font-size:14px;max-width:94%;background:var(--fd-fundo)}
-.fd-card .fd-out{background:#D9FDD3}
-.fd-card .fd-vazio{font-size:13.5px;color:#8a8a90;margin:auto 0;text-align:center}
+.fd-card .fd-out{background:var(--fd-saida)}
+.fd-card .fd-vazio{font-size:13.5px;color:var(--tinta-2);font-style:italic;margin:auto 0;text-align:center}
 .fd-botoes{display:flex;gap:8px;margin-top:10px}
-.fd-b{flex:1;white-space:nowrap;text-align:center;font-size:14px;font-weight:600;border-radius:12px;padding:9px 6px;border:1px solid rgba(0,0,0,.12);color:#0b5a2e;background:#fff;transition:background .2s,transform .2s}
-.fd-b.nao{color:#5f5f66}
-.fd-b.toque{background:#E7F6EC;transform:scale(.95)}
-.fd-b.nao.toque{background:#eee}
+.fd-b{flex:1;white-space:nowrap;text-align:center;font-size:14px;font-weight:600;border-radius:8px;padding:9px 6px;border:1px solid color-mix(in srgb,var(--tinta) 14%,transparent);color:var(--cor-escura);background:var(--fundo);transition:background .2s,transform .2s}
+.fd-b.nao{color:var(--tinta-2)}
+.fd-b.toque{background:var(--cor-clara);transform:scale(.96)}
+.fd-b.nao.toque{background:color-mix(in srgb,var(--tinta) 8%,transparent)}
 .fd-botoes.some{visibility:hidden}
-.fd-card.aceitou{border-color:#128C4B;background:#F4FBF6}
-.fd-card.aceitou .fd-status{background:#128C4B;color:#fff}
-.fd-card.recusou .fd-status{background:#eee;color:#5f5f66}
+.fd-card.aceitou{border-color:var(--cor);background:var(--fundo-alt)}
+.fd-card.aceitou .fd-status{background:var(--cor);color:#fff}
+.fd-card.recusou{opacity:.78}
+.fd-card.recusou .fd-status{background:color-mix(in srgb,var(--tinta) 8%,transparent);color:var(--tinta-2)}
 .fd-card.atrasada .fd-status{background:var(--cor-clara);color:var(--cor-escura)}
 .fd-card.recebeu{animation:fd-chega .5s ease-out}
 @keyframes fd-chega{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:none}}
@@ -55,20 +56,20 @@
 @keyframes fd-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* passos */
-.fd-passos{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:fp}
-.fd-passos li{counter-increment:fp;font-size:14.5px;line-height:1.35;color:#5f5f66;padding:12px 12px 12px 44px;position:relative;border-radius:16px;background:#fff;border:1px solid rgba(0,0,0,.07);transition:background .3s,color .3s,border-color .3s}
-.fd-passos li::before{content:counter(fp);position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:#eee;color:#5f5f66}
-.fd-passos li.on{color:#1d1d1f;border-color:var(--cor);background:var(--cor-clara)}
-.fd-passos li.on::before,.fd-passos li.feito::before{background:var(--cor);color:#fff}
-.fd-passos li.feito{color:#1d1d1f}
-.fd-ctrl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.fd-legenda{text-align:center;font-size:13.5px;color:#5f5f66;margin:14px auto 0;max-width:62ch}
+.fd-passos{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:fp;border-top:1px solid color-mix(in srgb,var(--fio) 70%,transparent)}
+.fd-passos li{counter-increment:fp;font-size:15px;line-height:1.4;color:var(--tinta-2);padding:20px 18px 0 0;position:relative;transition:color .4s}
+.fd-passos li::before{content:counter(fp,decimal-leading-zero);display:block;font-family:var(--serifa);font-size:24px;color:color-mix(in srgb,var(--ouro) 45%,transparent);margin-bottom:8px;transition:color .4s}
+.fd-passos li.on,.fd-passos li.feito{color:var(--tinta)}
+.fd-passos li.on::before,.fd-passos li.feito::before{color:var(--ouro)}
+.fd-passos li.on{box-shadow:inset 0 1px 0 var(--cor)}
+.fd-ctrl{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.fd-legenda{text-align:center;font-size:13.5px;color:var(--tinta-2);margin:14px auto 0;max-width:62ch}
 
 @media (max-width:860px){
   .fd-palco{grid-template-columns:minmax(0,1fr);gap:22px}
   .fd-gestora{max-width:400px;width:100%;margin:0 auto}
   .fd-tela{height:440px}
-  .fd-passos{grid-template-columns:1fr 1fr}
+  .fd-passos{grid-template-columns:1fr 1fr;row-gap:12px}
 }
 @media (max-width:520px){
   /* Celular: a gestora e as 4 profissionais precisam caber quase numa tela só. Cada card mostra
