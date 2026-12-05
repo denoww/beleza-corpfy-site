@@ -464,3 +464,77 @@ html:not(.js) .rv-img img{clip-path:none;transform:none}
   .escuro a.bt-sit{justify-content:center;text-align:center;padding:8px 10px;font-size:14px;line-height:1.25}
 }
 @media (prefers-reduced-motion:reduce){.escuro a.bt-sit{transition:none}}
+
+/* ---------- HERO: a Fada trabalhando num celular (05/12/2026) ----------
+   Reaproveita as peças .fd-* da demo (/s/demo/fada-demo.css) e só ajusta tamanho aqui.
+   Computador/tablet: o celular da Ana fica AO LADO do celular da gestora.
+   Celular (<560 px): a mensagem da Ana desce por cima da tela como notificação e sai antes
+   do "Coberto"; no quadro parado (sem JS / reduced-motion) ela não aparece.
+   O slot é o mesmo do vídeo: com vídeo ligado, o site.js esconde #celHero. */
+.midia-hero.com-cel::after{display:none}
+.cel-hero{margin:0;position:relative;--fd-bolha:#fff;--fd-fundo:#F2EBE3;--fd-saida:#EADBC8} /* mesmos 3 tons da demo */
+.cel-hero[hidden]{display:none}
+.ch-palco{position:relative;width:min(100%,480px);margin:0 auto;padding:36px 0 28px;isolation:isolate}
+/* arco nude atrás do celular, com fio dourado deslocado (recorte editorial do antigo slot da foto) */
+.ch-palco::before{content:"";position:absolute;z-index:-1;left:0;width:67%;top:0;bottom:0;border-radius:999px 999px var(--raio-s) var(--raio-s);background:var(--cor-clara)}
+.ch-palco::after{content:"";position:absolute;z-index:-2;left:14px;width:67%;top:14px;bottom:-14px;border-radius:999px 999px var(--raio-s) var(--raio-s);border:1px solid var(--linha-ouro)}
+.cel-hero .fd-cel{width:300px;margin-left:calc(33.5% - 150px)}
+.cel-hero .fd-tela{height:540px}
+.cel-hero .fd-chat{position:relative}
+.cel-hero .fd-chat > *{position:relative}
+.cel-hero .fd-chat::before{content:"";position:absolute;inset:0;pointer-events:none;background:color-mix(in srgb,var(--fio) 14%,transparent);
+  -webkit-mask:var(--gota) 0 0/16px 22px space;mask:var(--gota) 0 0/16px 22px space}
+.cel-hero .fd-msg{font-size:14.5px}
+/* celular da Ana */
+.ch-ana{position:absolute;z-index:2;right:0;top:47%;width:210px;background:var(--fundo);border:1px solid var(--linha);border-radius:var(--raio-l);
+  padding:14px 12px 12px;display:flex;flex-direction:column;gap:8px;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--fio) 35%,transparent),0 30px 60px -30px color-mix(in srgb,var(--tinta) 55%,transparent);
+  transition:opacity .45s,transform .45s cubic-bezier(.22,.61,.36,1)}
+.ch-ana-rot{display:flex;align-items:center;gap:8px;white-space:nowrap;margin:0 0 2px;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2)}
+.ch-ana .fd-av{width:26px;height:26px;font-size:12px;--c:var(--cor)}
+.ch-ana .fd-msg{font-size:13.5px;max-width:100%;background:var(--fd-fundo)}
+.ch-ana .fd-out{background:var(--fd-saida)}
+.ch-botoes{display:flex;gap:6px}
+.ch-b{flex:1;text-align:center;font-size:13px;font-weight:600;border-radius:var(--raio);padding:8px 4px;border:1px solid color-mix(in srgb,var(--tinta) 14%,transparent);color:var(--cor-escura);background:var(--fundo);transition:background .2s,transform .2s}
+.ch-b.nao{color:var(--tinta-2)}
+.ch-b.toque{background:var(--cor-clara);transform:scale(.95)}
+.ch-ana.aceitou{border-color:var(--cor)}
+.ch-fim{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.ch-fim .fd-msg{max-width:none}
+.ch-st{order:2;font-size:11.5px;font-weight:600;white-space:nowrap;color:var(--cor-escura)}
+.ch-st::before{content:"✓ "}
+.ch-ana.aceitou .ch-botoes{display:none}
+.ch-ana:not(.aceitou) .ch-fim{display:none}
+.ch-ana.fora{opacity:0;transform:translateY(14px)}
+.cel-hero .legenda-midia{margin:20px 0 0}
+.cel-hero .legenda-midia a{color:var(--tinta-2);text-underline-offset:3px}
+.cel-hero .legenda-midia a:hover{color:var(--cor)}
+@media (min-width:1200px){.ch-ana{right:-44px}}
+@media (min-width:901px) and (max-width:1199px){.ch-ana{right:-26px;width:196px;top:56%}.ch-ana-rot{letter-spacing:.05em}}
+@media (max-width:559px){
+  .hero{padding-bottom:40px}
+  .hero-grade{gap:28px}
+  .hero .lead{margin-bottom:28px}
+  .selo-trinks{margin-bottom:26px}
+  .ch-palco{padding:16px 0 12px}
+  .ch-palco::before{left:8%;width:84%}
+  .ch-palco::after{left:calc(8% + 10px);width:84%;top:10px;bottom:-10px}
+  .hero .link-seta{display:none} /* o mesmo atalho para a demo está na legenda do celular */
+  .cel-hero .fd-cel{width:min(330px,100%);margin:0 auto;padding:7px;border-radius:38px}
+  .cel-hero .fd-tela{height:374px;min-height:0;border-radius:31px}
+  .cel-hero .fd-dia{display:none} /* no celular o "Hoje" empurrava o 1º aviso para fora do quadro final */
+  .cel-hero .fd-cel::before{top:13px;width:70px;height:18px;margin-left:-35px}
+  .cel-hero .fd-topo{padding:32px 14px 9px}
+  .cel-hero .fd-topo .fd-av,.cel-hero .fd-topo .fd-av img{width:30px;height:30px}
+  .cel-hero .fd-chat{padding:10px}
+  .cel-hero .fd-msg{font-size:13.5px}
+  /* a Ana vira notificação que desce sobre o topo da tela */
+  .ch-ana{left:50%;right:auto;top:22px;width:min(310px,90%);transform:translateX(-50%);padding:10px 10px 10px;gap:6px}
+  .ch-ana .fd-msg{font-size:13px;padding:6px 10px}
+  .ch-b{padding:6px 4px}
+  .ch-ana.fora{transform:translate(-50%,-16px)}
+  .cel-hero:not(.anima) .ch-ana{display:none}
+  .cel-hero .legenda-midia{margin-top:12px}
+  .hero .nota{display:none} /* a mesma promessa está no CTA final; aqui ela empurrava a Fada para a 2ª tela */
+}
+@media (prefers-reduced-motion:reduce){.cel-hero *{animation:none!important;transition:none!important}}

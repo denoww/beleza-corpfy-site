@@ -77,8 +77,15 @@ Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **
 
 **Demo:** chega PRONTA (quadro final sem tocar); "Ver de novo do começo" reproduz. No celular, 2 cartões + "Ver as outras 2".
 
+**Topo (hero), desde 05/12:** o slot da mídia mostra o **celular da Fada animado** (`#celHero` em
+`index.html`, CSS no fim de `site.css`, JS em `site.js`): a mesma conversa da demo (Ana aceita
+primeiro) em loop, pausando fora da tela/aba. O HTML já é o quadro final (sem JS / reduced-motion).
+**Falas copiadas da demo** — mudou em `fada-demo.js`, muda no hero. No celular (<560 px) a Ana vira
+notificação por cima da tela e o hero fica em ~1,2 tela (a `.nota` e o "Testar a Fada agora" somem ali).
+
 **Vídeo do topo:** preencher `VIDEO_16X9` / `VIDEO_9X16` / `VIDEO_POSTER` em `s/js/site.js`. Vazio =
-mostra a foto do hero (vídeo que não toca é pior que foto). O host do vídeo é CDN externa — se for
+mostra o celular da Fada; preenchido = o `site.js` esconde o celular e mostra o vídeo (poster =
+`/s/img/hero.jpg`). Vídeo que não toca é pior que o celular. O host do vídeo é CDN externa — se for
 servido daqui, tem de caber em `/s/`.
 
 **Analytics:** não há. No dia em que entrar GA4, a seção "Visitantes deste site" de

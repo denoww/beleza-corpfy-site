@@ -35,8 +35,6 @@
      Fontes (Inter e Fraunces) servidas daqui mesmo: sem Google Fonts, sem IP do visitante indo a terceiro. -->
 <link rel="preload" href="/s/fontes/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/s/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-<!-- foto do topo: prioridade alta só onde ela está na primeira dobra (computador) -->
-<link rel="preload" as="image" type="image/webp" href="/s/img/hero-4x5.webp" media="(min-width:901px)" fetchpriority="high" />
 <link rel="stylesheet" href="/s/marca/tokens.css" />
 <link rel="stylesheet" href="/s/css/site.css" />
 <link rel="stylesheet" href="/s/demo/fada-demo.css" />
@@ -187,8 +185,10 @@
 <main>
 
 <!-- ═══ HERO ═══════════════════════════════════════════════════════════════
-     Texto + foto grande em recorte editorial. O slot da mídia é o do VÍDEO narrado: enquanto
-     as URLs de /s/js/site.js (TODO-VIDEO) estiverem vazias, mostra a foto do hero. -->
+     Texto + a Fada trabalhando num celular (aprovado pelo Rodrigo em 05/12/2026). O slot da
+     mídia é o do VÍDEO narrado: enquanto as URLs de /s/js/site.js (TODO-VIDEO) estiverem
+     vazias, mostra o celular animado (#celHero); com vídeo, o site.js esconde o celular e mostra
+     o <video>. O HTML do celular já é o QUADRO FINAL (sem JS e com reduced-motion fica assim). -->
 <section class="hero" data-cta="hero">
   <div class="hero-grade">
     <div class="rv in">
@@ -203,14 +203,34 @@
       </div>
       <p class="nota"><strong>Depois do clique:</strong> você conversa com uma pessoa da equipe, conta como é a sua escala e, se fizer sentido, marcamos um diagnóstico. Sem compromisso.</p>
     </div>
-    <div class="midia-hero">
+    <div class="midia-hero com-cel">
       <!-- TODO-VIDEO: o <video> só aparece quando /s/js/site.js tiver as URLs da CDN. -->
       <video id="videoHero" controls playsinline preload="none" hidden></video>
-      <picture id="fotoHero">
-        <source type="image/webp" srcset="/s/img/hero-4x5.webp" />
-        <img src="/s/img/hero-4x5.jpg" width="819" height="1024"
-             alt="Dona de salão loira, de camisa de linho branca, sorrindo encostada no balcão de mármore do salão" />
-      </picture>
+      <!-- Celular da Fada: mesma conversa da demo 01 (Ana aceita primeiro), em loop. Falas
+           copiadas de /s/demo/fada-demo.js — mudou lá, muda aqui. A foto antiga do hero
+           (/s/img/hero-4x5.*) segue no repo e é o poster do vídeo. -->
+      <figure class="cel-hero" id="celHero">
+        <div class="ch-palco" role="img" aria-label="Exemplo ilustrativo: a gestora avisa no WhatsApp que a Júlia faltou; a Fada oferece o turno das 13h às 20h a 4 profissionais ao mesmo tempo; a Ana toca em Posso primeiro; a gestora recebe: Coberto por Ana, 13h às 20h.">
+          <div class="fd-cel" aria-hidden="true">
+            <div class="fd-tela">
+              <div class="fd-topo"><span class="fd-av"><img src="/s/marca/simbolo.svg" alt="" width="36" height="36" /></span><div><b>Fada</b><small>robô de cobertura do salão</small></div></div>
+              <div class="fd-chat" id="chChat">
+                <div class="fd-dia">Hoje</div>
+                <div class="fd-msg fd-out">A Júlia avisou que não vem hoje. Preciso cobrir o turno das 13h&nbsp;às&nbsp;20h.<small>07:42</small></div>
+                <div class="fd-msg fd-in">Certo! Vou oferecer o turno de hoje, 13h&nbsp;às&nbsp;20h, para 4 profissionais da sua lista ao mesmo tempo. A primeira que aceitar fica com ele.<small>07:43</small></div>
+                <div class="fd-msg fd-in fd-ok"><b>Coberto por Ana — 13h&nbsp;às&nbsp;20h.</b><small>07:45</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="ch-ana aceitou" id="chAna" aria-hidden="true">
+            <p class="ch-ana-rot"><span class="fd-av">A</span>No celular da Ana</p>
+            <div class="fd-msg fd-in">Oi, Ana! Tem turno hoje, <b>13h&nbsp;às&nbsp;20h</b>. Você pode cobrir?</div>
+            <div class="ch-botoes"><span class="ch-b sim">Posso</span><span class="ch-b nao">Não posso</span></div>
+            <div class="ch-fim"><span class="ch-st">aceitou primeiro</span><div class="fd-msg fd-out">Posso</div></div>
+          </div>
+        </div>
+        <figcaption class="legenda-midia">Exemplo ilustrativo, com nomes fictícios. <a href="#fadaDemo">Ver a equipe inteira na demonstração</a></figcaption>
+      </figure>
       <p class="legenda-midia" id="ctaVideo" hidden>Viu o vídeo? <a href="https://wa.me/5562985673142?text=Vim%20pelo%20v%C3%ADdeo%20da%20beleza">Fale com a gente no WhatsApp</a>.</p>
     </div>
   </div>

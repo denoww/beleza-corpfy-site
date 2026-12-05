@@ -15,9 +15,12 @@
   var VIDEO_POSTER = ''; // TODO-VIDEO
 
   var video = document.getElementById('videoHero');
-  var foto = document.getElementById('fotoHero');
+  var foto = document.getElementById('celHero'); // o celular da Fada ocupa o slot até o vídeo chegar
   var ctaVideo = document.getElementById('ctaVideo');
-  if (video && VIDEO_16X9) {
+  var comVideo = !!(video && VIDEO_16X9);
+  if (comVideo) {
+    var midia = video.parentNode;
+    if (midia) midia.classList.remove('com-cel'); // volta o fio dourado do recorte
     var celular = window.matchMedia('(max-width: 640px)').matches;
     var url = celular && VIDEO_9X16 ? VIDEO_9X16 : VIDEO_16X9;
     if (celular && VIDEO_9X16) video.classList.add('retrato');
@@ -28,6 +31,70 @@
     video.hidden = false;
     if (foto) foto.hidden = true;
     if (ctaVideo) ctaVideo.hidden = false;
+  }
+
+  /* ===================== CELULAR DA FADA NO TOPO (05/12/2026) =========================
+     A mesma conversa da demo 01 (Ana aceita primeiro), tocando sozinha em loop:
+     gestão avisa → Fada oferece a 4 → Ana toca "Posso" → gestão recebe "Coberto".
+     O HTML já é o quadro final: sem JS e com prefers-reduced-motion fica parado assim.
+     O relógio só anda com o topo VISÍVEL e a aba ATIVA (não gasta nada rolando lá embaixo). */
+  var cel = !comVideo && foto;
+  var reduzHero = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (cel && !reduzHero && window.requestAnimationFrame) {
+    var chChat = document.getElementById('chChat');
+    var ana = document.getElementById('chAna');
+    var msgs = chChat ? [].slice.call(chChat.children) : []; // [Hoje, gestão, Fada, Coberto]
+    var sim = ana && ana.querySelector('.ch-b.sim');
+    var dig = document.createElement('div');
+    dig.className = 'fd-digitando';
+    dig.innerHTML = '<i></i><i></i><i></i>';
+    var mostrar = function (m) {
+      m.hidden = false;
+      m.classList.remove('fd-entra'); void m.offsetWidth; m.classList.add('fd-entra');
+    };
+    var digitando = function (on) {
+      if (on) chChat.insertBefore(dig, msgs[3]);
+      else if (dig.parentNode) dig.parentNode.removeChild(dig);
+    };
+    var celCurto = window.matchMedia('(max-width: 559px)');
+    var CENAS = [
+      [0, function () {
+        msgs.forEach(function (m, i) { m.hidden = i > 0; m.classList.remove('fd-entra'); });
+        digitando(false);
+        ana.className = 'ch-ana fora'; sim.classList.remove('toque');
+        cel.style.opacity = '';
+      }],
+      [500, function () { mostrar(msgs[1]); }],                       // gestão avisa a falta
+      [1500, function () { digitando(true); }],
+      [2800, function () { digitando(false); mostrar(msgs[2]); }],    // Fada: vou oferecer a 4
+      [4200, function () { ana.classList.remove('fora'); }],          // chega no celular da Ana
+      [5800, function () { sim.classList.add('toque'); }],
+      [6200, function () { ana.classList.add('aceitou'); }],          // Ana: Posso
+      [7300, function () { if (celCurto.matches) ana.classList.add('fora'); digitando(true); }],
+      [8400, function () { digitando(false); mostrar(msgs[3]); }],    // Coberto por Ana
+      [13400, function () { cel.style.transition = 'opacity .5s'; cel.style.opacity = '0'; }],
+      [14000, null]                                                   // pausa feita: recomeça
+    ];
+    if (chChat && ana && sim && msgs.length === 4) {
+      CENAS[0][1](); // zera ANTES de ligar .anima (senão a Ana pisca no celular)
+      cel.classList.add('anima');
+      var visivelHero = true, relogioH = 0, ultimoH = 0, prox = 0;
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { visivelHero = e.isIntersecting; });
+      }, { threshold: 0.35 }).observe(cel); // só começa a contar com o celular bem à vista
+      document.addEventListener('visibilitychange', function () { ultimoH = 0; });
+      var tickH = function (t) {
+        if (visivelHero && !document.hidden) relogioH += Math.min(100, t - (ultimoH || t));
+        ultimoH = t;
+        while (prox < CENAS.length && CENAS[prox][0] <= relogioH) {
+          var fn = CENAS[prox][1];
+          prox++;
+          if (fn) fn(); else { relogioH = 0; prox = 0; }
+        }
+        requestAnimationFrame(tickH);
+      };
+      requestAnimationFrame(tickH);
+    }
   }
 
   /* cabeçalho: o fio só aparece quando há conteúdo passando por baixo */
