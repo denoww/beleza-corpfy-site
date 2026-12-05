@@ -4,5 +4,5 @@ Allow: /
 # ⛔ Não endureça sem saber o que corta: `Allow: /` libera os robôs dos assistentes de IA
 # (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot), que são o principal canal das marcas
 # (ROADMAP_multi_produto.md §8.6). /logar é servido pelo ERP no mesmo host e cuida do próprio robots.
-Sitemap: https://beleza.corpfy.com/sitemap-index.xml
-Sitemap: https://beleza.corpfy.com/sitemap.xml
+Sitemap: https://fada.corpfy.com/sitemap-index.xml
+Sitemap: https://fada.corpfy.com/sitemap.xml

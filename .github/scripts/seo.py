@@ -12,7 +12,7 @@ Um script de build em `tools/` ou na raiz seria SERVIDO — foi exatamente o
 vazamento que o `_config.yml` teve que tapar (o `/livreto/content.py` estava no
 ar, com os caminhos internos do foundry dentro).
 
-⚠️ beleza.corpfy.com: o host é DIVIDIDO com o ERP (que serve /logar no mesmo domínio) e o
+⚠️ fada.corpfy.com: o host é DIVIDIDO com o ERP (que serve /logar no mesmo domínio) e o
 CloudFront só manda para o GitHub Pages uma LISTA FECHADA de caminhos (CAMINHOS_PERMITIDOS
 abaixo, combinada com a sessão Corpfy). Todo estático vive em /s/. Link para caminho fora da
 lista vira 404 do ERP em produção — e localmente funciona —, por isso o guard reprova.
@@ -38,11 +38,11 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 
-# Sem blog por enquanto (beleza.corpfy.com é host único, decisão do dono). Quando o blog
+# Sem blog por enquanto (fada.corpfy.com é host único, decisão do dono). Quando o blog
 # existir, ponha a URL do sitemap dele aqui — SEM `.xml` se for servido pelo Rails (a rota
 # `/sitemap.xml` do blog responde 301 para `/sitemap`).
 SITEMAP_BLOG = ''
-BASE = 'https://beleza.corpfy.com'
+BASE = 'https://fada.corpfy.com'
 
 # Lista FECHADA de caminhos que o CloudFront entrega ao Pages (BRIEF, infra combinada com a
 # sessão Corpfy). Caminho novo = avisar a sessão principal ANTES, senão vira 404 no ar.

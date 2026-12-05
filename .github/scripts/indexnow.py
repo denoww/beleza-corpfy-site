@@ -35,8 +35,8 @@ ENDPOINT = 'https://api.indexnow.org/IndexNow'
 
 def host() -> str:
     """Host canônico FIXO: este site NÃO tem arquivo CNAME (o Pages fica atrás do CloudFront
-    do host beleza.corpfy.com, ver CLAUDE.md), então o host não pode sair dele como nas irmãs."""
-    return 'beleza.corpfy.com'
+    do host fada.corpfy.com, ver CLAUDE.md), então o host não pode sair dele como nas irmãs."""
+    return 'fada.corpfy.com'
 
 
 def canonical(arq: Path) -> str | None:

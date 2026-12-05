@@ -16,24 +16,20 @@ sem framework. O nome do repo ficou `beleza-corpfy-site` por história; não ren
   cliente que não confirma" como dor resolvida.
 - Logo: a Gota de ouro continua; a palavra do lockup é "fada" (minúscula), constante `PALAVRA` em
   `tools/gen_marca.py`. Os nomes dos arquivos em `s/marca/` não mudaram.
-- "beleza" só sobrevive no host (`beleza.corpfy.com`) e no nome do repo.
+- "beleza" só sobrevive no nome do repo e no host antigo `beleza.corpfy.com` (que deve redirecionar).
 
-## ⏳ Pendência: domínio `fada.corpfy.com`
+## Domínio `fada.corpfy.com` (trocado na branch `fada-dominio`)
 
-O site vai responder em **https://fada.corpfy.com**; a infra (CloudFront/DNS/certificado e a mesma
-lista fechada de caminhos) está subindo pela **sessão Corpfy**. Enquanto ela não confirmar que o host
-novo responde, `main` continua com **canonical, sitemap, og:url, robots e URLs absolutas em
-`beleza.corpfy.com`**. A troca já está pronta na branch **`fada-dominio`** (commit separado, sem
-push em `main`): quando a Corpfy der o OK, `git merge fada-dominio` (rebase se `main` andou),
-`python3 .github/scripts/seo.py` (regenera o sitemap), push, e conferir pelo conteúdo no host novo.
-Depois disso, `beleza.corpfy.com` deve redirecionar (301) para `fada.corpfy.com` — isso é da Corpfy.
-Atualize esta seção e o "Host" abaixo no mesmo commit da troca.
+Canonical, sitemap, og:url, robots, JSON-LD, llms.txt, `_config.yml`, `seo.py` (`BASE`),
+`indexnow.py` e os workflows apontam para **https://fada.corpfy.com**. Pré-requisito (sessão Corpfy):
+CloudFront/DNS/certificado do host novo com a MESMA lista fechada de caminhos e o `/logar` do ERP.
+`beleza.corpfy.com` deve redirecionar (301) para `fada.corpfy.com` — isso é da Corpfy.
 
-Host atual: **https://beleza.corpfy.com** (sem domínio próprio, decisão do dono).
+Host: **https://fada.corpfy.com** (sem domínio próprio, decisão do dono).
 
 ## Infra — o host é DIVIDIDO com o ERP
 
-- O CloudFront de `beleza.corpfy.com` manda para o **GitHub Pages** só a **lista FECHADA** de
+- O CloudFront de `fada.corpfy.com` manda para o **GitHub Pages** só a **lista FECHADA** de
   caminhos abaixo; o resto (inclusive **`/logar`**) vai para o **ERP**, no mesmo host.
 - **Sem arquivo `CNAME`** (o `guarda.yml` reprova se aparecer): o domínio é do CloudFront, não do Pages.
 - Lista fechada (combinada com a sessão Corpfy — **caminho novo = avisar a sessão principal ANTES**):
@@ -50,7 +46,7 @@ Host atual: **https://beleza.corpfy.com** (sem domínio próprio, decisão do do
 
 **Deploy = `git push` na `main`** (Pages publica; CloudFront entrega). ⛔ Push só com OK da sessão
 principal (Corpfy). Conferir produção pelo conteúdo, não pelo "subiu":
-`diff <(curl -s https://beleza.corpfy.com/index.html) index.html && echo "prod == HEAD"`.
+`diff <(curl -s https://fada.corpfy.com/index.html) index.html && echo "prod == HEAD"`.
 Lembrar do cache do CloudFront ao conferir (invalidação é da sessão Corpfy).
 
 ## Como verificar antes de commitar
