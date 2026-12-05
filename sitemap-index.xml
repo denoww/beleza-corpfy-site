@@ -3,4 +3,7 @@
   <sitemap>
     <loc>https://fada.corpfy.com/sitemap.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://blog-fada.corpfy.com/sitemap</loc>
+  </sitemap>
 </sitemapindex>
