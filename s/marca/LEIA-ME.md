@@ -1,57 +1,74 @@
-# Marca Fada — "Gota de ouro" (final, escolhida pelo dono em 04/12/2026; renomeada de "beleza" para **Fada** em 05/12/2026)
+# Marca Fada — "Asa-leque" (aprovada pelo Rodrigo em 05/12/2026)
 
-Conceito (proposta do artista): a gota — tintura, cuidado, perfume — carrega uma estrela vazada.
-Luxo silencioso em nude e dourado; o brilho fica no detalhe. Gerador: `tools/gen_marca.py`
-(SVG só com `path`/`rect`; "fada" e "por corpfy" convertidos em curva a partir do Inter 600).
+Conceito: três penas em leque — lê-se como asa de fada e como o leque de um escovado bem feito.
+Foi a proposta 5 da rodada de 10 logos de 05/12/2026 e substituiu a "Gota de ouro" (04/12).
+Gerador: `tools/gen_marca.py` (SVG só com `path`/`rect`; "fada" e "por corpfy" convertidos em curva).
 
-**05/12/2026 — beleza → Fada.** A marca É o robô. O símbolo (gota + estrela) e as cores não mudaram;
-só a palavra do lockup virou "fada" (minúscula, Inter 600, mesma cor `#4A2C22` / negativo `#F5EBE3`),
-constante `PALAVRA` em `tools/gen_marca.py`. Favicons e ícones são só o símbolo: não mudaram.
-O `og.jpg` é só foto, sem marca: não mudou.
+**Cores: só da paleta do `tokens.css`** — o gerador lê os hex de lá: penas `--cor` (#8A5A1C) no
+positivo e `--acento-negativo` (#E6C273) no negativo/ícone; "fada" em `--tinta` (#2E1C16) /
+`--escuro-texto` (#E9DCCF); "por corpfy" em `--tinta-2` / `--acento-negativo`; tiles `--cor-clara`
+(nude) e `--tinta`. Dentro dos SVG desta pasta a cor fica literal (o `seo.py` não olha `s/marca/`).
 
-## Arquivos (os mesmos nomes de antes — o site só referencia esta pasta)
+## Fonte da palavra "fada" — e a licença
+
+**URW Gothic Book** (URW++, pacote Debian `fonts-urw-base35`, `/usr/share/fonts/opentype/urw-base35/
+URWGothic-Book.otf`; é o clone livre da ITC Avant Garde Gothic). Licença: **AGPL-3 com exceção de
+fonte** (a exceção cobre embutir a fonte em PostScript/PDF). A fonte **não é distribuída** pelo site:
+só os contornos de 4 letras ("fada") e de "por corpfy", convertidos em curva no SVG. ⚠️ A exceção da
+AGPL não fala de contorno em logo; se um dia for preciso licença sem dúvida nenhuma, a TeX Gyre
+Adventor (GUST Font License, derivada da mesma URW Gothic, letras praticamente iguais) é a troca
+1-para-1: mude `FONTE` no gerador e rode de novo.
+
+## Símbolo completo × símbolo pequeno
+
+O juiz apontou: a 16 e 32 px as três penas se misturavam e pareciam folha/trigo. Por isso:
+
+- **Símbolo completo** (3 penas): de **64 px para cima** — apple-touch (180), ícones 512, lockups.
+- **Símbolo pequeno** (`simbolo-*-pequeno.svg`): **2 penas** mais largas e assimétricas (bojo do
+  lado de fora, ponta curvando para dentro — é o que lê "asa"), **sem a pena mais clara**, e um vão
+  de 7 unidades da cor do tile entre elas. Vai no favicon 16/32/48 e no avatar de 36 px da demo.
+  Contraste no ícone escuro: pena de cima 9,53:1 no tile; pena de baixo (55%) 3,85:1 no tile e
+  2,48:1 contra a de cima — conferido olhando o PNG a 16, 32, 64 e 180 px.
+
+## Arquivos (os mesmos nomes de antes + os dois pequenos — o site só referencia esta pasta)
 
 | Arquivo | Uso |
 |---|---|
-| `simbolo.svg` | símbolo positivo (gota dourado-escuro #9A6A22 no tile nude #F5EBE3) — avatar da demo |
-| `simbolo-icone.svg` | símbolo INVERTIDO (gota #E6C273 no tile #2E1C16) — fonte dos favicons/ícones |
-| `logo.svg` | lockup positivo completo: símbolo + "fada" + "por corpfy" |
-| `logo-negativo.svg` | lockup negativo, **fundo transparente** (sem retângulo), para fundo escuro |
-| `logo-nome.svg` / `logo-nome-negativo.svg` | símbolo + "fada" (topo e rodapé do site; "por corpfy" a 30 px ficaria ilegível) |
-| `logo.png` (128) · `logo-relatorio.png` / `-negativo.png` (1200) | JSON-LD e relatórios |
-| `favicon.ico` (16/32/48) · `favicon-32.png` · `apple-touch-icon.png` (180) · `icone-512.png` | ícones — saem do símbolo invertido; cópias na raiz do host |
+| `simbolo.svg` | símbolo completo positivo (penas #8A5A1C no tile nude) — `logo.png` |
+| `simbolo-pequeno.svg` | símbolo pequeno positivo — avatar da demo (36 px) e do celular do topo |
+| `simbolo-icone.svg` | símbolo completo INVERTIDO (penas #E6C273 no tile #2E1C16) — apple-touch, 512, maskable |
+| `simbolo-icone-pequeno.svg` | símbolo pequeno invertido — favicon.ico (16/32/48) e favicon-32.png |
+| `logo.svg` / `logo-negativo.svg` | lockup completo: penas + "fada" + "por corpfy" (negativo com fundo transparente) |
+| `logo-nome.svg` / `logo-nome-negativo.svg` | penas + "fada" (topo, rodapé, livreto, privacidade) |
+| `logo.png` (256, símbolo) · `logo-relatorio.png` / `-negativo.png` (1200) | JSON-LD e relatórios |
+| `favicon.ico` · `favicon-32.png` · `apple-touch-icon.png` (180) · `icone-512.png` · `icone-maskable-512.png` | ícones; cópias dos três primeiros na raiz do host |
 | `tokens.css` | ÚNICO lugar com os hex da paleta (o `seo.py` reprova hex de token solto) |
 
-md5 positivo ≠ negativo: `logo-relatorio.png` 301628bd836e5fe1973068de88f328a0 ·
-`logo-relatorio-negativo.png` 9baff54a19cae9e39b735ffa9ee39798.
+Os lockups têm **viewBox justo** (sem margem transparente): a altura do `<img>` no CSS é a altura
+real das penas. Topo 28 px (24 px no celular), rodapé 26 px, livreto 26/44 px, privacidade 24 px.
 
-## O ponto fraco da proposta, consertado
-
-O dourado #B98228 no tile nude #F5EBE3 dava **2,84:1** e sumia a 16–32 px. Agora:
-- ícones (favicon, apple-touch, 512) usam o símbolo **invertido**: #E6C273 no #2E1C16 = **9,53:1**
-  — conferido olhando o PNG a 16 e a 32 px (a gota lê; a estrela some a 16 px, como esperado);
-- o símbolo positivo usa #9A6A22 no nude = **4,01:1** (≥ 3:1 de elemento gráfico).
+O ornamento dos CSS (fio — pena — fio, marcador de lista, marca-d'água da faixa escura, papel de
+parede do chat) é `var(--pena)` em `s/css/site.css`: uma pena do símbolo pequeno, em pé.
 
 ## Paleta do site (`tokens.css`) — contraste medido, WCAG 2.x
 
 | Token | Hex | Uso | Contraste |
 |---|---|---|---|
-| `--tinta` / `--escuro` | #2E1C16 | texto; faixa escura; botão principal | 15,6:1 no creme |
-| `--tinta-2` | #5C463B | texto secundário | 8,43 creme · 7,84 nude claro · 7,47 nude |
-| `--cor` | #8A5A1C | bronze: links, borda de destaque | 5,67 creme · 5,02 nude · **branco sobre ele 5,9** |
+| `--tinta` / `--escuro` | #2E1C16 | texto; faixa escura; botão principal; "fada" do lockup | 15,6:1 no creme |
+| `--tinta-2` | #5C463B | texto secundário; "por corpfy" | 8,43 creme · 7,84 nude claro · 7,47 nude |
+| `--cor` | #8A5A1C | bronze: links, borda de destaque; penas do positivo | 5,67 creme · 5,02 nude · **branco sobre ele 5,9** |
 | `--cor-escura` | #5E3A0F | hover, texto miúdo | 9,67 creme |
 | `--ouro` | #9A6A22 | numerais de seção (serifa grande) | 4,53 creme · 4,21 nude claro |
 | `--fio` | #C9A25C | fios de 1 px, pontos — decorativo, não é texto | — |
 | `--cor-clara` | #F5EBE3 | nude (tile, seleção, realce) | — |
 | `--fundo` | #FDFAF6 | creme | — |
 | `--fundo-alt` | #F8F1EA | nude bem claro | — |
-| `--acento-negativo` | #E6C273 | dourado claro na faixa escura; botão do CTA final | 9,53 no #2E1C16 |
-| `--escuro-texto` | #E9DCCF | texto creme na faixa escura | 12,06 no #2E1C16 |
+| `--acento-negativo` | #E6C273 | dourado claro na faixa escura; penas do ícone; botão do CTA final | 9,53 no #2E1C16 |
+| `--escuro-texto` | #E9DCCF | texto creme na faixa escura; "fada" do negativo | 12,06 no #2E1C16 |
 
-Botões: principal = creme sobre #2E1C16 (15,6:1); CTA final = #2E1C16 sobre #E6C273 (9,53:1).
-`theme-color` (index e manifest) = #2E1C16 — o `seo.py` confere que bate com `--escuro`.
+`theme-color` (index e manifest) = `--fundo` — o `seo.py` confere.
 
 ## Trocar a marca de novo
-Substitua os arquivos mantendo os nomes (ou edite `tools/gen_marca.py` e rode) e os valores de
-`tokens.css`; ajuste o `theme-color` do `index.html` e do `manifest.json`. `og.jpg` (em `/s/img/`)
-é só foto, sem logo.
+Edite `tools/gen_marca.py` e rode (`python3 tools/gen_marca.py`, precisa de Inkscape e fontTools);
+ele regrava esta pasta e copia os ícones para a raiz. Se mudar a proporção do lockup, ajuste os
+`width`/`height` dos `<img>` no HTML. `og.jpg` (em `/s/img/`) é só foto, sem logo.

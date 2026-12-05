@@ -10,7 +10,7 @@
 .lv-topo{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--fundo) 94%,transparent);
   backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--linha)}
 .lv-topo-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:var(--max);margin:0 auto;padding:0 32px}
-.lv-topo .marca img{height:30px;width:auto}
+.lv-topo .marca img{height:26px;width:auto}
 .lv-topo-acoes{display:flex;align-items:center;gap:22px}
 .lv-pdf{font-size:14px;color:var(--tinta);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;
   background:linear-gradient(var(--linha-ouro),var(--linha-ouro)) left calc(50% + 11px)/100% 1px no-repeat}
@@ -28,7 +28,7 @@
 /* capa */
 .pg-capa{padding:88px 0 56px}
 .capa-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center}
-.capa-logo{height:56px;width:auto;margin:0 0 56px}
+.capa-logo{height:44px;width:auto;margin:0 0 56px}
 .pg-capa .sobre{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2);display:flex;align-items:center;gap:16px;margin:0 0 26px}
 .pg-capa .sobre::before{content:"";width:40px;height:1px;background:var(--fio)}
 .pg-capa .lead{margin:0 0 30px}
@@ -39,7 +39,7 @@
   border-top:1px solid var(--linha-ouro)}
 @media (max-width:860px){
   .capa-grade{grid-template-columns:1fr;gap:44px}
-  .capa-logo{height:44px;margin-bottom:36px}
+  .capa-logo{height:34px;margin-bottom:36px}
   .capa-foto img{aspect-ratio:4/3;object-position:50% 22%}
   .capa-foto::after{inset:10px -10px -10px 10px}
 }
@@ -83,7 +83,7 @@
 .frase-lv{font-family:var(--serifa);font-size:clamp(22px,2.2vw,28px);line-height:1.25;color:var(--cor);margin:-4px 0 40px}
 .controles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--linha-ouro)}
 .controles li{padding:22px 0 22px 28px;border-bottom:1px solid var(--linha);position:relative}
-.controles li::before{content:"";position:absolute;left:0;top:30px;width:8px;height:11px;background:var(--fio);-webkit-mask:var(--gota) center/contain no-repeat;mask:var(--gota) center/contain no-repeat}
+.controles li::before{content:"";position:absolute;left:0;top:30px;width:8px;height:11px;background:var(--fio);-webkit-mask:var(--pena) center/contain no-repeat;mask:var(--pena) center/contain no-repeat}
 .controles b{display:block;font-family:var(--serifa);font-weight:400;font-size:21px;line-height:1.25;margin-bottom:4px}
 .controles span{display:block;font-size:16px;color:var(--tinta-2)}
 @media (max-width:760px){.controles{grid-template-columns:1fr}}
@@ -123,7 +123,7 @@
 .escuro .contato-val a{color:var(--fundo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acento-negativo) 60%,transparent)}
 .contato-dica{font-size:14px;margin:0;max-width:30ch}
 .assina-lv{display:flex;align-items:center;justify-content:center;gap:10px;margin:56px 0 0;font-size:14px}
-.assina-lv img{height:30px;width:auto}
+.assina-lv img{height:22px;width:auto}
 @media (max-width:640px){
   .contato{grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px;padding:24px 20px;width:100%}
   .contato-dica{margin-inline:auto}
@@ -165,7 +165,7 @@
   /* capa */
   .pg-capa{justify-content:space-between;padding-top:20mm}
   .capa-grade{grid-template-columns:1fr;gap:9mm}
-  .capa-logo{height:13mm;margin-bottom:12mm}
+  .capa-logo{height:11mm;margin-bottom:12mm}
   .pg-capa .sobre{font-size:8pt;margin-bottom:6mm}
   .pg-capa h1{max-width:15ch;margin-bottom:5mm}
   .pg-capa .lead{margin-bottom:5mm}

@@ -27,7 +27,7 @@
   --raio-s:4px;   /* fotos, etiquetas */
   --raio:6px;     /* botões, chips */
   --raio-l:14px;  /* cartões, balões de aviso */
-  --gota:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 10 60 82'%3E%3Cpath d='M50 12C50 12 22 44 22 62A28 28 0 0 0 78 62C78 44 50 12 50 12Z'/%3E%3C/svg%3E");
+  --pena:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 13 49 67'%3E%3Cpath d='M14 80C35.42 64.21 53.65 33.13 58.62 13.12C27.69 19.32 1.67 46.26 14 80Z'/%3E%3C/svg%3E");
 }
 /* fallback com métrica próxima da Fraunces: a troca de fonte não empurra o layout */
 @font-face{font-family:'Fraunces-fallback';src:local('Georgia');size-adjust:104%;ascent-override:96%;descent-override:25%;line-gap-override:0%}
@@ -84,7 +84,7 @@ section[id]{scroll-margin-top:72px}
   border-bottom:1px solid var(--linha)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:var(--max);margin:0 auto;padding:0 32px;gap:16px}
 .marca{display:flex;align-items:center;text-decoration:none}
-.marca img{height:34px;width:auto;flex-shrink:0}
+.marca img{height:28px;width:auto;flex-shrink:0}
 .nav-links{display:flex;gap:34px}
 .nav-links a{font-size:14px;color:var(--tinta);text-decoration:none;letter-spacing:.01em}
 .nav-links a:hover{color:var(--cor)}
@@ -95,7 +95,7 @@ section[id]{scroll-margin-top:72px}
   text-decoration:none;white-space:nowrap;background:var(--tinta);color:var(--fundo)}
 .nav-cta:hover{background:var(--cor-escura);color:var(--fundo)}
 @media (max-width:900px){.nav-links{display:none}}
-@media (max-width:420px){.nav-cta .longo{display:none}.nav-in{padding:0 18px}.nav-acoes{gap:16px}.marca img{height:30px}}
+@media (max-width:420px){.nav-cta .longo{display:none}.nav-in{padding:0 18px}.nav-acoes{gap:16px}.marca img{height:24px}}
 
 /* ---------- BOTÕES ---------- */
 .botoes{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
@@ -226,7 +226,7 @@ section[id]{scroll-margin-top:72px}
 .rodape a{color:var(--tinta);text-decoration:none}
 .rodape a:hover{color:var(--cor)}
 .assina{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tinta-2)}
-.assina img{height:34px;width:auto}
+.assina img{height:24px;width:auto}
 .sob-medida{scroll-margin-top:96px}
 .hero .estado-hero{display:block;font-size:13px;letter-spacing:.02em;margin:16px 0 0}
 .hero .nota-curta{display:none}
@@ -306,13 +306,13 @@ html:not(.js) .rv-img img{transform:none}
 .dor cite a,.integra a:not(.bt),.oferta .obs a,.faq-mais a{display:inline-block;padding:12px 0;margin:-12px 0}
 @media (prefers-reduced-motion:reduce){.bt,.nav-cta,.fd-chip,.link-seta,.nav-links a,.rodape a,.link-seta::after{transition:none}}
 
-/* --- monograma: a gota como ornamento "fio — gota — fio" e marcador de lista --- */
+/* --- monograma: a pena da marca como ornamento "fio — pena — fio" e marcador de lista --- */
 .ornamento{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto;max-width:260px}
 .ornamento::before,.ornamento::after{content:"";flex:1;height:1px;background:var(--linha-ouro)}
-.ornamento i,.selo i{display:block;width:9px;height:12px;background:var(--fio);-webkit-mask:var(--gota) center/contain no-repeat;mask:var(--gota) center/contain no-repeat}
+.ornamento i,.selo i{display:block;width:9px;height:12px;background:var(--fio);-webkit-mask:var(--pena) center/contain no-repeat;mask:var(--pena) center/contain no-repeat}
 #demo .ornamento{margin-top:var(--respiro);margin-bottom:calc(var(--respiro) * -.5)}
 .ornamento--fim{margin-top:96px}
-.lista-fio li::before{width:7px;height:9px;top:23px;background:var(--fio);-webkit-mask:var(--gota) center/contain no-repeat;mask:var(--gota) center/contain no-repeat}
+.lista-fio li::before{width:7px;height:9px;top:23px;background:var(--fio);-webkit-mask:var(--pena) center/contain no-repeat;mask:var(--pena) center/contain no-repeat}
 .lista-fio li{padding-left:28px}
 
 /* --- grão de papel muito leve (tira o "creme digital chapado") --- */
@@ -389,10 +389,10 @@ html:not(.js) .rv-img img{clip-path:none;transform:none}
 @media (max-width:640px){.faq details p{padding-right:0;font-size:16px}}
 @media (prefers-reduced-motion:reduce){.faq details::details-content,.faq summary::after{transition:none}}
 
-/* --- faixa escura com profundidade: brilho de bronze e a gota como marca-d'água --- */
+/* --- faixa escura com profundidade: brilho de bronze e a pena como marca-d'água --- */
 .escuro{position:relative;overflow:hidden;background:radial-gradient(60% 50% at 50% 0%,color-mix(in srgb,var(--cor) 22%,var(--escuro)) 0%,var(--escuro) 70%)}
 .escuro::after{content:"";position:absolute;width:520px;height:700px;right:-120px;top:-80px;pointer-events:none;
-  background:color-mix(in srgb,var(--acento-negativo) 5%,transparent);-webkit-mask:var(--gota) center/contain no-repeat;mask:var(--gota) center/contain no-repeat}
+  background:color-mix(in srgb,var(--acento-negativo) 5%,transparent);-webkit-mask:var(--pena) center/contain no-repeat;mask:var(--pena) center/contain no-repeat}
 .escuro > .wrap{position:relative;z-index:1}
 
 /* --- fecho: convite emoldurado e assinado --- */
@@ -408,7 +408,7 @@ html:not(.js) .rv-img img{clip-path:none;transform:none}
 /* --- rodapé com ornamento e colofão --- */
 .rodape{background:var(--fundo-alt);border-top:0;padding:72px 0 56px}
 .rodape > .ornamento{margin-bottom:48px}
-.rodape .assina img{height:36px}
+.rodape .assina img{height:26px}
 .colofao{flex-basis:100%;margin:8px 0 0;padding-top:20px;border-top:1px solid var(--linha);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2)}
 
 /* --- CTA fixo no celular (aparece depois do topo; some na demo e na faixa final) --- */
@@ -487,7 +487,7 @@ html:not(.js) .rv-img img{clip-path:none;transform:none}
 .cel-hero .fd-chat{position:relative}
 .cel-hero .fd-chat > *{position:relative}
 .cel-hero .fd-chat::before{content:"";position:absolute;inset:0;pointer-events:none;background:color-mix(in srgb,var(--fio) 14%,transparent);
-  -webkit-mask:var(--gota) 0 0/16px 22px space;mask:var(--gota) 0 0/16px 22px space}
+  -webkit-mask:var(--pena) 0 0/16px 22px space;mask:var(--pena) 0 0/16px 22px space}
 .cel-hero .fd-msg{font-size:14.5px}
 /* celular da Ana */
 .ch-ana{position:absolute;z-index:2;right:0;top:47%;width:210px;background:var(--fundo);border:1px solid var(--linha);border-radius:var(--raio-l);

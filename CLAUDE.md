@@ -14,8 +14,10 @@ sem framework. O nome do repo ficou `beleza-corpfy-site` por história; não ren
 - Topo: H1 "Faltou alguém? A Fada procura quem cubra."; eyebrow "Robô de WhatsApp para salões";
   "Ligada à Trinks, só leitura… Outros sistemas, avaliamos no projeto". Sem "horário que vaga /
   cliente que não confirma" como dor resolvida.
-- Logo: a Gota de ouro continua; a palavra do lockup é "fada" (minúscula), constante `PALAVRA` em
-  `tools/gen_marca.py`. Os nomes dos arquivos em `s/marca/` não mudaram.
+- Logo: **"Asa-leque"** (três penas em leque + "fada" minúsculo em URW Gothic, aprovada pelo
+  Rodrigo em 05/12/2026; substituiu a Gota de ouro). Abaixo de 64 px vale o símbolo PEQUENO (2 penas,
+  `simbolo-*-pequeno.svg`): favicon 16/32/48 e avatar de 36 px da demo. O ornamento dos CSS é
+  `var(--pena)`. Gerador `tools/gen_marca.py`; detalhes e licença da fonte em `s/marca/LEIA-ME.md`.
 - "beleza" só sobrevive no nome do repo e no host antigo `beleza.corpfy.com` (que deve redirecionar).
 
 ## Domínio `fada.corpfy.com` (trocado na branch `fada-dominio`)
@@ -85,7 +87,7 @@ Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **
 | CSS / JS do site (vídeo do topo: constantes **TODO-VIDEO**) | `s/css/site.css`, `s/js/site.js` |
 | **Livreto** (peça comercial, 9 folhas A4; texto só do que a home promete) + PDF gerado da própria página. Mudou o livreto → rode `TMPDIR=/tmp/bz PW=<playwright-core> node tools/livreto_pdf.js http://127.0.0.1:<porta>` e commite o `livreto.pdf` junto. ⚠️ No ar exige o behavior `/livreto*` → `pages-beleza` na distribution `E2VFAGP7B4K7EI` (sessão Corpfy) | `livreto/index.html`, `s/css/livreto.css`, `livreto.pdf`, `tools/livreto_pdf.js` |
 | Demo jogável da Fada (pausa fora da tela/aba, respeita reduced-motion) | `s/demo/` |
-| Marca final "Gota de ouro" (SVG só path/rect) + paleta nude/dourado em `tokens.css` + contraste medido | `s/marca/`, `s/marca/LEIA-ME.md`, gerador `tools/gen_marca.py` |
+| Marca "Asa-leque" (SVG só path/rect, cores só do `tokens.css`) + paleta nude/dourado em `tokens.css` + contraste medido | `s/marca/`, `s/marca/LEIA-ME.md`, gerador `tools/gen_marca.py` |
 | Fotos julgadas (webp + jpg ≤ 250 KB) | `s/img/`, `s/img/JULGAMENTO.md`, `tools/otimizar_fotos.py` |
 | Fontes auto-hospedadas: Inter (corpo, 30 KB) e Fraunces (títulos, tamanho óptico variável, 55 KB, OFL) | `s/fontes/` |
 | Contato e login (fonte da verdade, dotfiles) | `.whatsapp`, `.login` (`/logar`) |

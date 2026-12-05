@@ -50,7 +50,7 @@
   var cel = el('div', 'fd-cel');
   var tela = el('div', 'fd-tela');
   tela.appendChild(el('div', 'fd-topo',
-    '<span class="fd-av"><img src="/s/marca/simbolo.svg" alt="" width="36" height="36"></span>' +
+    '<span class="fd-av"><img src="/s/marca/simbolo-pequeno.svg" alt="" width="36" height="36"></span>' +
     '<div><b>Fada</b><small>robô de cobertura do salão</small></div>'));
   var chat = el('div', 'fd-chat');
   tela.appendChild(chat);
