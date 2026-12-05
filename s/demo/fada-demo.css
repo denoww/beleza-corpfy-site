@@ -47,7 +47,7 @@
 .fd-botoes.some{visibility:hidden}
 .fd-card.aceitou{border-color:var(--cor);background:var(--fundo-alt)}
 .fd-card.aceitou .fd-status{background:var(--cor);color:#fff}
-.fd-card.recusou{opacity:.78}
+.fd-card.recusou{opacity:.86}
 .fd-card.recusou .fd-status{background:color-mix(in srgb,var(--tinta) 8%,transparent);color:var(--tinta-2)}
 .fd-card.atrasada .fd-status{background:var(--cor-clara);color:var(--cor-escura)}
 .fd-card.recebeu{animation:fd-chega .5s ease-out}
@@ -58,7 +58,7 @@
 /* passos */
 .fd-passos{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:fp;border-top:1px solid color-mix(in srgb,var(--fio) 70%,transparent)}
 .fd-passos li{counter-increment:fp;font-size:15px;line-height:1.4;color:var(--tinta-2);padding:20px 18px 0 0;position:relative;transition:color .4s}
-.fd-passos li::before{content:counter(fp,decimal-leading-zero);display:block;font-family:var(--serifa);font-size:24px;color:color-mix(in srgb,var(--ouro) 45%,transparent);margin-bottom:8px;transition:color .4s}
+.fd-passos li::before{content:counter(fp,decimal-leading-zero);display:block;font-family:var(--serifa);font-size:24px;color:var(--tinta-2);margin-bottom:8px;transition:color .4s}
 .fd-passos li.on,.fd-passos li.feito{color:var(--tinta)}
 .fd-passos li.on::before,.fd-passos li.feito::before{color:var(--ouro)}
 .fd-passos li.on{box-shadow:inset 0 1px 0 var(--cor)}

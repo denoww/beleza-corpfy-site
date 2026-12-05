@@ -103,6 +103,8 @@
   function msg(alvo, txt, lado, min, extra) {
     var m = el('div', 'fd-msg fd-' + lado + (extra ? ' ' + extra : '') + (reduz ? '' : ' fd-entra'),
       txt + (min != null ? '<small>' + hora(min) + '</small>' : ''));
+    // tira a classe da animação ao terminar: o estado final não depende de a animação ter rodado
+    m.addEventListener('animationend', function () { m.classList.remove('fd-entra'); });
     alvo.appendChild(m);
     return m;
   }
@@ -190,6 +192,7 @@
     }],
     [11200, function () {
       btIniciar.hidden = true; btDeNovo.hidden = false; ctaFim.hidden = false; btIniciar.disabled = false;
+      chip.disabled = false; // o chip do celular não fica "morto" no fim: tocar de novo recomeça
       rodando = false;
     }]
   ];
