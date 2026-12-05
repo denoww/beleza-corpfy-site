@@ -81,7 +81,7 @@
   /* selo SEMPRE na linha de baixo do nome, alinhado à esquerda: os 4 cartões ficam iguais */
   .fd-card-topo{display:grid;grid-template-columns:auto 1fr;align-items:center}
   .fd-card-topo .fd-status{grid-column:1/-1;justify-self:start;margin-left:0}
-  .fd-cards{align-items:start}
+  .fd-cards{align-items:stretch}
   .fd-card .fd-msg{display:none}
   .fd-card .fd-msg:first-child,.fd-card .fd-msg:last-child{display:block}
   .fd-card .fd-msg small{display:none}
