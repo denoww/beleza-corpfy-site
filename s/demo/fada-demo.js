@@ -1,0 +1,239 @@
+/* Demo jogável da Fada — o visitante faz o papel da gestora.
+ *
+ * O que ela mostra é o comportamento REAL desenhado para a Fada (inventário de 04/12/2026):
+ * a gestão avisa a falta pelo WhatsApp, a Fada oferece o turno a TODAS ao mesmo tempo com os
+ * botões Posso / Não posso, a primeira que aceita fica (trava no banco: quem chega depois vê
+ * "já foi coberto") e a gestão recebe a confirmação. Nomes fictícios, exemplo ilustrativo.
+ *
+ * Relógio próprio: o tempo só anda com a demo VISÍVEL e a aba ATIVA
+ * (IntersectionObserver + visibilitychange). Com prefers-reduced-motion, tocar em
+ * "Avisar uma falta" mostra direto o quadro final, sem animação.
+ */
+(function () {
+  'use strict';
+  var raiz = document.getElementById('fadaDemo');
+  if (!raiz) return;
+
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TURNO = '13h às 20h';
+  var EQUIPE = [
+    { id: 'ana',   nome: 'Ana',   cor: '#9D174D' },
+    { id: 'bia',   nome: 'Bia',   cor: '#6D28D9' },
+    { id: 'carla', nome: 'Carla', cor: '#0F766E' },
+    { id: 'duda',  nome: 'Duda',  cor: '#B45309' }
+  ];
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function hora(min) { // relógio fictício da conversa, a partir de 07:42
+    var t = 7 * 60 + 42 + min;
+    return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  }
+
+  // ---------- monta o palco ----------
+  raiz.innerHTML = '';
+  var palco = el('div', 'fd-palco');
+  var lGestora = el('div', 'fd-gestora');
+  lGestora.appendChild(el('p', 'fd-rotulo', 'Você, a gestora'));
+  var cel = el('div', 'fd-cel');
+  var tela = el('div', 'fd-tela');
+  tela.appendChild(el('div', 'fd-topo',
+    '<span class="fd-av"><img src="/s/marca/simbolo.svg" alt="" width="36" height="36"></span>' +
+    '<div><b>Fada</b><small>robô de cobertura do salão</small></div>'));
+  var chat = el('div', 'fd-chat');
+  chat.setAttribute('aria-live', 'polite');
+  tela.appendChild(chat);
+  var compor = el('div', 'fd-compor');
+  var chip = el('button', 'fd-chip', 'Avisar uma falta');
+  chip.type = 'button';
+  compor.appendChild(chip);
+  tela.appendChild(compor);
+  cel.appendChild(tela);
+  lGestora.appendChild(cel);
+
+  var lEquipe = el('div', 'fd-equipe');
+  lEquipe.appendChild(el('p', 'fd-rotulo', 'O celular de cada profissional'));
+  var grade = el('div', 'fd-cards');
+  var cards = {};
+  EQUIPE.forEach(function (p) {
+    var c = el('div', 'fd-card');
+    c.setAttribute('aria-live', 'polite');
+    var topo = el('div', 'fd-card-topo',
+      '<span class="fd-av" style="--c:' + p.cor + '">' + p.nome[0] + '</span><b>' + p.nome + '</b>');
+    var st = el('span', 'fd-status', 'aguardando');
+    topo.appendChild(st);
+    var cc = el('div', 'fd-chat');
+    var bs = el('div', 'fd-botoes some', '<span class="fd-b sim">Posso</span><span class="fd-b nao">Não posso</span>');
+    c.appendChild(topo); c.appendChild(cc); c.appendChild(bs);
+    grade.appendChild(c);
+    cards[p.id] = { el: c, st: st, chat: cc, bs: bs, nome: p.nome };
+  });
+  lEquipe.appendChild(grade);
+  palco.appendChild(lGestora);
+  palco.appendChild(lEquipe);
+  raiz.appendChild(palco);
+
+  var passos = el('ol', 'fd-passos',
+    '<li>Você avisa a falta pelo WhatsApp</li>' +
+    '<li>A Fada chama todas ao mesmo tempo</li>' +
+    '<li>A primeira que aceita fica com o turno</li>' +
+    '<li>Você recebe: coberto</li>');
+  raiz.appendChild(passos);
+  var ctrl = el('div', 'fd-ctrl');
+  var btIniciar = el('button', 'bt bt-cor', 'Avisar uma falta');
+  btIniciar.type = 'button';
+  var btDeNovo = el('button', 'bt bt-linha', 'Ver de novo');
+  btDeNovo.type = 'button';
+  btDeNovo.hidden = true;
+  ctrl.appendChild(btIniciar); ctrl.appendChild(btDeNovo);
+  raiz.appendChild(ctrl);
+  raiz.appendChild(el('p', 'fd-legenda',
+    'Exemplo ilustrativo, com nomes fictícios. Na operação real a Fada usa o WhatsApp oficial, ' +
+    'com mensagens aprovadas e os botões Posso e Não posso.'));
+
+  // ---------- ações elementares ----------
+  function msg(alvo, txt, lado, min, extra) {
+    var m = el('div', 'fd-msg fd-' + lado + (extra ? ' ' + extra : '') + (reduz ? '' : ' fd-entra'),
+      txt + (min != null ? '<small>' + hora(min) + '</small>' : ''));
+    alvo.appendChild(m);
+    return m;
+  }
+  var digitando = null;
+  function digitar(on) {
+    if (on && !digitando) {
+      digitando = el('div', 'fd-digitando', '<i></i><i></i><i></i>');
+      chat.appendChild(digitando);
+    } else if (!on && digitando) {
+      digitando.remove(); digitando = null;
+    }
+  }
+  function passo(n) {
+    [].forEach.call(passos.children, function (li, i) {
+      li.className = i < n - 1 ? 'feito' : (i === n - 1 ? 'on' : '');
+    });
+  }
+  function oferta(p) {
+    var c = cards[p];
+    c.chat.innerHTML = '';
+    msg(c.chat, 'Oi, ' + c.nome + '! Tem turno hoje, <b>' + TURNO + '</b>. Você pode cobrir?', 'in', 1);
+    c.bs.classList.remove('some');
+    c.st.textContent = 'nova mensagem';
+    if (!reduz) { c.el.classList.remove('recebeu'); void c.el.offsetWidth; c.el.classList.add('recebeu'); }
+  }
+  function responde(p, sim, depois) {
+    var c = cards[p];
+    var b = c.bs.querySelector(sim ? '.sim' : '.nao');
+    b.classList.add('toque');
+    agenda(reduz ? 0 : 350, function () {
+      c.bs.classList.add('some');
+      msg(c.chat, sim ? 'Posso' : 'Não posso', 'out', 2);
+      depois(c);
+    });
+  }
+
+  // ---------- roteiro (ms desde o toque) ----------
+  var ROTEIRO = [
+    [0, function () {
+      chip.disabled = true; btIniciar.disabled = true;
+      chat.innerHTML = '';
+      msg(chat, 'A Júlia avisou que não vem hoje. Preciso cobrir o turno das ' + TURNO + '.', 'out', 0);
+      passo(1);
+    }],
+    [700, function () { digitar(true); }],
+    [1900, function () {
+      digitar(false);
+      msg(chat, 'Certo! Vou oferecer o turno de hoje, ' + TURNO + ', para 4 profissionais da sua lista ao mesmo tempo. A primeira que aceitar fica com ele.', 'in', 1);
+    }],
+    [3100, function () { EQUIPE.forEach(function (p) { oferta(p.id); }); passo(2); }],
+    [4700, function () {
+      responde('bia', false, function (c) { c.el.classList.add('recusou'); c.st.textContent = 'não pode'; });
+    }],
+    [5800, function () {
+      responde('carla', false, function (c) { c.el.classList.add('recusou'); c.st.textContent = 'não pode'; });
+    }],
+    [7000, function () {
+      responde('ana', true, function (c) {
+        msg(c.chat, 'Combinado, Ana! O turno de hoje, ' + TURNO + ', é seu.', 'in', 2);
+        c.el.classList.add('aceitou'); c.st.textContent = 'aceitou primeiro';
+        passo(3);
+      });
+    }],
+    [8300, function () {
+      responde('duda', true, function (c) {
+        msg(c.chat, 'Obrigada, Duda! Esse turno já foi coberto.', 'in', 3);
+        c.el.classList.add('atrasada'); c.st.textContent = 'já coberto';
+      });
+    }],
+    [9400, function () { digitar(true); }],
+    [10400, function () {
+      digitar(false);
+      msg(chat, '<b>Coberto por Ana — ' + TURNO + '.</b>', 'in', 3, 'fd-ok');
+      passo(4);
+    }],
+    [11200, function () {
+      msg(chat, 'Bia e Carla não podiam. A Duda respondeu depois e já ficou sabendo.', 'in', 3);
+    }],
+    [12000, function () {
+      btIniciar.hidden = true; btDeNovo.hidden = false; btIniciar.disabled = false;
+      rodando = false;
+    }]
+  ];
+
+  // ---------- relógio que pausa ----------
+  var visivel = true, abaAtiva = !document.hidden, rodando = false;
+  var relogio = 0, ultimo = 0, fila = [], extras = [];
+  function agenda(ms, fn) {
+    if (reduz) { fn(); return; }
+    extras.push([relogio + ms, fn]);
+  }
+  function tick(t) {
+    if (!rodando) return;
+    if (visivel && abaAtiva) {
+      relogio += Math.min(100, t - (ultimo || t));
+    }
+    ultimo = t;
+    while (fila.length && fila[0][0] <= relogio) fila.shift()[1]();
+    extras = extras.filter(function (e) { if (e[0] <= relogio) { e[1](); return false; } return true; });
+    if (rodando || extras.length) requestAnimationFrame(tick);
+  }
+  function zera() {
+    chat.innerHTML = '';
+    chat.appendChild(el('div', 'fd-dica',
+      'Você é a gestora. Uma profissional avisou que não vem hoje. Toque em <b>Avisar uma falta</b>.'));
+    EQUIPE.forEach(function (p) {
+      var c = cards[p.id];
+      c.el.className = 'fd-card';
+      c.chat.innerHTML = '<p class="fd-vazio">sem mensagens</p>';
+      c.bs.className = 'fd-botoes some';
+      [].forEach.call(c.bs.children, function (b) { b.classList.remove('toque'); });
+      c.st.textContent = 'aguardando';
+    });
+    passo(0);
+    chip.disabled = false; btIniciar.disabled = false;
+    btIniciar.hidden = false; btDeNovo.hidden = true;
+    digitando = null;
+  }
+  function iniciar() {
+    if (rodando) return;
+    zera();
+    if (reduz) { ROTEIRO.forEach(function (r) { r[1](); }); return; }
+    fila = ROTEIRO.slice(); extras = []; relogio = 0; ultimo = 0; rodando = true;
+    requestAnimationFrame(tick);
+  }
+  chip.addEventListener('click', iniciar);
+  btIniciar.addEventListener('click', iniciar);
+  btDeNovo.addEventListener('click', iniciar);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { visivel = e.isIntersecting; });
+    }, { threshold: 0.15 }).observe(raiz);
+  }
+  document.addEventListener('visibilitychange', function () { abaAtiva = !document.hidden; ultimo = 0; });
+
+  zera();
+})();

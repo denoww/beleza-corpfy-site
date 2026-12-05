@@ -1,0 +1,22 @@
+# Config do Jekyll — este site é HTML ESTÁTICO ESCRITO À MÃO, e continua sendo.
+#
+# O GitHub Pages publica tudo que não começa com `.` ou `_`. Sem este arquivo o playbook
+# (CLAUDE.md), os geradores de tools/ e os LEIA-ME de /s/ ficariam servidos em texto plano.
+# Arquivo SEM front matter é copiado VERBATIM — então o diff de conferência continua valendo:
+#   diff <(curl -s https://beleza.corpfy.com/index.html) index.html
+#
+# ⚠️ Além disto, o CloudFront do host só repassa ao Pages a LISTA FECHADA de caminhos
+# (ver CLAUDE.md). As duas cercas são independentes: não confie numa só.
+
+url: "https://beleza.corpfy.com"
+
+exclude:
+  - CLAUDE.md
+  - README.md
+  - tools
+  - s/marca/LEIA-ME.md
+  - s/img/JULGAMENTO.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

@@ -1,0 +1,105 @@
+# Guarda: contato consistente, login no lugar certo e copy que não promete o que não existe.
+#
+# POR QUE ISTO EXISTE (herdado do acompanhaobra-site)
+# O número de WhatsApp aparece em ~10 links `wa.me`. Esquecer UM numa troca de número é lead
+# ligando para quem não é a gente — e nada quebra visivelmente. `.whatsapp` na raiz é a FONTE
+# DA VERDADE (dotfile: o Pages não publica), e este job garante que o HTML literal não diverge.
+#
+# DIFERENÇAS PARA AS IRMÃS
+# - Sem CNAME: o host é beleza.corpfy.com e o Pages fica atrás do CloudFront (CLAUDE.md).
+# - O login é RELATIVO (`/logar`), servido pelo ERP no MESMO host. Não há ponte /entrar.
+# - A lista de copy proibida ("NÃO prometer" do brief) vive em `.github/scripts/seo.py`
+#   (PROIBIDAS) e roda aqui também, em todo push, para quem mexer só em CSS/JS ver o vermelho.
+#
+# ⚠️ A classe dos regex exclui crase e `)`: senão uma URL escrita num `.md` arrasta o delimitador
+# e vira "divergente" — deixou o atendeaqui-site vermelho por 8 dias (ROADMAP_multi_produto §7.2).
+
+name: guarda (contato, login e copy)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guarda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: O número canônico é bem formado
+        run: |
+          CANON=$(cat .whatsapp | tr -d '[:space:]')
+          echo "canônico: $CANON"
+          echo "$CANON" | grep -qE '^55[0-9]{11}$' \
+            || { echo "::error::.whatsapp deve ser 55 + DDD + 9 dígitos (13 no total), veio '$CANON'"; exit 1; }
+
+      - name: Todo link wa.me aponta para o número canônico
+        run: |
+          CANON=$(cat .whatsapp | tr -d '[:space:]')
+          FONTES=$(git ls-files '*.html' '*.js' '*.md' '*.txt')
+          ACHADOS=$(grep -Ioh 'wa\.me/[0-9]\{10,\}' $FONTES \
+                    | sed 's|wa\.me/||' | sort -u | grep -v "^$CANON$" || true)
+          if [ -n "$ACHADOS" ]; then
+            echo "::error::wa.me divergente do .whatsapp ($CANON): $ACHADOS"
+            grep -In 'wa\.me/[0-9]\{10,\}' $FONTES | grep -v "wa\.me/$CANON" || true
+            exit 1
+          fi
+          echo "todos os links wa.me batem com $CANON"
+
+      # Cada CTA tem um `text=` PRÓPRIO: o site não tem analytics, e é pela frase que chega no
+      # WhatsApp que se mede de onde veio o lead (demo, vídeo, consultório…). Dois CTAs com a
+      # mesma frase na MESMA página = medição cega. Exceção: o CTA genérico repetido no topo e no rodapé.
+      - name: Todo CTA de WhatsApp leva text= (medição pela frase)
+        run: |
+          SEM=$(grep -Ioh 'href="https://wa\.me/[0-9]*"' $(git ls-files '*.html') || true)
+          if [ -n "$SEM" ]; then
+            echo "::error::link wa.me sem text= (não dá para medir de onde veio o lead): $SEM"
+            exit 1
+          fi
+          echo "todo wa.me tem text="
+
+      - name: O telefone do dado estruturado bate com o canônico
+        run: |
+          CANON=$(cat .whatsapp | tr -d '[:space:]')
+          RUINS=$(grep -rIoh '"telephone" *: *"[^"]*"' --include='*.html' . \
+                  | grep -v "+$CANON" || true)
+          if [ -n "$RUINS" ]; then
+            echo "::error::JSON-LD com telefone que não é +$CANON: $RUINS"
+            exit 1
+          fi
+          echo "nenhum telefone divergente no JSON-LD"
+
+      # ── LOGIN ───────────────────────────────────────────────────────────────
+      # `.login` é a fonte da verdade. Aqui ele é o caminho RELATIVO `/logar`, porque o ERP
+      # serve o login no mesmo host (beleza.corpfy.com/logar). O botão "Entrar" não pode sumir
+      # do header num refactor — nada quebraria, a página continuaria bonita.
+      - name: O destino do login é o canônico e o botão Entrar existe
+        run: |
+          CANON=$(cat .login | tr -d '[:space:]')
+          [ "$CANON" = "/logar" ] || { echo "::error::.login deveria ser /logar, veio '$CANON'"; exit 1; }
+          grep -q "class=\"nav-entrar\" href=\"$CANON\"" index.html \
+            || { echo "::error::index.html sem o botão Entrar → $CANON no header"; exit 1; }
+          RUINS=$(grep -Ioh 'href="[^"`)]*logar[^"`)]*"' $(git ls-files '*.html') \
+                  | sort -u | grep -vxF "href=\"$CANON\"" || true)
+          if [ -n "$RUINS" ]; then
+            echo "::error::link de login fora do canônico $CANON: $RUINS"
+            exit 1
+          fi
+          echo "login aponta para $CANON"
+
+      - name: Sem arquivo CNAME (o host é do CloudFront, não do Pages)
+        run: |
+          if [ -f CNAME ]; then
+            echo "::error::CNAME no repo: o domínio beleza.corpfy.com é servido pelo CloudFront com o Pages atrás (CLAUDE.md). Não crie CNAME."
+            exit 1
+          fi
+          echo "sem CNAME, como combinado"
+
+      # ── COPY PROIBIDA ("NÃO prometer" do brief) + lista fechada de caminhos ──
+      - name: Copy proibida, caminhos fora da lista e invariantes de SEO
+        run: python3 .github/scripts/seo.py --check

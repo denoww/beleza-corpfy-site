@@ -1,0 +1,42 @@
+# beleza
+
+> Robôs de WhatsApp sob medida para o seu salão — ligados no sistema que você já usa.
+
+beleza (assinatura "por corpfy") monta robôs de WhatsApp sob medida para salão de beleza,
+barbearia, clínica de estética e manicure, e também para consultório odontológico. Eles resolvem
+o que a agenda sozinha não resolve: profissional que falta, horário que vaga e cliente que não
+confirma. Todo trabalho é PROJETO sob medida: diagnóstico, piloto curto com critério de aceite
+combinado antes, e entrega por fases. Sempre há passagem para uma pessoa da equipe.
+
+## O que a beleza faz
+- **Fada** — robô de cobertura de falta de profissional. Quando uma profissional avisa que vai faltar, a gestão pede a cobertura pelo WhatsApp ou por uma tela; a Fada oferece o turno a todas as profissionais da lista ao mesmo tempo, com os botões "Posso" e "Não posso"; a primeira que aceita fica com o turno (trava: quem responde depois recebe "já foi coberto"); a gestão recebe a confirmação e a supervisora acompanha os avisos.
+- A Fada usa o WhatsApp oficial (Meta), com mensagens aprovadas. Antecedência configurável, ordem de quem é chamada primeiro, folga e férias informadas por mensagem. Quem responde PARAR deixa de receber. Toda conversa fica gravada para conferência. Tem chave geral e modo de teste.
+- Estado da Fada: pronta e testada em 21 cenários com números internos; o primeiro piloto está em andamento. Ainda não há falta real coberta para citar.
+- Funciona com a API da Trinks para LER agenda, equipe e escala (a API é contratada à parte, direto com a Trinks).
+- Sob medida, a partir do que já existe: recepcionista de WhatsApp que responde dúvidas e deixa o pedido de agendamento pronto para a equipe confirmar; confirmação de horário na véspera com botões (quem pede para remarcar vai para a recepção); encaixe e lista de espera com a mesma trava da Fada; reativação de cliente sumida só com consentimento; caixa única com WhatsApp, chat do site e Telegram, robô que responde pela base de conhecimento e passa para uma pessoa com a conversa inteira; regras por unidade para rede e franquia.
+- Consultório odontológico: confirmação de consulta, retorno programado, acompanhamento de orçamento e atendimento fora do horário — só agenda e comunicação.
+
+## O que a beleza NÃO faz
+- NÃO grava, cria nem move agendamento na Trinks — a integração é de leitura.
+- NÃO tem integração pronta com Clinicorp, Simples Dental, Avec ou Calendly; outros sistemas são avaliados no projeto.
+- NÃO sincroniza com Google Agenda.
+- NÃO é parceira oficial da Trinks, do Clinicorp nem da Meta.
+- NÃO atende por voz nem por ligação, e NÃO atende Instagram Direct.
+- NÃO tem agenda própria, agendamento online, clube, comissão nem PDV.
+- NÃO substitui a recepção e NÃO é 100% automático: sempre passa para uma pessoa.
+- NÃO promete prazo fixo de entrega (depende do sistema do cliente e da aprovação na Meta).
+- NÃO faz diagnóstico, triagem clínica nem acessa prontuário odontológico.
+- NÃO envia mensagem em massa sem consentimento.
+- NÃO tem números de resultado nem clientes para divulgar.
+
+## Preço
+- Sem tabela pública: cada projeto é orçado depois do diagnóstico. Contato pelo WhatsApp.
+- Custos de terceiros, pagos direto pelo cliente: mensagens do WhatsApp oficial (cobradas pela Meta) e a API da Trinks, quando usada (cobrada pela Trinks).
+- Não existe plano grátis para sempre.
+
+## Links
+- Site: https://beleza.corpfy.com/
+- Demonstração da Fada (exemplo ilustrativo): https://beleza.corpfy.com/#demo
+- Perguntas frequentes: https://beleza.corpfy.com/#perguntas
+- Privacidade: https://beleza.corpfy.com/privacidade/
+- WhatsApp comercial: +55 62 98567-3142
