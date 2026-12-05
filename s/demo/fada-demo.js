@@ -125,7 +125,7 @@
   compor.appendChild(fim);
   raiz.appendChild(el('p', 'fd-legenda',
     'Exemplo ilustrativo, com nomes fictícios. A Fada de verdade usa o WhatsApp oficial, com ' +
-    'mensagens aprovadas e os botões Posso e Não posso; o primeiro piloto está em andamento.'));
+    'mensagens aprovadas e os botões Posso e Não posso; ela foi testada em 21 cenários e está pronta para o primeiro piloto.'));
 
   // ---------- ações elementares ----------
   function msg(alvo, txt, lado, min, extra) {
@@ -209,7 +209,7 @@
     }],
     [8300, function () {
       responde('duda', true, function (c) {
-        msg(c.chat, 'Obrigada, Duda! Esse turno já foi coberto.', 'in', 3);
+        msg(c.chat, 'Obrigada, Duda! Esse turno já foi coberto por outra pessoa.', 'in', 3);
         c.el.classList.add('atrasada'); c.st.textContent = 'já coberto';
       });
     }],
