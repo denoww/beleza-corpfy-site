@@ -221,14 +221,14 @@
     EQUIPE.forEach(function (p) {
       var c = cards[p.id];
       c.el.className = 'fd-card';
-      c.chat.innerHTML = '<p class="fd-vazio">sem mensagens</p>';
+      c.chat.innerHTML = '<p class="fd-vazio">vai receber a oferta aqui</p>';
       c.bs.className = 'fd-botoes some';
       [].forEach.call(c.bs.children, function (b) { b.classList.remove('toque'); });
       c.st.textContent = 'aguardando';
     });
     passo(0);
     chip.disabled = false; btIniciar.disabled = false;
-    btIniciar.hidden = false; btDeNovo.hidden = true; ctaFim.hidden = true;
+    btIniciar.hidden = true; btDeNovo.hidden = true; ctaFim.hidden = true;
     digitando = null;
   }
   function iniciar() {

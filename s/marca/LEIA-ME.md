@@ -32,7 +32,7 @@ O dourado #B98228 no tile nude #F5EBE3 dava **2,84:1** e sumia a 16–32 px. Ago
 | Token | Hex | Uso | Contraste |
 |---|---|---|---|
 | `--tinta` / `--escuro` | #2E1C16 | texto; faixa escura; botão principal | 15,6:1 no creme |
-| `--tinta-2` | #6B5448 | texto secundário | 6,76 creme · 6,28 nude claro · 5,98 nude |
+| `--tinta-2` | #5C463B | texto secundário | 8,43 creme · 7,84 nude claro · 7,47 nude |
 | `--cor` | #8A5A1C | bronze: links, borda de destaque | 5,67 creme · 5,02 nude · **branco sobre ele 5,9** |
 | `--cor-escura` | #5E3A0F | hover, texto miúdo | 9,67 creme |
 | `--ouro` | #9A6A22 | numerais de seção (serifa grande) | 4,53 creme · 4,21 nude claro |

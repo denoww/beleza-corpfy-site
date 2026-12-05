@@ -74,15 +74,16 @@
 @media (max-width:520px){
   /* Celular: a gestora e as 4 profissionais precisam caber quase numa tela só. Cada card mostra
      só a ÚLTIMA mensagem (o estado de cada uma), sem horário. */
-  .fd-tela{height:330px}
+  .fd-tela{height:390px}
   .fd-cards{gap:10px}
   .fd-card{padding:11px;min-height:150px;border-radius:18px}
   .fd-card .fd-msg{display:none}
-  .fd-card .fd-msg:last-child{display:block}
+  .fd-card .fd-msg:first-child,.fd-card .fd-msg:last-child{display:block}
   .fd-card .fd-msg small{display:none}
   .fd-card-topo{margin-bottom:8px}
   .fd-card .fd-msg{font-size:13.5px}
-  .fd-b{font-size:13px;padding:9px 2px;letter-spacing:-.01em}
+  .fd-botoes{flex-direction:column;gap:6px}
+  .fd-b{font-size:13.5px;padding:8px 4px}
   .fd-status{font-size:11px;padding:3px 7px}
   .fd-card-topo b{font-size:15px}
   .fd-card-topo .fd-av{width:30px;height:30px;font-size:13px}
