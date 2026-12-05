@@ -41,7 +41,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 # Sem blog por enquanto (fada.corpfy.com é host único, decisão do dono). Quando o blog
 # existir, ponha a URL do sitemap dele aqui — SEM `.xml` se for servido pelo Rails (a rota
 # `/sitemap.xml` do blog responde 301 para `/sitemap`).
-SITEMAP_BLOG = ''
+SITEMAP_BLOG = 'https://blog-fada.corpfy.com/sitemap'
 BASE = 'https://fada.corpfy.com'
 
 # Lista FECHADA de caminhos que o CloudFront entrega ao Pages (BRIEF, infra combinada com a
