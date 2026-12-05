@@ -40,7 +40,7 @@ Lembrar do cache do CloudFront ao conferir (invalidação é da sessão Corpfy).
 ## Regras de verdade (o juiz de veracidade confere)
 
 Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **Só o que existe.**
-- Fada: dizer **"pronta e testada em 21 cenários; primeiro piloto em andamento"**. ⛔ Nunca "já cobriu
+- Fada: dizer **"testada em 21 cenários; pronta para o primeiro piloto" (decidido pelo Rodrigo em 05/12: o piloto ainda não ligou)**. ⛔ Nunca "já cobriu
   faltas", nunca citar cliente (o nome da franquia do piloto **não** entra).
 - Trinks: "funciona com a API da Trinks (leitura de agenda e equipe)", API **contratada à parte**.
   ⛔ Escrever/mover agendamento na Trinks, "parceiro oficial" (Trinks, Clinicorp, Meta).
