@@ -1,9 +1,35 @@
-# beleza-corpfy-site — playbook
+# beleza-corpfy-site — playbook (site da **Fada**)
 
-Site de **beleza** ("por corpfy"): robôs de WhatsApp sob medida para salão, barbearia, estética e
-manicure — SÓ salão e estética (decisão do dono, 04/12: dentista ganha `dentista.corpfy.com` depois). Carro-chefe: **Fada**, o robô que cobre
-falta de profissional. HTML estático escrito à mão, sem framework. Host único:
-**https://beleza.corpfy.com** (sem domínio próprio, decisão do dono).
+Site da **Fada** ("por corpfy"): o robô de WhatsApp que oferece o turno de quem faltou às colegas e
+confirma a cobertura à gestão — para salão, barbearia, estética e manicure (SÓ salão e estética,
+decisão do dono, 04/12: dentista ganha `dentista.corpfy.com` depois). HTML estático escrito à mão,
+sem framework. O nome do repo ficou `beleza-corpfy-site` por história; não renomear sem combinar.
+
+## ⭐ Marca = robô (decisão do Rodrigo, 05/12/2026)
+
+- A marca se chamava **beleza** até 05/12/2026; agora é **Fada**, e **a marca É o robô**. Não existe
+  mais "a beleza, que faz robôs": o site inteiro vende a Fada.
+- Os outros robôs que o site oferecia são **"Projetos sob medida da Fada"** (`#sob-medida`): nunca
+  como produto pronto, nunca no plural "Robôs" no topo, sempre "projeto… avaliamos no diagnóstico".
+- Topo: H1 "Faltou alguém? A Fada procura quem cubra."; eyebrow "Robô de WhatsApp para salões";
+  "Ligada à Trinks, só leitura… Outros sistemas, avaliamos no projeto". Sem "horário que vaga /
+  cliente que não confirma" como dor resolvida.
+- Logo: a Gota de ouro continua; a palavra do lockup é "fada" (minúscula), constante `PALAVRA` em
+  `tools/gen_marca.py`. Os nomes dos arquivos em `s/marca/` não mudaram.
+- "beleza" só sobrevive no host (`beleza.corpfy.com`) e no nome do repo.
+
+## ⏳ Pendência: domínio `fada.corpfy.com`
+
+O site vai responder em **https://fada.corpfy.com**; a infra (CloudFront/DNS/certificado e a mesma
+lista fechada de caminhos) está subindo pela **sessão Corpfy**. Enquanto ela não confirmar que o host
+novo responde, `main` continua com **canonical, sitemap, og:url, robots e URLs absolutas em
+`beleza.corpfy.com`**. A troca já está pronta na branch **`fada-dominio`** (commit separado, sem
+push em `main`): quando a Corpfy der o OK, `git merge fada-dominio` (rebase se `main` andou),
+`python3 .github/scripts/seo.py` (regenera o sitemap), push, e conferir pelo conteúdo no host novo.
+Depois disso, `beleza.corpfy.com` deve redirecionar (301) para `fada.corpfy.com` — isso é da Corpfy.
+Atualize esta seção e o "Host" abaixo no mesmo commit da troca.
+
+Host atual: **https://beleza.corpfy.com** (sem domínio próprio, decisão do dono).
 
 ## Infra — o host é DIVIDIDO com o ERP
 
@@ -69,11 +95,11 @@ Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **
 | Guardas | `.github/workflows/{seo,guarda}.yml`, `.github/scripts/{seo,indexnow}.py` |
 
 **WhatsApp:** todo CTA tem `text=` próprio (o site não tem analytics — mede-se pela frase que chega):
-"Quero ver a Fada cobrindo uma falta" (hero), "Vim pela demo da Fada", "Vim pelo vídeo da beleza"
+"Quero ver a Fada cobrindo uma falta" (hero), "Vim pela demo da Fada", "Vim pelo vídeo da Fada"
 (só aparece com o vídeo ligado), "Tenho uma rede de salões…",
 "Uso a Trinks…", "Quero um robô sob medida…", "…quero marcar um diagnóstico" (CTA final) e, desde
 05/12, os 4 botões por situação do CTA final: "Já uso a Trinks e quero ver a Fada…", "Uso outro sistema de agenda…",
-"Tenho mais de uma unidade…", "Alguém da minha equipe sempre falta…".
+"Tenho mais de uma unidade…", "Alguém da minha equipe sempre falta…". Topo/rodapé: "Vim pelo site da Fada e quero a Fada no meu salão"; FAQ: "Tenho uma pergunta sobre a Fada" (até 05/12 diziam "beleza" — frase com "beleza" que chegar é de link antigo).
 
 **Demo:** chega PRONTA (quadro final sem tocar); "Ver de novo do começo" reproduz. No celular, 2 cartões + "Ver as outras 2".
 
@@ -81,7 +107,7 @@ Fonte: `BRIEF.md` + `inventario.md` da sessão que criou o site (04/12/2026). **
 `index.html`, CSS no fim de `site.css`, JS em `site.js`): a mesma conversa da demo (Ana aceita
 primeiro) em loop, pausando fora da tela/aba. O HTML já é o quadro final (sem JS / reduced-motion).
 **Falas copiadas da demo** — mudou em `fada-demo.js`, muda no hero. No celular (<560 px) a Ana vira
-notificação por cima da tela e o hero fica em ~1,2 tela (a `.nota` e o "Testar a Fada agora" somem ali).
+notificação por cima da tela e o hero fica em ~1,2 tela (a `.nota` e o "Ver a demonstração" somem ali).
 
 **Vídeo do topo:** preencher `VIDEO_16X9` / `VIDEO_9X16` / `VIDEO_POSTER` em `s/js/site.js`. Vazio =
 mostra o celular da Fada; preenchido = o `site.js` esconde o celular e mostra o vídeo (poster =

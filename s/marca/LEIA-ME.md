@@ -1,8 +1,13 @@
-# Marca beleza — "Gota de ouro" (final, escolhida pelo dono em 04/12/2026)
+# Marca Fada — "Gota de ouro" (final, escolhida pelo dono em 04/12/2026; renomeada de "beleza" para **Fada** em 05/12/2026)
 
 Conceito (proposta do artista): a gota — tintura, cuidado, perfume — carrega uma estrela vazada.
 Luxo silencioso em nude e dourado; o brilho fica no detalhe. Gerador: `tools/gen_marca.py`
-(SVG só com `path`/`rect`; "beleza" e "por corpfy" convertidos em curva a partir do Inter 600).
+(SVG só com `path`/`rect`; "fada" e "por corpfy" convertidos em curva a partir do Inter 600).
+
+**05/12/2026 — beleza → Fada.** A marca É o robô. O símbolo (gota + estrela) e as cores não mudaram;
+só a palavra do lockup virou "fada" (minúscula, Inter 600, mesma cor `#4A2C22` / negativo `#F5EBE3`),
+constante `PALAVRA` em `tools/gen_marca.py`. Favicons e ícones são só o símbolo: não mudaram.
+O `og.jpg` é só foto, sem marca: não mudou.
 
 ## Arquivos (os mesmos nomes de antes — o site só referencia esta pasta)
 
@@ -10,15 +15,15 @@ Luxo silencioso em nude e dourado; o brilho fica no detalhe. Gerador: `tools/gen
 |---|---|
 | `simbolo.svg` | símbolo positivo (gota dourado-escuro #9A6A22 no tile nude #F5EBE3) — avatar da demo |
 | `simbolo-icone.svg` | símbolo INVERTIDO (gota #E6C273 no tile #2E1C16) — fonte dos favicons/ícones |
-| `logo.svg` | lockup positivo completo: símbolo + "beleza" + "por corpfy" |
+| `logo.svg` | lockup positivo completo: símbolo + "fada" + "por corpfy" |
 | `logo-negativo.svg` | lockup negativo, **fundo transparente** (sem retângulo), para fundo escuro |
-| `logo-nome.svg` / `logo-nome-negativo.svg` | símbolo + "beleza" (topo e rodapé do site; "por corpfy" a 30 px ficaria ilegível) |
+| `logo-nome.svg` / `logo-nome-negativo.svg` | símbolo + "fada" (topo e rodapé do site; "por corpfy" a 30 px ficaria ilegível) |
 | `logo.png` (128) · `logo-relatorio.png` / `-negativo.png` (1200) | JSON-LD e relatórios |
 | `favicon.ico` (16/32/48) · `favicon-32.png` · `apple-touch-icon.png` (180) · `icone-512.png` | ícones — saem do símbolo invertido; cópias na raiz do host |
 | `tokens.css` | ÚNICO lugar com os hex da paleta (o `seo.py` reprova hex de token solto) |
 
-md5 positivo ≠ negativo: `logo-relatorio.png` 3d6fd2093c7e60dcf2a3a55a84b1be42 ·
-`logo-relatorio-negativo.png` 2d3ecc07cedae0edb2dcbf2052af6294.
+md5 positivo ≠ negativo: `logo-relatorio.png` 301628bd836e5fe1973068de88f328a0 ·
+`logo-relatorio-negativo.png` 9baff54a19cae9e39b735ffa9ee39798.
 
 ## O ponto fraco da proposta, consertado
 

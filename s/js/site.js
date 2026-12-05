@@ -1,4 +1,4 @@
-/* beleza · site — vídeo do topo + revelação suave das seções. Sem dependência. */
+/* Fada · site — vídeo do topo + revelação suave das seções. Sem dependência. */
 (function () {
   'use strict';
 

@@ -76,7 +76,7 @@ PROIBIDAS = [
     # `ucondo` casando em "se|ucondo|mínio", e `rdo` casando em "aco|rdo|".
     ('concorrente pelo nome',
      r'\b(lucy\.?ia|belasis|booksy|fresha|appbarber|sal[ãa]o99|trinks\s+ia)\b'),
-    # ── As promessas que a beleza NÃO sustenta. Fonte: BRIEF.md + inventario.md da sessão que
+    # ── As promessas que a Fada NÃO sustenta. Fonte: BRIEF.md + inventario.md da sessão que
     # criou o site (04/12/2026) — "NÃO prometer". Escritas ANTES da copy de propósito.
     # O escape por NEGADORES olha os 80 caracteres ANTERIORES: "não gravamos ... na Trinks" passa.
     ('escrever/mover agendamento na Trinks (a integração é só leitura)',
@@ -104,7 +104,7 @@ PROIBIDAS = [
     ('integração com sistema que não existe',
      r'integra\w*\s+(com\s+)?(o\s+|a\s+)?(clinicorp|simples\s+dental|avec|calendly|booksy)'),
     ('agenda própria / agendamento online nosso',
-     r'nossa\s+agenda|agenda\s+pr[óo]pria|agendamento\s+online\s+(da|na)\s+beleza'),
+     r'nossa\s+agenda|agenda\s+pr[óo]pria|agendamento\s+online\s+(da|na)\s+(beleza|fada)'),
     ('envio em massa sem consentimento', r'disparo\s+em\s+massa|mensagens?\s+em\s+massa'),
     ('certificação não confirmada',
      r'INPI|homologad\w+\s+(pelo|junto)|certificad\w+\s+pelo\s+(MTE|Minist[ée]rio)'),

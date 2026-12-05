@@ -1,5 +1,5 @@
 /* =========================================================================
-   beleza · por corpfy — sistema visual PREMIUM (04/12/2026)
+   Fada (era "beleza" até 05/12) · por corpfy — sistema visual PREMIUM (04/12/2026)
    "Luxo silencioso": fundo creme, texto quase preto quente, dourado só em detalhe
    (fios de 1 px, numerais de seção, ícones de linha), faixa escura (--escuro) com texto creme.
    Títulos em Fraunces (serifa de display), corpo em Inter. Muito respiro, poucas coisas
@@ -84,7 +84,7 @@ section[id]{scroll-margin-top:72px}
   border-bottom:1px solid var(--linha)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:var(--max);margin:0 auto;padding:0 32px;gap:16px}
 .marca{display:flex;align-items:center;text-decoration:none}
-.marca img{height:30px;width:auto;flex-shrink:0}
+.marca img{height:34px;width:auto;flex-shrink:0}
 .nav-links{display:flex;gap:34px}
 .nav-links a{font-size:14px;color:var(--tinta);text-decoration:none;letter-spacing:.01em}
 .nav-links a:hover{color:var(--cor)}
@@ -95,7 +95,7 @@ section[id]{scroll-margin-top:72px}
   text-decoration:none;white-space:nowrap;background:var(--tinta);color:var(--fundo)}
 .nav-cta:hover{background:var(--cor-escura);color:var(--fundo)}
 @media (max-width:900px){.nav-links{display:none}}
-@media (max-width:420px){.nav-cta .longo{display:none}.nav-in{padding:0 18px}.nav-acoes{gap:16px}.marca img{height:26px}}
+@media (max-width:420px){.nav-cta .longo{display:none}.nav-in{padding:0 18px}.nav-acoes{gap:16px}.marca img{height:30px}}
 
 /* ---------- BOTÕES ---------- */
 .botoes{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
@@ -143,7 +143,7 @@ section[id]{scroll-margin-top:72px}
 .estado::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--fio);flex-shrink:0}
 
 /* ---------- DORES ---------- */
-.dores{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1px solid var(--linha-ouro)}
+.dores{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));margin-top:72px;border-top:1px solid var(--linha-ouro)}
 .dor{padding:44px 40px 0 0}
 .dor + .dor{padding-left:40px;border-left:1px solid var(--linha)}
 .dor .num{font-family:var(--serifa);font-size:clamp(56px,6vw,84px);font-weight:400;letter-spacing:-.03em;color:var(--ouro);line-height:1;margin-bottom:22px}
@@ -226,7 +226,11 @@ section[id]{scroll-margin-top:72px}
 .rodape a{color:var(--tinta);text-decoration:none}
 .rodape a:hover{color:var(--cor)}
 .assina{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tinta-2)}
-.assina img{height:30px;width:auto}
+.assina img{height:34px;width:auto}
+.sob-medida{scroll-margin-top:96px}
+.hero .estado-hero{display:block;font-size:13px;letter-spacing:.02em;margin:16px 0 0}
+.hero .nota-curta{display:none}
+@media (max-width:559px){.hero .nota-curta{display:inline}} /* a .nota some no celular; fica a versão curta */ /* âncora "Sob medida" do menu (Fada, 05/12) não fica sob o topo fixo */
 .rodape nav{display:flex;gap:28px;flex-wrap:wrap}
 
 /* ---------- MOVIMENTO (suave, uma vez; nada com reduced-motion) ---------- */
@@ -325,7 +329,7 @@ body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;o
   .hero h1{max-width:20ch}
   .hero .lead,.selo-trinks{max-width:52ch}
 }
-@media (max-width:640px){.midia-hero::after{inset:10px -6px -10px 6px}.hero .sobre{display:none}.hero{padding-top:36px}}
+@media (max-width:640px){.midia-hero::after{inset:10px -6px -10px 6px}.hero .sobre{font-size:11px;letter-spacing:.14em;gap:10px;margin-bottom:14px}.hero .sobre::before{width:22px}.hero{padding-top:28px}}
 .midia-hero picture img,.midia-hero video{border-radius:var(--raio-s)}
 
 /* --- dores: números de moda, foto larga como bloco (a margem não colava) --- */

@@ -1,7 +1,7 @@
 {
-  "name": "beleza · por corpfy",
-  "short_name": "beleza",
-  "description": "Robôs de WhatsApp sob medida para salão de beleza, ligados no sistema que você já usa.",
+  "name": "Fada · por corpfy",
+  "short_name": "Fada",
+  "description": "Fada: o robô de WhatsApp que oferece o turno de quem faltou à equipe do salão e avisa a gestão quando alguém assume.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#FDFAF6",

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Gera a identidade do beleza em s/marca/ — marca final "Gota de ouro" (escolhida pelo dono em
-04/12/2026, proposta do artista). SVG só com path/rect (nada de <text>: "beleza" e "por corpfy"
-viram curva a partir do Inter 600) e os PNG derivados (via Inkscape).
+"""Gera a identidade da Fada em s/marca/ — marca final "Gota de ouro" (escolhida pelo dono em
+04/12/2026, proposta do artista). Em 05/12/2026 a marca "beleza" passou a se chamar **Fada** (a
+marca É o robô): o símbolo não mudou, só a palavra do lockup ("fada", minúscula, mesma fonte e cor).
+SVG só com path/rect (nada de <text>: "fada" e "por corpfy" viram curva a partir do Inter 600) e os
+PNG derivados (via Inkscape).
 
     python3 tools/gen_marca.py
 
@@ -27,6 +29,7 @@ FONTE = Path.home() / 'workspace/baterponto/assets/fonts/Inter.ttf'
 
 NUDE = '#F5EBE3'
 BRONZE = '#2E1C16'
+PALAVRA = 'fada'                                 # era 'beleza' até 05/12/2026
 NOME, SUB = '#4A2C22', '#7A5236'                 # positivo
 NOME_NEG, SUB_NEG = '#F5EBE3', '#D4A64A'         # negativo
 
@@ -77,7 +80,7 @@ def svg(w, h, corpo):
 
 def lockup(p, cor_nome, cor_sub, com_sub=True):
     s = 100; gap = 24
-    d1, l1 = texto('beleza', 62, -0.02)
+    d1, l1 = texto(PALAVRA, 62, -0.02)
     if com_sub:
         d2, l2 = texto('por corpfy', 21, 0.01)
         base1, base2 = 58, 88
@@ -101,7 +104,7 @@ def main():
     (OUT / 'logo.svg').write_text(lockup(PALETAS['positivo'], NOME, SUB))
     # negativo: SEM retângulo de fundo (transparente), para pôr sobre a faixa escura do site
     (OUT / 'logo-negativo.svg').write_text(lockup(PALETAS['negativo'], NOME_NEG, SUB_NEG))
-    # só símbolo + "beleza": topo do site (o "por corpfy" a 28 px de altura ficaria ilegível)
+    # só símbolo + "fada": topo do site (o "por corpfy" a 28 px de altura ficaria ilegível)
     (OUT / 'logo-nome.svg').write_text(lockup(PALETAS['positivo'], NOME, SUB, com_sub=False))
     (OUT / 'logo-nome-negativo.svg').write_text(lockup(PALETAS['negativo'], NOME_NEG, SUB_NEG, com_sub=False))
     png(OUT / 'simbolo.svg', OUT / 'logo.png', 128)
