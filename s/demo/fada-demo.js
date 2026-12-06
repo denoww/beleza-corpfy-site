@@ -23,7 +23,7 @@
   function semAnim() { return reduz || instantaneo; }
   var TURNO = '13h\u00a0às\u00a020h'; // espaço que não quebra: o horário nunca se parte
   var ZAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg>';
-  var LINK_ZAP = 'https://wa.me/5562985673142?text=Vim%20pela%20demo%20da%20Fada';
+  var LINK_ZAP = 'https://wa.me/556293043053?text=Vim%20pela%20demo%20da%20Fada';
   var EQUIPE = [
     { id: 'ana',   nome: 'Ana',   cor: '#7C4A2D' },
     { id: 'bia',   nome: 'Bia',   cor: '#5B6B4E' },
