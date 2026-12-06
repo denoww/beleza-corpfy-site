@@ -262,13 +262,23 @@ html:not(.js) .rv-img img{transform:none}
 .nav-cta{gap:8px}
 .nav-cta svg{width:16px;height:16px;flex-shrink:0}
 .nav-cta .curto{display:none}
-.nav-entrar{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+/* Entrar + WhatsApp = um PAR (05/12, pedido do Rodrigo): mesma altura (44 px, alvo de toque), mesmo raio,
+   mesma fonte. WhatsApp é o principal (cheio, escuro); Entrar é o secundário (contorno na mesma cor).
+   O Entrar fica visível em TODA largura, inclusive no celular, ao lado do WhatsApp. */
+.nav-acoes{gap:10px}
+.nav .marca{flex-shrink:0}  /* a logo nunca espreme: quem cede espaço são os botões */
+.nav-entrar,.nav-cta{min-height:44px;padding:0 18px;border:1px solid var(--tinta);border-radius:var(--raio);
+  font-size:14px;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none}
+.nav-entrar{display:inline-flex;align-items:center;justify-content:center;color:var(--tinta);background:transparent;
+  transition:background .25s,color .25s,border-color .25s}
+.nav-entrar:hover{color:var(--cor-escura);border-color:var(--cor-escura);background:var(--fundo-alt)}
+.nav-entrar:active{transform:translateY(1px)}
+.nav-cta{justify-content:center}
 .nav-menu{display:none}
 @media (max-width:900px){
   .nav-cta .longo{display:none}.nav-cta .curto{display:inline}
-  .nav-entrar{display:none}
   .nav-menu{display:block}
-  .nav-menu summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;margin-right:-10px}
+  .nav-menu summary{list-style:none;width:40px;height:44px;display:grid;place-items:center;cursor:pointer;margin-right:-8px}
   .nav-menu summary::-webkit-details-marker{display:none}
   .nav-menu summary span,.nav-menu summary span::before{content:"";display:block;width:20px;height:1px;background:var(--tinta);transition:transform .25s}
   .nav-menu summary span{transform:translateY(-3px)}
@@ -278,7 +288,14 @@ html:not(.js) .rv-img img{transform:none}
   .nav-menu nav{position:absolute;left:0;right:0;top:68px;background:var(--fundo);border-bottom:1px solid var(--linha-ouro);padding:8px 22px 20px;display:flex;flex-direction:column;box-shadow:0 30px 40px -30px color-mix(in srgb,var(--tinta) 40%,transparent)}
   .nav-menu nav a{min-height:52px;display:flex;align-items:center;border-top:1px solid var(--linha);font-family:var(--serifa);font-size:20px;color:var(--tinta);text-decoration:none}
 }
-@media (max-width:420px){.nav-cta .longo{display:none}}
+@media (max-width:420px){
+  .nav-cta .longo{display:none}
+  .nav-in{padding:0 16px;gap:8px}
+  .nav-acoes{gap:6px}
+  .nav-menu summary{margin-right:-10px}
+  .nav-entrar,.nav-cta{padding:0 12px}
+  .nav-cta{gap:6px}
+}
 
 /* --- botões: preenchimento de baixo para cima, resposta ao toque, hover não "gruda" no celular --- */
 .bt,.nav-cta,.fd-chip{transition:background .25s,background-size .45s cubic-bezier(.22,.61,.36,1),color .25s,transform .12s}
