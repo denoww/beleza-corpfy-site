@@ -125,3 +125,12 @@ botão principal escuro e de canto 6 px; nada de badge colorido, emoji ou ícone
 UI = HTML/CSS. Vários candidatos por vaga + juiz com rubrica; só o vencedor entra. Amplie antes de
 aprovar: bordado, rótulo com letra falsa e reflexo de espelho incoerente foram o que mais eliminou.
 ⚠️ "nude" no prompt da Stability = recusa de todos os pedidos (`Filter reason: prompt`).
+
+## HTML publicado sem comentários
+
+Nota interna não vai no HTML (aparece no "ver código-fonte" do visitante); vai aqui:
+- **Vídeo do topo:** o `<video>` só aparece quando `/s/js/site.js` tiver as URLs; sem elas, fica o celular animado (`#celHero`).
+- **Celular do topo:** as falas são cópia de `/s/demo/fada-demo.js`. Mudou lá, mude na home.
+- **FAQPage:** o JSON-LD bate letra por letra com o texto visível (o `seo.py` confere). Sem `Offer` nem `review`.
+- **Livreto:** o texto segue a home. Mudou → gere o `/livreto.pdf` (`tools/livreto_pdf.js`) no mesmo commit.
+- **Privacidade:** a página afirma que não há medição. Entrou GA4 → a seção "Visitantes deste site" muda no mesmo commit.

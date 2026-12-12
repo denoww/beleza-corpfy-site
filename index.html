@@ -8,8 +8,6 @@
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://fada.corpfy.com/" />
 
-<!-- Marca isolada em /s/marca/: trocar o logo = trocar os arquivos de lá (e rodar
-     tools/gen_marca.py, que também copia os ícones para a raiz). -->
 <link rel="icon" href="/s/marca/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/s/marca/favicon-32.png" />
 <link rel="apple-touch-icon" href="/s/marca/apple-touch-icon.png" />
@@ -31,8 +29,6 @@
 <meta name="twitter:description" content="O robô de WhatsApp que oferece o turno de quem faltou à sua equipe e avisa você quando alguém assumir." />
 <meta name="twitter:image" content="https://fada.corpfy.com/s/img/og.jpg" />
 
-<!-- Tudo que é estático mora em /s/ (lista FECHADA de caminhos do host, ver CLAUDE.md).
-     Fontes (Inter e Fraunces) servidas daqui mesmo: sem Google Fonts, sem IP do visitante indo a terceiro. -->
 <link rel="preload" href="/s/fontes/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/s/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/s/marca/tokens.css" />
@@ -40,9 +36,6 @@
 <link rel="stylesheet" href="/s/demo/fada-demo.css" />
 <script>document.documentElement.classList.add('js')</script>
 
-<!-- Dado estruturado: Organization + WebSite + Service (SEM Offer: não há preço público)
-     + FAQPage. Sem aggregateRating/review — não há avaliação de cliente para declarar.
-     O FAQPage tem de bater LETRA POR LETRA com o texto visível (o seo.py confere). -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -190,11 +183,6 @@
 
 <main>
 
-<!-- ═══ HERO ═══════════════════════════════════════════════════════════════
-     Texto + a Fada trabalhando num celular (aprovado pelo Rodrigo em 05/12/2026). O slot da
-     mídia é o do VÍDEO narrado: enquanto as URLs de /s/js/site.js (TODO-VIDEO) estiverem
-     vazias, mostra o celular animado (#celHero); com vídeo, o site.js esconde o celular e mostra
-     o <video>. O HTML do celular já é o QUADRO FINAL (sem JS e com reduced-motion fica assim). -->
 <section class="hero" data-cta="hero">
   <div class="hero-grade">
     <div class="rv in">
@@ -210,11 +198,7 @@
       <p class="nota"><strong>Depois do clique:</strong> você conversa com uma pessoa da equipe, conta como é a sua escala e, se fizer sentido, marcamos um diagnóstico. Sem compromisso.</p>
     </div>
     <div class="midia-hero com-cel">
-      <!-- TODO-VIDEO: o <video> só aparece quando /s/js/site.js tiver as URLs da CDN. -->
       <video id="videoHero" controls playsinline preload="none" hidden></video>
-      <!-- Celular da Fada: mesma conversa da demo 01 (Ana aceita primeiro), em loop. Falas
-           copiadas de /s/demo/fada-demo.js — mudou lá, muda aqui. A foto antiga do hero
-           (/s/img/hero-4x5.*) segue no repo e é o poster do vídeo. -->
       <figure class="cel-hero" id="celHero">
         <div class="ch-palco" role="img" aria-label="Exemplo ilustrativo: a gestora avisa no WhatsApp que a Júlia faltou; a Fada oferece o turno das 13h às 20h a 4 profissionais ao mesmo tempo; a Ana toca em Posso primeiro; a gestora recebe: Coberto por Ana, 13h às 20h.">
           <div class="fd-cel" aria-hidden="true">
@@ -242,9 +226,6 @@
   </div>
 </section>
 
-<!-- ═══ 01 DEMO DA FADA ═══════════════════════════════════════════════════
-     Jogável, HTML/CSS/JS em /s/demo/ — não é vídeo. Mostra só o comportamento que existe
-     (inventário 04/12/2026). Pausa fora da tela e com a aba escondida. -->
 <section class="alt" id="demo">
   <div class="wrap centro rv">
     <p class="secao"><span class="n">01</span><span class="t">A Fada, em demonstração</span></p>
@@ -261,8 +242,6 @@
   </div>
 </section>
 
-<!-- ═══ 02 DORES ══════════════════════════════════════════════════════════
-     Número de MERCADO, só como dor, sempre com fonte. Nenhum número de resultado nosso. -->
 <section id="dores">
   <div class="wrap">
     <div class="centro rv">
@@ -291,7 +270,6 @@
   </div>
 </section>
 
-<!-- ═══ 03 OFERTAS ════════════════════════════════════════════════════════ -->
 <section class="alt" id="ofertas">
   <div class="wrap">
     <div class="centro rv">
@@ -409,7 +387,6 @@
   </div>
 </section>
 
-<!-- ═══ 04 COMO TRABALHAMOS (faixa escura) ════════════════════════════════ -->
 <section class="escuro" id="como">
   <div class="wrap">
     <div class="centro rv">
@@ -426,7 +403,6 @@
   </div>
 </section>
 
-<!-- ═══ 05 CONFIANÇA ══════════════════════════════════════════════════════ -->
 <section id="confianca">
   <div class="wrap par">
     <picture class="rv-img rv moldura">
@@ -450,7 +426,6 @@
   </div>
 </section>
 
-<!-- ═══ 06 SISTEMAS ══════════════════════════════════════════════════════ -->
 <section class="alt" id="sistemas">
   <div class="wrap">
     <div class="centro rv">
@@ -474,7 +449,6 @@
   </div>
 </section>
 
-<!-- ═══ 07 CUSTOS ═════════════════════════════════════════════════════════ -->
 <section id="custos">
   <div class="wrap">
     <div class="centro rv">
@@ -491,9 +465,6 @@
 </section>
 
 
-<!-- ═══ 08 PERGUNTAS ══════════════════════════════════════════════════════
-     Responde LITERALMENTE as perguntas que o comprador faz ao assistente de IA
-     (pesquisa §5). Texto igual ao FAQPage do JSON-LD — o seo.py reprova divergência. -->
 <section class="alt" id="perguntas">
   <div class="wrap">
     <div class="centro rv">
@@ -532,7 +503,6 @@
   </div>
 </section>
 
-<!-- ═══ CTA FINAL (faixa escura) ══════════════════════════════════════════ -->
 <section class="escuro final" data-cta="final">
   <div class="wrap rv">
     <span class="selo" aria-hidden="true"><i></i></span>
@@ -554,7 +524,6 @@
   </div>
 </section>
 
-<!-- CTA fixo, só no celular: aparece depois do topo e some durante a demo e na faixa final (site.js) -->
 <a class="cta-fixo" id="ctaFixo" href="https://wa.me/556293043053?text=Vim%20pelo%20site%20da%20Fada" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg><span>Conversar no WhatsApp</span></a>
 
 </main>
