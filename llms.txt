@@ -13,14 +13,14 @@ e entrega por fases. Sempre há passagem para uma pessoa da equipe.
 - Usa o WhatsApp oficial (Meta), com mensagens aprovadas. Antecedência configurável, ordem de quem é chamada primeiro, folga e férias informadas por mensagem. Quem responde PARAR deixa de receber. Toda conversa fica gravada para conferência. Tem chave geral (começa desligada; desligada, para de chamar na hora) e modo de teste (as mensagens vão só para os números escolhidos). Quando a conversa sai do combinado, uma pessoa da equipe assume.
 - Posição: robô que responde cliente já existe; a Fada cuida do outro lado do balcão, a equipe. Convive com o robô de agendamento do salão, cada um no seu número: a Fada usa um número separado, só para o robô, no WhatsApp oficial, e o número que as clientes conhecem continua como está.
 - Dados: o salão é o controlador; a Fada é operadora e trata os dados só para operar o serviço. Encerrado o contrato, os dados são devolvidos ou eliminados, como o salão decidir.
-- Estado: testada em 21 cenários; pronta para o primeiro piloto.
-- Ligada à Trinks só para LER agenda, equipe e escala (a API é contratada à parte, direto com a Trinks). Outros sistemas: avaliamos no projeto.
+- Estado: testada em 21 cenários; já em piloto num salão.
+- Ligada à Trinks: lê agenda, equipe e escala (a API é contratada à parte, direto com a Trinks). Outros sistemas: avaliamos no projeto.
 
 ## Projetos sob medida da Fada (não são produto pronto)
 Avaliados e montados a partir do diagnóstico: recepcionista de WhatsApp que responde dúvidas e deixa o pedido de agendamento pronto para a equipe confirmar; lembrete de horário na véspera com botões (quem pede para remarcar vai para a recepção); encaixe e lista de espera com a mesma trava da Fada; reativação de cliente sumida só com consentimento; caixa única com WhatsApp, chat do site e Telegram, com passagem para uma pessoa com a conversa inteira; regras da Fada por unidade para rede e franquia.
 
 ## O que a Fada NÃO faz
-- NÃO grava, cria nem move agendamento na Trinks — a integração é de leitura.
+- Por padrão não grava, cria nem move agendamento na Trinks; qualquer mudança na Trinks só é ligada se o salão pedir.
 - NÃO tem integração pronta com Avec ou Calendly; outros sistemas são avaliados no projeto.
 - NÃO sincroniza com Google Agenda.
 - NÃO é parceira oficial da Trinks nem da Meta.
